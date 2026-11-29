@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "smoky lites",
+  "categories": ["Smoke"],
+  "meta": {
+    "authors": ["anonymous"],
+    "createDate": "2026-11-29",
+    "lastModifyDate": "2026-11-29"
+  },
+  "links": {
+    "other": [
+      "https://rocketshow.net/designer/app/?id=&token="
+    ]
+  },
+  "rdm": {
+    "modelId": 0
+  },
+  "physical": {
+    "dimensions": [2, 2, 3],
+    "weight": 1,
+    "power": 1000,
+    "bulb": {
+      "type": "haze",
+      "colorTemperature": 0,
+      "lumens": 14
+    },
+    "lens": {
+      "degreesMinMax": [1, 135]
+    }
+  },
+  "availableChannels": {
+    "Fog": {
+      "defaultValue": 2,
+      "highlightValue": 2,
+      "precedence": "LTP",
+      "capability": {
+        "type": "Fog",
+        "fogType": "Fog",
+        "fogOutput": "strong"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "extend",
+      "shortName": "ext",
+      "channels": [
+        "Fog"
+      ]
+    }
+  ]
+}
