@@ -6,7 +6,7 @@
   "meta": {
     "authors": ["Thomas Borgogno"],
     "createDate": "2026-11-27",
-    "lastModifyDate": "2026-11-27"
+    "lastModifyDate": "2026-12-03"
   },
   "links": {
     "manual": [
@@ -17,7 +17,86 @@
     ]
   },
   "physical": {
-    "power": 120
+    "power": 120,
+    "lens": {
+      "degreesMinMax": [12, 12]
+    }
+  },
+  "wheels": {
+    "Color Wheel": {
+      "slots": [
+        {
+          "type": "Open"
+        },
+        {
+          "type": "Color",
+          "name": "Red",
+          "colors": ["#ff0000"]
+        },
+        {
+          "type": "Color",
+          "name": "Green",
+          "colors": ["#00ff00"]
+        },
+        {
+          "type": "Color",
+          "name": "Blue",
+          "colors": ["#0000ff"]
+        },
+        {
+          "type": "Color",
+          "name": "Yellow",
+          "colors": ["#ffff00"]
+        },
+        {
+          "type": "Color",
+          "name": "Purple",
+          "colors": ["#800080"]
+        },
+        {
+          "type": "Color",
+          "name": "Orange",
+          "colors": ["#ff8000"]
+        }
+      ]
+    },
+    "Gobo Wheel": {
+      "slots": [
+        {
+          "type": "Open"
+        },
+        {
+          "type": "Gobo",
+          "name": "Ellipse star",
+          "resource": "gobos/circular-drops"
+        },
+        {
+          "type": "Gobo",
+          "name": "Spiral",
+          "resource": "gobos/5-fold-swirl"
+        },
+        {
+          "type": "Gobo",
+          "name": "Small circles",
+          "resource": "gobos/bokeh-dot-cluster"
+        },
+        {
+          "type": "Gobo",
+          "name": "Four parallel lines",
+          "resource": "gobos/4-vertical-bars"
+        },
+        {
+          "type": "Gobo",
+          "name": "Ring of small bars",
+          "resource": "gobos/circle-outline"
+        },
+        {
+          "type": "Gobo",
+          "name": "Ring of four large bars",
+          "resource": "gobos/3-segment-ring"
+        }
+      ]
+    }
   },
   "availableChannels": {
     "Pan": {
@@ -78,15 +157,46 @@
     "Color Wheel": {
       "capabilities": [
         {
-          "dmxRange": [0, 127],
-          "type": "ColorPreset",
-          "comment": "Color selection",
-          "helpWanted": "Which colors are on the color wheel and which DMX values select them?"
+          "dmxRange": [0, 18],
+          "type": "WheelSlot",
+          "slotNumber": 1
+        },
+        {
+          "dmxRange": [19, 36],
+          "type": "WheelSlot",
+          "slotNumber": 2
+        },
+        {
+          "dmxRange": [37, 54],
+          "type": "WheelSlot",
+          "slotNumber": 3
+        },
+        {
+          "dmxRange": [55, 73],
+          "type": "WheelSlot",
+          "slotNumber": 4
+        },
+        {
+          "dmxRange": [74, 91],
+          "type": "WheelSlot",
+          "slotNumber": 5
+        },
+        {
+          "dmxRange": [92, 109],
+          "type": "WheelSlot",
+          "slotNumber": 6
+        },
+        {
+          "dmxRange": [110, 127],
+          "type": "WheelSlot",
+          "slotNumber": 7
         },
         {
           "dmxRange": [128, 190],
           "type": "Effect",
-          "effectName": "Color flow forward"
+          "effectName": "Color flow forward",
+          "speedStart": "fast",
+          "speedEnd": "slow"
         },
         {
           "dmxRange": [191, 192],
@@ -96,27 +206,160 @@
         {
           "dmxRange": [193, 255],
           "type": "Effect",
-          "effectName": "Color flow reverse"
+          "effectName": "Color flow reverse",
+          "speedStart": "slow",
+          "speedEnd": "fast"
         }
       ]
     },
     "Pattern": {
       "capabilities": [
         {
-          "dmxRange": [0, 3],
-          "type": "NoFunction",
-          "comment": "White light"
+          "dmxRange": [0, 11],
+          "type": "WheelSlot",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 1
         },
         {
-          "dmxRange": [4, 54],
-          "type": "Effect",
-          "effectName": "Pattern selection",
-          "helpWanted": "Which patterns are available and which DMX values select them?"
+          "dmxRange": [12, 18],
+          "type": "WheelSlot",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 2
         },
         {
-          "dmxRange": [55, 191],
-          "type": "Effect",
-          "effectName": "Pattern dither"
+          "dmxRange": [19, 25],
+          "type": "WheelSlot",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 3
+        },
+        {
+          "dmxRange": [26, 33],
+          "type": "WheelSlot",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 4
+        },
+        {
+          "dmxRange": [34, 40],
+          "type": "WheelSlot",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 5
+        },
+        {
+          "dmxRange": [41, 47],
+          "type": "WheelSlot",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 6
+        },
+        {
+          "dmxRange": [48, 54],
+          "type": "WheelSlot",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 7
+        },
+        {
+          "dmxRange": [55, 65],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 1,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [66, 76],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 2,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [77, 87],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 3,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [88, 98],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 4,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [99, 109],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 5,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [110, 120],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 6,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [121, 131],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 7,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [132, 142],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 1,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast",
+          "helpWanted": "Is the second dither cycle (132-191) really identical to the first (55-131)?"
+        },
+        {
+          "dmxRange": [143, 153],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 2,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [154, 164],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 3,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [165, 175],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 4,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [176, 186],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 5,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
+        },
+        {
+          "dmxRange": [187, 191],
+          "type": "WheelShake",
+          "wheel": "Gobo Wheel",
+          "slotNumber": 6,
+          "shakeSpeedStart": "slow",
+          "shakeSpeedEnd": "fast"
         },
         {
           "dmxRange": [192, 201],
@@ -126,7 +369,9 @@
         {
           "dmxRange": [202, 227],
           "type": "Effect",
-          "effectName": "Pattern forward rotation"
+          "effectName": "Pattern forward rotation",
+          "speedStart": "fast",
+          "speedEnd": "slow"
         },
         {
           "dmxRange": [228, 229],
@@ -136,7 +381,9 @@
         {
           "dmxRange": [230, 255],
           "type": "Effect",
-          "effectName": "Pattern reverse rotation"
+          "effectName": "Pattern reverse rotation",
+          "speedStart": "slow",
+          "speedEnd": "fast"
         }
       ]
     },
@@ -148,14 +395,15 @@
         },
         {
           "dmxRange": [10, 128],
-          "type": "Prism"
+          "type": "Prism",
+          "comment": "Beam angle widens to 18°"
         },
         {
           "dmxRange": [129, 255],
           "type": "Prism",
           "speedStart": "slow CW",
           "speedEnd": "fast CW",
-          "comment": "Prism rotation"
+          "comment": "Prism rotation, beam angle widens to 18°"
         }
       ]
     },
@@ -166,7 +414,7 @@
         "distanceEnd": "far"
       }
     },
-    "Aperture Effect": {
+    "LED Ring": {
       "capabilities": [
         {
           "dmxRange": [0, 9],
@@ -176,58 +424,68 @@
         {
           "dmxRange": [10, 15],
           "type": "ColorPreset",
-          "comment": "Color macro 1",
-          "helpWanted": "Which colors do the color macros produce?"
+          "comment": "Red",
+          "colors": ["#ff0000"]
         },
         {
           "dmxRange": [16, 21],
           "type": "ColorPreset",
-          "comment": "Color macro 2"
+          "comment": "Green",
+          "colors": ["#00ff00"]
         },
         {
           "dmxRange": [22, 27],
           "type": "ColorPreset",
-          "comment": "Color macro 3"
+          "comment": "Blue",
+          "colors": ["#0000ff"]
         },
         {
           "dmxRange": [28, 33],
           "type": "ColorPreset",
-          "comment": "Color macro 4"
+          "comment": "White",
+          "colors": ["#ffffff"]
         },
         {
           "dmxRange": [34, 39],
           "type": "ColorPreset",
-          "comment": "Color macro 5"
+          "comment": "Pink",
+          "colors": ["#ff69b4"]
         },
         {
           "dmxRange": [40, 45],
           "type": "ColorPreset",
-          "comment": "Color macro 6"
+          "comment": "Light blue",
+          "colors": ["#80d0ff"]
         },
         {
           "dmxRange": [46, 51],
           "type": "ColorPreset",
-          "comment": "Color macro 7"
+          "comment": "Yellow",
+          "colors": ["#ffff00"]
         },
         {
           "dmxRange": [52, 57],
           "type": "ColorPreset",
-          "comment": "Color macro 8"
+          "comment": "Purple",
+          "colors": ["#800080"]
         },
         {
           "dmxRange": [58, 63],
           "type": "ColorPreset",
-          "comment": "Color macro 9"
+          "comment": "Pink",
+          "colors": ["#ff69b4"]
         },
         {
           "dmxRange": [64, 69],
           "type": "ColorPreset",
-          "comment": "Color macro 10"
+          "comment": "Orange",
+          "colors": ["#ff8000"]
         },
         {
           "dmxRange": [70, 75],
           "type": "ColorPreset",
-          "comment": "Color macro 11"
+          "comment": "Lime green",
+          "colors": ["#80ff00"]
         },
         {
           "dmxRange": [76, 81],
@@ -357,12 +615,22 @@
       ]
     },
     "Effect Speed": {
-      "capability": {
-        "type": "EffectSpeed",
-        "speedStart": "slow",
-        "speedEnd": "fast",
-        "comment": "Lamp bead water flow speed"
-      }
+      "capabilities": [
+        {
+          "dmxRange": [0, 127],
+          "type": "EffectSpeed",
+          "speedStart": "fast",
+          "speedEnd": "slow",
+          "comment": "Forward (LED Ring 76 and above)"
+        },
+        {
+          "dmxRange": [128, 255],
+          "type": "EffectSpeed",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "comment": "Reverse (LED Ring 76 and above)"
+        }
+      ]
     },
     "Macro Function": {
       "capabilities": [
@@ -425,7 +693,7 @@
         "Pattern",
         "Prism",
         "Focus",
-        "Aperture Effect",
+        "LED Ring",
         "Effect Speed",
         "Macro Function",
         "Reset"
@@ -446,7 +714,7 @@
         "Pattern",
         "Prism",
         "Focus",
-        "Aperture Effect",
+        "LED Ring",
         "Effect Speed",
         "Macro Function",
         "Reset"
