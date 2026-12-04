@@ -233,6 +233,7 @@ const vueRules = {
   'vue/no-boolean-default': ['error', 'default-false'],
   'vue/no-duplicate-class-names': 'error',
   'vue/no-empty-component-block': 'error',
+  'vue/no-deprecated-html-elements': 'error',
   'vue/no-mutating-props': 'warn', // reduced from `error` in the preset
   'vue/no-undef-components': ['error', {
     ignorePatterns: [
@@ -272,7 +273,6 @@ const vueRules = {
   'vue/no-deprecated-filter': 'error',
   'vue/no-deprecated-functional-template': 'error',
   'vue/no-deprecated-html-element-is': 'error',
-  'vue/no-deprecated-html-elements': 'error',
   'vue/no-deprecated-inline-template': 'error',
   'vue/no-deprecated-model-definition': ['error', {
     allowVue3Compat: true,
