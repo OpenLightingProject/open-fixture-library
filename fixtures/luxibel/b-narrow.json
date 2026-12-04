@@ -1,0 +1,963 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "B Narrow",
+  "shortName": "B Narrow",
+  "categories": ["Other"],
+  "meta": {
+    "authors": ["Game28"],
+    "createDate": "2023-12-30",
+    "lastModifyDate": "2023-12-30",
+    "importPlugin": {
+      "plugin": "gdtf",
+      "date": "2026-12-01",
+      "comment": "GDTF v1.2 fixture type ID: 16B17E40-09F7-491C-8293-FB783651531A"
+    }
+  },
+  "wheels": {
+    "ColorWheel": {
+      "slots": [
+        {
+          "type": "Open"
+        },
+        {
+          "type": "Color",
+          "name": "Red",
+          "colors": ["#e40100"]
+        },
+        {
+          "type": "Color",
+          "name": "Green",
+          "colors": ["#00e400"]
+        },
+        {
+          "type": "Color",
+          "name": "Yellow",
+          "colors": ["#e4e400"]
+        },
+        {
+          "type": "Color",
+          "name": "Blue",
+          "colors": ["#0000e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Magenta",
+          "colors": ["#e404e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Orange",
+          "colors": ["#e47700"]
+        },
+        {
+          "type": "Color",
+          "name": "Cyan",
+          "colors": ["#07e4e4"]
+        }
+      ]
+    },
+    "StaticGoboWheel": {
+      "slots": [
+        {
+          "type": "Open"
+        },
+        {
+          "type": "Color",
+          "name": "Smallest hole",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Small hole",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Medium hole",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Hole",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Fan 1",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Fan 2",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "4 small holes",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Ring",
+          "colors": ["#e4e4e4"]
+        }
+      ]
+    },
+    "RotatingGoboWheel": {
+      "slots": [
+        {
+          "type": "Open"
+        },
+        {
+          "type": "Color",
+          "name": "Rotation hole",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Diabolo",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "4 flames",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Star nevel",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Red spirals",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Blue windmill",
+          "colors": ["#e4e4e4"]
+        }
+      ]
+    },
+    "Prism": {
+      "slots": [
+        {
+          "type": "Color",
+          "name": "8 Facette Prism",
+          "colors": ["#e4e4e4"]
+        }
+      ]
+    }
+  },
+  "availableChannels": {
+    "P": {
+      "fineChannelAliases": ["P fine"],
+      "capabilities": [
+        {
+          "dmxRange": [0, 32767],
+          "type": "Pan",
+          "angleStart": "-270deg",
+          "angleEnd": "270deg"
+        },
+        {
+          "dmxRange": [32768, 32768],
+          "type": "Pan",
+          "angleStart": "-270deg",
+          "angleEnd": "270deg",
+          "comment": "Home"
+        },
+        {
+          "dmxRange": [32769, 65535],
+          "type": "Pan",
+          "angleStart": "-270deg",
+          "angleEnd": "270deg"
+        }
+      ]
+    },
+    "T": {
+      "fineChannelAliases": ["T fine"],
+      "capabilities": [
+        {
+          "dmxRange": [0, 32767],
+          "type": "Tilt",
+          "angleStart": "-135deg",
+          "angleEnd": "135deg"
+        },
+        {
+          "dmxRange": [32768, 32768],
+          "type": "Tilt",
+          "angleStart": "-135deg",
+          "angleEnd": "135deg",
+          "comment": "Home"
+        },
+        {
+          "dmxRange": [32769, 65535],
+          "type": "Tilt",
+          "angleStart": "-135deg",
+          "angleEnd": "135deg"
+        }
+      ]
+    },
+    "Pos MSpeed": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "PanTiltSpeed",
+          "speedStart": 0,
+          "speedEnd": 1,
+          "comment": "Fast"
+        },
+        {
+          "dmxRange": [1, 254],
+          "type": "PanTiltSpeed",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "PanTiltSpeed",
+          "speedStart": 0,
+          "speedEnd": 1,
+          "comment": "Slow"
+        }
+      ]
+    },
+    "Dim": {
+      "highlightValue": 255,
+      "capability": {
+        "type": "Intensity",
+        "brightnessStart": 0,
+        "brightnessEnd": 1
+      }
+    },
+    "Sh1": {
+      "highlightValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 7],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Open"
+        },
+        {
+          "dmxRange": [8, 8],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "10Hz",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [9, 249],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "10Hz"
+        },
+        {
+          "dmxRange": [250, 250],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "10Hz",
+          "comment": "Fast"
+        },
+        {
+          "dmxRange": [251, 255],
+          "type": "NoFunction"
+        }
+      ]
+    },
+    "C1": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 15],
+          "type": "WheelSlot",
+          "wheel": "ColorWheel",
+          "slotNumber": 1
+        },
+        {
+          "dmxRange": [16, 31],
+          "type": "WheelSlot",
+          "wheel": "ColorWheel",
+          "slotNumber": 2
+        },
+        {
+          "dmxRange": [32, 47],
+          "type": "WheelSlot",
+          "wheel": "ColorWheel",
+          "slotNumber": 3
+        },
+        {
+          "dmxRange": [48, 63],
+          "type": "WheelSlot",
+          "wheel": "ColorWheel",
+          "slotNumber": 4
+        },
+        {
+          "dmxRange": [64, 79],
+          "type": "WheelSlot",
+          "wheel": "ColorWheel",
+          "slotNumber": 5
+        },
+        {
+          "dmxRange": [80, 95],
+          "type": "WheelSlot",
+          "wheel": "ColorWheel",
+          "slotNumber": 6
+        },
+        {
+          "dmxRange": [96, 111],
+          "type": "WheelSlot",
+          "wheel": "ColorWheel",
+          "slotNumber": 7
+        },
+        {
+          "dmxRange": [112, 127],
+          "type": "WheelSlot",
+          "wheel": "ColorWheel",
+          "slotNumber": 8
+        },
+        {
+          "dmxRange": [128, 128],
+          "type": "WheelRotation",
+          "wheel": "ColorWheel",
+          "speedStart": "1rpm",
+          "speedEnd": "45rpm",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [129, 190],
+          "type": "WheelRotation",
+          "wheel": "ColorWheel",
+          "speedStart": "1rpm",
+          "speedEnd": "45rpm"
+        },
+        {
+          "dmxRange": [191, 191],
+          "type": "WheelRotation",
+          "wheel": "ColorWheel",
+          "speedStart": "1rpm",
+          "speedEnd": "45rpm",
+          "comment": "Fast"
+        },
+        {
+          "dmxRange": [192, 192],
+          "type": "WheelRotation",
+          "wheel": "ColorWheel",
+          "speedStart": "-1rpm",
+          "speedEnd": "-45rpm",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [193, 254],
+          "type": "WheelRotation",
+          "wheel": "ColorWheel",
+          "speedStart": "-1rpm",
+          "speedEnd": "-45rpm"
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "WheelRotation",
+          "wheel": "ColorWheel",
+          "speedStart": "-1rpm",
+          "speedEnd": "-45rpm",
+          "comment": "Fast"
+        }
+      ]
+    },
+    "G1": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 6],
+          "type": "WheelSlot",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 1
+        },
+        {
+          "dmxRange": [7, 13],
+          "type": "WheelSlot",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 2
+        },
+        {
+          "dmxRange": [14, 20],
+          "type": "WheelSlot",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 3
+        },
+        {
+          "dmxRange": [21, 27],
+          "type": "WheelSlot",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 4
+        },
+        {
+          "dmxRange": [28, 34],
+          "type": "WheelSlot",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 5
+        },
+        {
+          "dmxRange": [35, 41],
+          "type": "WheelSlot",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 6
+        },
+        {
+          "dmxRange": [42, 48],
+          "type": "WheelSlot",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 7
+        },
+        {
+          "dmxRange": [49, 55],
+          "type": "WheelSlot",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 8
+        },
+        {
+          "dmxRange": [56, 63],
+          "type": "WheelSlot",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 9
+        },
+        {
+          "dmxRange": [64, 70],
+          "type": "WheelShake",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 9,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz"
+        },
+        {
+          "dmxRange": [71, 77],
+          "type": "WheelShake",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 8,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz"
+        },
+        {
+          "dmxRange": [78, 84],
+          "type": "WheelShake",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 7,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz"
+        },
+        {
+          "dmxRange": [85, 91],
+          "type": "WheelShake",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 6,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz"
+        },
+        {
+          "dmxRange": [92, 98],
+          "type": "WheelShake",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 5,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz"
+        },
+        {
+          "dmxRange": [99, 105],
+          "type": "WheelShake",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 4,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz"
+        },
+        {
+          "dmxRange": [106, 112],
+          "type": "WheelShake",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 3,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz"
+        },
+        {
+          "dmxRange": [113, 119],
+          "type": "WheelShake",
+          "wheel": "StaticGoboWheel",
+          "slotNumber": 2,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz"
+        },
+        {
+          "dmxRange": [120, 127],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [128, 128],
+          "type": "WheelRotation",
+          "wheel": "StaticGoboWheel",
+          "speedStart": "1rpm",
+          "speedEnd": "45rpm",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [129, 190],
+          "type": "WheelRotation",
+          "wheel": "StaticGoboWheel",
+          "speedStart": "1rpm",
+          "speedEnd": "45rpm"
+        },
+        {
+          "dmxRange": [191, 191],
+          "type": "WheelRotation",
+          "wheel": "StaticGoboWheel",
+          "speedStart": "1rpm",
+          "speedEnd": "45rpm",
+          "comment": "Fast"
+        },
+        {
+          "dmxRange": [192, 192],
+          "type": "WheelRotation",
+          "wheel": "StaticGoboWheel",
+          "speedStart": "-1rpm",
+          "speedEnd": "-45rpm",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [193, 254],
+          "type": "WheelRotation",
+          "wheel": "StaticGoboWheel",
+          "speedStart": "-1rpm",
+          "speedEnd": "-45rpm"
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "WheelRotation",
+          "wheel": "StaticGoboWheel",
+          "speedStart": "-1rpm",
+          "speedEnd": "-45rpm",
+          "comment": "Fast"
+        }
+      ]
+    },
+    "G2": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 15],
+          "type": "WheelSlot",
+          "wheel": "RotatingGoboWheel",
+          "slotNumber": 1
+        },
+        {
+          "dmxRange": [16, 31],
+          "type": "WheelSlot",
+          "wheel": "RotatingGoboWheel",
+          "slotNumber": 2
+        },
+        {
+          "dmxRange": [32, 47],
+          "type": "WheelSlot",
+          "wheel": "RotatingGoboWheel",
+          "slotNumber": 3
+        },
+        {
+          "dmxRange": [48, 63],
+          "type": "WheelSlot",
+          "wheel": "RotatingGoboWheel",
+          "slotNumber": 4
+        },
+        {
+          "dmxRange": [64, 79],
+          "type": "WheelSlot",
+          "wheel": "RotatingGoboWheel",
+          "slotNumber": 5
+        },
+        {
+          "dmxRange": [80, 95],
+          "type": "WheelSlot",
+          "wheel": "RotatingGoboWheel",
+          "slotNumber": 6
+        },
+        {
+          "dmxRange": [96, 127],
+          "type": "WheelSlot",
+          "wheel": "RotatingGoboWheel",
+          "slotNumber": 7
+        },
+        {
+          "dmxRange": [128, 128],
+          "type": "WheelRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "1rpm",
+          "speedEnd": "45rpm",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [129, 190],
+          "type": "WheelRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "1rpm",
+          "speedEnd": "45rpm"
+        },
+        {
+          "dmxRange": [191, 191],
+          "type": "WheelRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "1rpm",
+          "speedEnd": "45rpm",
+          "comment": "Fast"
+        },
+        {
+          "dmxRange": [192, 192],
+          "type": "WheelRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "-1rpm",
+          "speedEnd": "-45rpm",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [193, 254],
+          "type": "WheelRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "-1rpm",
+          "speedEnd": "-45rpm"
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "WheelRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "-1rpm",
+          "speedEnd": "-45rpm",
+          "comment": "Fast"
+        }
+      ]
+    },
+    "G2 <>": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 14],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [15, 95],
+          "type": "WheelSlotRotation",
+          "wheel": "RotatingGoboWheel",
+          "angleStart": "180deg",
+          "angleEnd": "0deg",
+          "comment": "Index"
+        },
+        {
+          "dmxRange": [96, 135],
+          "type": "WheelShake",
+          "wheel": "RotatingGoboWheel",
+          "isShaking": "slot",
+          "slotNumber": 0,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz",
+          "comment": "0-90"
+        },
+        {
+          "dmxRange": [136, 155],
+          "type": "WheelShake",
+          "wheel": "RotatingGoboWheel",
+          "isShaking": "slot",
+          "slotNumber": 0,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz",
+          "comment": "0-180"
+        },
+        {
+          "dmxRange": [156, 175],
+          "type": "WheelShake",
+          "wheel": "RotatingGoboWheel",
+          "isShaking": "slot",
+          "slotNumber": 0,
+          "shakeSpeedStart": "0.5Hz",
+          "shakeSpeedEnd": "3Hz",
+          "comment": "0-270"
+        },
+        {
+          "dmxRange": [176, 176],
+          "type": "WheelSlotRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "0.16666666666666669rpm",
+          "speedEnd": "90rpm",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [177, 214],
+          "type": "WheelSlotRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "0.16666666666666669rpm",
+          "speedEnd": "90rpm"
+        },
+        {
+          "dmxRange": [215, 215],
+          "type": "WheelSlotRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "0.16666666666666669rpm",
+          "speedEnd": "90rpm",
+          "comment": "Fast"
+        },
+        {
+          "dmxRange": [216, 216],
+          "type": "WheelSlotRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "-0.16666666666666669rpm",
+          "speedEnd": "-90rpm",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [217, 254],
+          "type": "WheelSlotRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "-0.16666666666666669rpm",
+          "speedEnd": "-90rpm"
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "WheelSlotRotation",
+          "wheel": "RotatingGoboWheel",
+          "speedStart": "-0.16666666666666669rpm",
+          "speedEnd": "-90rpm",
+          "comment": "Fast"
+        }
+      ]
+    },
+    "Focus1": {
+      "capability": {
+        "type": "Focus",
+        "distanceStart": 0,
+        "distanceEnd": 1,
+        "comment": "Hazy to Clear"
+      }
+    },
+    "Prism1": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 63],
+          "type": "Prism",
+          "comment": "No Prism"
+        },
+        {
+          "dmxRange": [64, 255],
+          "type": "Prism",
+          "comment": "Prism"
+        }
+      ]
+    },
+    "Rotate1": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 15],
+          "type": "PrismRotation",
+          "angle": "stop",
+          "comment": "Stop"
+        },
+        {
+          "dmxRange": [16, 16],
+          "type": "PrismRotation",
+          "speedStart": "0.16666666666666669rpm",
+          "speedEnd": "60rpm",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [17, 134],
+          "type": "PrismRotation",
+          "speedStart": "0.16666666666666669rpm",
+          "speedEnd": "60rpm"
+        },
+        {
+          "dmxRange": [135, 135],
+          "type": "PrismRotation",
+          "speedStart": "0.16666666666666669rpm",
+          "speedEnd": "60rpm",
+          "comment": "Fast"
+        },
+        {
+          "dmxRange": [136, 136],
+          "type": "PrismRotation",
+          "speedStart": "-0.16666666666666669rpm",
+          "speedEnd": "-60rpm",
+          "comment": "Slow"
+        },
+        {
+          "dmxRange": [137, 254],
+          "type": "PrismRotation",
+          "speedStart": "-0.16666666666666669rpm",
+          "speedEnd": "-60rpm"
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "PrismRotation",
+          "speedStart": "-0.16666666666666669rpm",
+          "speedEnd": "-60rpm",
+          "comment": "Fast"
+        }
+      ]
+    },
+    "FX1": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 7],
+          "type": "Effect",
+          "effectName": "No Action",
+          "speed": 0
+        },
+        {
+          "dmxRange": [8, 131],
+          "type": "Effect",
+          "effectName": "Auto Mode",
+          "speed": 0
+        },
+        {
+          "dmxRange": [132, 255],
+          "type": "Effect",
+          "effectName": "Sound Mode",
+          "speed": 0
+        }
+      ]
+    },
+    "Fixture Global Reset": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 249],
+          "type": "Maintenance",
+          "parameter": 0,
+          "comment": "No Function"
+        },
+        {
+          "dmxRange": [250, 253],
+          "type": "Maintenance",
+          "parameter": 1,
+          "comment": "Reset"
+        },
+        {
+          "dmxRange": [254, 255],
+          "type": "NoFunction"
+        }
+      ]
+    },
+    "P 2": {
+      "name": "P",
+      "capabilities": [
+        {
+          "dmxRange": [0, 127],
+          "type": "Pan",
+          "angleStart": "-270deg",
+          "angleEnd": "270deg"
+        },
+        {
+          "dmxRange": [128, 128],
+          "type": "Pan",
+          "angleStart": "-270deg",
+          "angleEnd": "270deg",
+          "comment": "Home"
+        },
+        {
+          "dmxRange": [129, 255],
+          "type": "Pan",
+          "angleStart": "-270deg",
+          "angleEnd": "270deg"
+        }
+      ]
+    },
+    "T 2": {
+      "name": "T",
+      "capabilities": [
+        {
+          "dmxRange": [0, 127],
+          "type": "Tilt",
+          "angleStart": "-135deg",
+          "angleEnd": "135deg"
+        },
+        {
+          "dmxRange": [128, 128],
+          "type": "Tilt",
+          "angleStart": "-135deg",
+          "angleEnd": "135deg",
+          "comment": "Home"
+        },
+        {
+          "dmxRange": [129, 255],
+          "type": "Tilt",
+          "angleStart": "-135deg",
+          "angleEnd": "135deg"
+        }
+      ]
+    }
+  },
+  "modes": [
+    {
+      "name": "16 Channel Mode",
+      "channels": [
+        "P",
+        "P fine",
+        "T",
+        "T fine",
+        "Pos MSpeed",
+        "Dim",
+        "Sh1",
+        "C1",
+        "G1",
+        "G2",
+        "G2 <>",
+        "Focus1",
+        "Prism1",
+        "Rotate1",
+        "FX1",
+        "Fixture Global Reset"
+      ]
+    },
+    {
+      "name": "14 Channel Mode",
+      "channels": [
+        "P",
+        "P fine",
+        "T",
+        "T fine",
+        "Pos MSpeed",
+        "Dim",
+        "Sh1",
+        "C1",
+        "G1",
+        "Focus1",
+        "Prism1",
+        "Rotate1",
+        "FX1",
+        "Fixture Global Reset"
+      ]
+    },
+    {
+      "name": "12 Channel Mode",
+      "channels": [
+        "P 2",
+        "T 2",
+        "Pos MSpeed",
+        "Dim",
+        "Sh1",
+        "C1",
+        "G1",
+        "G2",
+        "G2 <>",
+        "Focus1",
+        "Prism1",
+        "Rotate1"
+      ]
+    },
+    {
+      "name": "10 Channel Mode",
+      "channels": [
+        "P 2",
+        "T 2",
+        "Pos MSpeed",
+        "Dim",
+        "Sh1",
+        "C1",
+        "G1",
+        "Focus1",
+        "Prism1",
+        "Rotate1"
+      ]
+    }
+  ]
+}
