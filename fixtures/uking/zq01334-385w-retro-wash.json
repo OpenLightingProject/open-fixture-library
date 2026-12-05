@@ -1,0 +1,93 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "ZQ01334 385W Retro Wash",
+  "categories": ["Pixel Bar", "Color Changer"],
+  "meta": {
+    "authors": ["RobinUS2"],
+    "createDate": "2026-12-05",
+    "lastModifyDate": "2026-12-05"
+  },
+  "comment": "A tower of six heads, each with a warm white COB and an RGB light. Chart from the printed manual. The effect ranges step by seven (5-11, 12-18, ...); the pages abbreviate them with 'Data increases by 6'.",
+  "physical": {
+    "power": 385,
+    "bulb": {"type": "LED"},
+    "DMXconnector": "3-pin"
+  },
+  "availableChannels": {
+    "Dimmer": {"capability": {"type": "Intensity"}},
+    "Strobe": {
+      "capabilities": [
+        {"dmxRange": [0, 3], "type": "NoFunction"},
+        {"dmxRange": [4, 255], "type": "ShutterStrobe", "shutterEffect": "Strobe", "speedStart": "slow", "speedEnd": "fast", "comment": "synchronous strobe"}
+      ]
+    },
+    "Warm White COB 1": {"capability": {"type": "ColorIntensity", "color": "Warm White"}},
+    "Warm White COB 2": {"capability": {"type": "ColorIntensity", "color": "Warm White"}},
+    "Warm White COB 3": {"capability": {"type": "ColorIntensity", "color": "Warm White"}},
+    "Warm White COB 4": {"capability": {"type": "ColorIntensity", "color": "Warm White"}},
+    "Warm White COB 5": {"capability": {"type": "ColorIntensity", "color": "Warm White"}},
+    "Warm White COB 6": {"capability": {"type": "ColorIntensity", "color": "Warm White"}},
+    "Red": {"capability": {"type": "ColorIntensity", "color": "Red"}},
+    "Green": {"capability": {"type": "ColorIntensity", "color": "Green"}},
+    "Blue": {"capability": {"type": "ColorIntensity", "color": "Blue"}},
+    "Warm White COB effect": {
+      "capabilities": [
+        {"dmxRange": [0, 4], "type": "NoFunction"},
+        {"dmxRange": [5, 214], "type": "Effect", "effectName": "Warm white COB effects 1 to 30", "comment": "effect n starts at 5 + 7 * (n - 1): 5-11 is effect 1, 12-18 effect 2, ..., 208-214 effect 30"},
+        {"dmxRange": [215, 239], "type": "Effect", "effectName": "Warm white COB effect with auxiliary light effect"},
+        {"dmxRange": [240, 244], "type": "Effect", "effectName": "Sound control effect 1", "soundControlled": true},
+        {"dmxRange": [245, 249], "type": "Effect", "effectName": "Sound control effect 2", "soundControlled": true},
+        {"dmxRange": [250, 255], "type": "Effect", "effectName": "Sound control effect 3", "soundControlled": true}
+      ]
+    },
+    "COB effect speed": {
+      "capabilities": [
+        {"dmxRange": [0, 127], "type": "EffectSpeed", "speedStart": "slow", "speedEnd": "fast", "comment": "forward; in sound control 0-255 is the sensitivity"},
+        {"dmxRange": [128, 255], "type": "EffectSpeed", "speedStart": "slow", "speedEnd": "fast", "comment": "reverse"}
+      ]
+    },
+    "Auxiliary light effect": {
+      "capabilities": [
+        {"dmxRange": [0, 4], "type": "NoFunction"},
+        {"dmxRange": [5, 255], "type": "Effect", "effectName": "Auxiliary light effects 1 to 30", "comment": "effect n starts at 5 + 7 * (n - 1): 5-11 is effect 1, ..., 201-207 effect 29, 208-255 effect 30"}
+      ]
+    },
+    "Auxiliary effect speed": {
+      "capabilities": [
+        {"dmxRange": [0, 127], "type": "EffectSpeed", "speedStart": "slow", "speedEnd": "fast", "comment": "forward"},
+        {"dmxRange": [128, 255], "type": "EffectSpeed", "speedStart": "slow", "speedEnd": "fast", "comment": "reverse"}
+      ]
+    },
+    "Red 1": {"capability": {"type": "ColorIntensity", "color": "Red"}},
+    "Green 1": {"capability": {"type": "ColorIntensity", "color": "Green"}},
+    "Blue 1": {"capability": {"type": "ColorIntensity", "color": "Blue"}},
+    "Red 2": {"capability": {"type": "ColorIntensity", "color": "Red"}},
+    "Green 2": {"capability": {"type": "ColorIntensity", "color": "Green"}},
+    "Blue 2": {"capability": {"type": "ColorIntensity", "color": "Blue"}},
+    "Red 3": {"capability": {"type": "ColorIntensity", "color": "Red"}},
+    "Green 3": {"capability": {"type": "ColorIntensity", "color": "Green"}},
+    "Blue 3": {"capability": {"type": "ColorIntensity", "color": "Blue"}},
+    "Red 4": {"capability": {"type": "ColorIntensity", "color": "Red"}},
+    "Green 4": {"capability": {"type": "ColorIntensity", "color": "Green"}},
+    "Blue 4": {"capability": {"type": "ColorIntensity", "color": "Blue"}},
+    "Red 5": {"capability": {"type": "ColorIntensity", "color": "Red"}},
+    "Green 5": {"capability": {"type": "ColorIntensity", "color": "Green"}},
+    "Blue 5": {"capability": {"type": "ColorIntensity", "color": "Blue"}},
+    "Red 6": {"capability": {"type": "ColorIntensity", "color": "Red"}},
+    "Green 6": {"capability": {"type": "ColorIntensity", "color": "Green"}},
+    "Blue 6": {"capability": {"type": "ColorIntensity", "color": "Blue"}}
+  },
+  "modes": [
+    {
+      "name": "15-channel",
+      "shortName": "15ch",
+      "channels": ["Dimmer", "Strobe", "Warm White COB 1", "Warm White COB 2", "Warm White COB 3", "Warm White COB 4", "Warm White COB 5", "Warm White COB 6", "Red", "Green", "Blue", "Warm White COB effect", "COB effect speed", "Auxiliary light effect", "Auxiliary effect speed"]
+    },
+    {
+      "name": "33-channel",
+      "shortName": "33ch",
+      "channels": ["Dimmer", "Strobe", "Warm White COB 1", "Warm White COB 2", "Warm White COB 3", "Warm White COB 4", "Warm White COB 5", "Warm White COB 6", "Red", "Green", "Blue", "Warm White COB effect", "COB effect speed", "Auxiliary light effect", "Auxiliary effect speed",
+        "Red 1", "Green 1", "Blue 1", "Red 2", "Green 2", "Blue 2", "Red 3", "Green 3", "Blue 3", "Red 4", "Green 4", "Blue 4", "Red 5", "Green 5", "Blue 5", "Red 6", "Green 6", "Blue 6"]
+    }
+  ]
+}
