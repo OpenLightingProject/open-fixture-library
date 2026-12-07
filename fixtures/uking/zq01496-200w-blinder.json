@@ -1,0 +1,136 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "ZQ01496 200W Dual Color COB Blinder",
+  "shortName": "ZQ01496",
+  "categories": ["Blinder"],
+  "meta": {
+    "authors": ["Thomas Borgogno"],
+    "createDate": "2026-12-03",
+    "lastModifyDate": "2026-12-03"
+  },
+  "links": {
+    "manual": [
+      "https://www.uking-online.com/cdn/shop/files/ZQ01496-200W-dual-color-COB-audience-light-2.pdf"
+    ],
+    "productPage": [
+      "https://www.uking-online.com/products/200w-double-color-two-eyes-cob-par-light-fill-light-lighting"
+    ],
+    "video": [
+      "https://youtu.be/Fn3UzaUx3-g"
+    ]
+  },
+  "physical": {
+    "dimensions": [345, 210, 180],
+    "weight": 3.1,
+    "power": 200,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "2× COB LED (warm white + cold white)"
+    }
+  },
+  "matrix": {
+    "pixelCount": [2, 1, 1]
+  },
+  "templateChannels": {
+    "Warm White $pixelKey": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Warm White"
+      }
+    },
+    "Cold White $pixelKey": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Cold White"
+      }
+    }
+  },
+  "availableChannels": {
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Strobe": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 10],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        },
+        {
+          "dmxRange": [11, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "20Hz"
+        }
+      ]
+    },
+    "Lighting Mode": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 39],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [40, 79],
+          "type": "Effect",
+          "effectPreset": "ColorJump"
+        },
+        {
+          "dmxRange": [80, 119],
+          "type": "Effect",
+          "effectPreset": "ColorFade"
+        },
+        {
+          "dmxRange": [120, 159],
+          "type": "Effect",
+          "effectName": "Color pulse change"
+        },
+        {
+          "dmxRange": [160, 199],
+          "type": "Effect",
+          "effectName": "Color mutation"
+        },
+        {
+          "dmxRange": [200, 239],
+          "type": "Effect",
+          "effectName": "Automatic mode"
+        },
+        {
+          "dmxRange": [240, 255],
+          "type": "Effect",
+          "effectName": "Sound mode",
+          "soundControlled": true
+        }
+      ]
+    },
+    "Speed / Sound Sensitivity": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast",
+        "comment": "Speed slow to fast (sound sensitivity small to large in sound mode)"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "8-channel",
+      "shortName": "8ch",
+      "channels": [
+        "Dimmer",
+        "Strobe",
+        "Lighting Mode",
+        "Speed / Sound Sensitivity",
+        {
+          "insert": "matrixChannels",
+          "repeatFor": "eachPixelXYZ",
+          "channelOrder": "perPixel",
+          "templateChannels": ["Warm White $pixelKey", "Cold White $pixelKey"]
+        }
+      ]
+    }
+  ]
+}
