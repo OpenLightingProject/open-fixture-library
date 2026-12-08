@@ -77,6 +77,7 @@ const stylisticRules = {
   '@stylistic/curly-newline': ['error', 'always'],
   '@stylistic/function-call-spacing': 'error',
   '@stylistic/linebreak-style': 'error',
+  '@stylistic/list-style': 'off', // too restrictive
   '@stylistic/no-confusing-arrow': 'error',
   '@stylistic/quotes': ['error', 'single'],
 };
@@ -104,6 +105,7 @@ const importRules = {
   'import-x/first': 'error',
   'import-x/newline-after-import': 'error',
   'import-x/no-commonjs': ['error', { allowConditionalRequire: false }],
+  'import-x/no-duplicates': ['error', { considerReexports: true }],
   'import-x/no-dynamic-require': 'error',
   'import-x/no-unresolved': ['error', {
     ignore: [
@@ -256,6 +258,7 @@ const vueRules = {
   'vue/no-boolean-default': ['error', 'default-false'],
   'vue/no-duplicate-class-names': 'error',
   'vue/no-empty-component-block': 'error',
+  'vue/no-deprecated-html-elements': 'error',
   'vue/no-mutating-props': 'warn', // reduced from `error` in the preset
   'vue/no-undef-components': ['error', {
     ignorePatterns: [
