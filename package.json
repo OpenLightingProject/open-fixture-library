@@ -106,10 +106,16 @@
     "widdershins": "^4.0.1"
   },
   "overrides": {
+    "@nuxtjs/youch@4.2.3": {
+      "cookie": "0.7.2"
+    },
     "broken-link-checker@^0.7.8": {
       "useragent@2.3.0": {
         "tmp": "^0.2.7"
       }
+    },
+    "cookie-universal@2.2.2": {
+      "cookie": "0.7.2"
     },
     "external-editor@3.1.0": {
       "tmp": "^0.2.7"
