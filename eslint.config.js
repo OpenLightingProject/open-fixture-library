@@ -86,6 +86,7 @@ const importRules = {
   'import-x/extensions': ['error', 'ignorePackages'],
   'import-x/first': 'error',
   'import-x/newline-after-import': 'error',
+  'import-x/no-duplicates': ['error', { considerReexports: true }],
   'import-x/no-commonjs': ['error', { allowConditionalRequire: false }],
   'import-x/no-dynamic-require': 'error',
   'import-x/no-unresolved': ['error', {
