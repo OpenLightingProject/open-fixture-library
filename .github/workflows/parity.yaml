@@ -9,11 +9,15 @@ concurrency:
   group: parity-${{ github.ref }}
   cancel-in-progress: true
 
+permissions: {}
+
 jobs:
   parity:
     name: Nuxt 2 parity
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: read
     # Scheduled runs would only be useful in the canonical repository; forks can
     # still start the workflow manually.
     if: github.repository == 'OpenLightingProject/open-fixture-library' || github.event_name == 'workflow_dispatch'
@@ -21,15 +25,14 @@ jobs:
       BASELINE_DIR: ${{ github.workspace }}/.worktrees/nuxt2-baseline
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # complete history, so the baseline commit is available
+          persist-credentials: false
       - name: Setup Node.js v26
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-      - name: Setup npm v12
-        run: npm install --global npm@12
       - name: Fetch canonical Nuxt 2 baseline
         # In a fork, origin/master may lag behind the upstream master that the
         # parity suite expects, so fetch the canonical repository as `upstream`.
@@ -40,7 +43,7 @@ jobs:
       - name: Create Nuxt 2 baseline worktree
         run: scripts/parity.sh --prepare
       - name: Restore npm cache
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.npm
           key: ${{ runner.os }}-npm-parity-${{ hashFiles('package-lock.json', '.worktrees/nuxt2-baseline/package-lock.json') }}
@@ -52,7 +55,7 @@ jobs:
         run: scripts/parity.sh
       - name: Upload parity logs
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: parity-logs
           path: tmp/parity/
