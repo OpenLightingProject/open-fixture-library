@@ -14,7 +14,6 @@
   "scripts": {
     "dev": "nuxt dev",
     "start": "nuxt start",
-
     "build": "npm run build-without-nuxt && npm run build:nuxt",
     "build-without-nuxt": "npm run build:register && npm run build:plugin-data && npm run build:test-fixtures && npm run build:model-docs && npm run build:api-docs",
     "build:nuxt": "nuxt build",
@@ -23,16 +22,15 @@
     "build:test-fixtures": "node cli/build-test-fixtures.js",
     "build:model-docs": "jsdoc2md --private --files lib/model/*.js > docs/model-api.md",
     "build:api-docs": "widdershins --code true --language_tabs --omitBody true --omitHeader true --resolve true --outfile docs/rest-api.md ui/api/openapi.json && eslint --fix docs/rest-api.md",
-
     "clean": "rm -rf .nuxt tmp",
     "update-package-lock": "rm package-lock.json && npm install && npm audit fix && npx update-browserslist-db@latest",
-
     "lint": "npm run lint:eslint && npm run lint:stylelint",
     "lint:eslint": "eslint --cache",
     "lint:eslint-errors-only": "eslint --cache --quiet",
     "lint:stylelint": "stylelint **/*.scss **/*.vue",
-
     "test": "npm run lint && npm run test:fixtures-valid",
+    "test:browser": "node tests/with-server.js \"playwright test\"",
+    "test:types": "tsc --noEmit",
     "test:dmx-value-scaling": "vitest run tests/dmx-value-scaling.test.js",
     "test:fixtures-valid": "node tests/fixtures-valid.js -a",
     "test:http-status": "node tests/with-server.js \"vitest run tests/http-status.test.js\"",
@@ -75,8 +73,10 @@
   "devDependencies": {
     "@eslint/js": "~10.0.1",
     "@eslint/markdown": "~9.0.0",
+    "@playwright/test": "^1.65.2",
     "@stylistic/eslint-plugin": "~6.1.0",
     "@stylistic/stylelint-config": "~5.0.0",
+    "@types/node": "^26.6.12",
     "@vitest/eslint-plugin": "^1.6.28",
     "broken-link-checker": "^0.7.8",
     "dir-compare": "^5.0.0",
@@ -85,6 +85,7 @@
     "eslint-plugin-import-x": "~4.19.0",
     "eslint-plugin-jsdoc": "~65.0.0",
     "eslint-plugin-jsonc": "~3.4.2",
+    "eslint-plugin-playwright": "^2.12.2",
     "eslint-plugin-promise": "~7.3.0",
     "eslint-plugin-sonarjs": "~4.2.3",
     "eslint-plugin-unicorn": "~80.0.0",
@@ -101,6 +102,8 @@
     "stylelint-config-recess-order": "~7.10.2",
     "stylelint-config-standard-scss": "~17.0.0",
     "stylelint-order": "~9.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2",
     "vue-eslint-parser": "~10.5.1",
     "widdershins": "^4.0.1"
