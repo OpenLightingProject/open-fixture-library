@@ -138,6 +138,9 @@
       "tmp": "^0.2.7"
     },
     "jsonpointer": "^5.0.1",
+    "micromark-extension-math": {
+      "katex": "^0.18.2"
+    },
     "nuxt@~2.18.1": {
       "source-map-resolve@0.5.3": {
         "decode-uri-component": "^0.5.0"
