@@ -20,10 +20,8 @@
 
       <section v-if="videos" class="fixture-videos">
         <div v-for="video of videos" :key="video.url" class="fixture-video">
-          <EmbettyVideo
-            :type="video.type"
-            :video-id="video.videoId"
-            :start-at="video.startAt"
+          <FixtureVideo
+            :video="video"
             server-url="https://embetty.open-fixture-library.org" />
           <a
             :href="video.url"
@@ -208,7 +206,6 @@
 </style>
 
 <script>
-import { EmbettyVideo } from 'embetty-vue';
 import { booleanProp, instanceOfProp, stringProp } from 'vue-ts-types';
 import Fixture from '../../../lib/model/Fixture.js';
 import { linksProperties } from '../../../lib/schema-properties.js';
@@ -221,17 +218,18 @@ import FixturePageWheel from '../../components/fixture-page/FixturePageWheel.vue
 import HelpWantedMessage from '../../components/HelpWantedMessage.vue';
 import LabeledValue from '../../components/LabeledValue.vue';
 import MasonryCardContainer from '../../components/MasonryCardContainer.vue';
+import FixtureVideo from './FixtureVideo.vue';
 
 const VIDEOS_TO_EMBED = 2;
 
 export default {
   components: {
     CategoryBadge,
-    EmbettyVideo,
     FixturePageMatrix,
     FixturePageMode,
     FixturePagePhysical,
     FixturePageWheel,
+    FixtureVideo,
     HelpWantedMessage,
     LabeledValue,
     MasonryCardContainer,
