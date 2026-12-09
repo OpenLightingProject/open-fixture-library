@@ -6,12 +6,14 @@ import { defineConfig } from 'eslint/config';
 import eslintPluginImport from 'eslint-plugin-import-x';
 import eslintPluginJsdoc from 'eslint-plugin-jsdoc';
 import { configs as eslintPluginJsoncConfigs } from 'eslint-plugin-jsonc';
+import eslintPluginPlaywright from 'eslint-plugin-playwright';
 import eslintPluginPromise from 'eslint-plugin-promise';
 import eslintPluginSonarjs from 'eslint-plugin-sonarjs';
 import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import eslintPluginVue from 'eslint-plugin-vue';
 import eslintPluginVueA11y from 'eslint-plugin-vuejs-accessibility';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 import fixtureJsonArrayFormatRule from './lib/internal-eslint-rules/fixture-json-array-format.js';
 import fixtureJsonObjectFormatRule from './lib/internal-eslint-rules/fixture-json-object-format.js';
 import internalNuxt2EslintPlugin from './lib/internal-eslint-rules/nuxt2/index.js';
@@ -439,6 +441,21 @@ export default defineConfig([
       },
     },
   },
+  {
+    files: ['**/*.ts'],
+    languageOptions: {
+      parser: tseslint.parser,
+    },
+    rules: {
+      // TypeScript reports undefined identifiers and resolves imports itself.
+      'import-x/extensions': 'off',
+      'import-x/no-unresolved': 'off',
+      'no-undef': 'off',
+      // TypeScript declares parameter and return types.
+      'jsdoc/require-param-type': 'off',
+      'jsdoc/require-returns-type': 'off',
+    },
+  },
   ...eslintMarkdown.configs.processor,
   {
     files: ['**/*.md/*.js'],
@@ -496,5 +513,26 @@ export default defineConfig([
   {
     files: ['tests/*.test.js'],
     ...eslintPluginVitest.configs.recommended,
+  },
+  {
+    files: ['tests/e2e/browser/**/*.spec.js'],
+    ...eslintPluginPlaywright.configs['flat/recommended'],
+    rules: {
+      ...eslintPluginPlaywright.configs['flat/recommended'].rules,
+      'playwright/no-commented-out-tests': 'error',
+      'playwright/no-export': 'error',
+      'playwright/no-get-by-title': 'error',
+      'playwright/no-magic-timeouts': 'error',
+      'playwright/no-test-return-statement': 'error',
+      'playwright/prefer-comparison-matcher': 'error',
+      'playwright/prefer-ending-with-an-expect': 'error',
+      'playwright/prefer-equality-matcher': 'error',
+      'playwright/prefer-native-locators': 'error',
+      'playwright/prefer-strict-equal': 'error',
+      'playwright/prefer-to-be': 'error',
+      'playwright/prefer-to-contain': 'error',
+      'playwright/require-annotation-reason': 'error',
+      'playwright/require-to-throw-message': 'error',
+    },
   },
 ]);
