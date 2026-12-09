@@ -106,6 +106,12 @@
     "widdershins": "^4.0.1"
   },
   "overrides": {
+    "@nuxt/loading-screen": {
+      "defu": "6.1.7"
+    },
+    "@nuxtjs/axios": {
+      "defu": "6.1.7"
+    },
     "@nuxtjs/youch@4.2.3": {
       "cookie": "0.7.2"
     },
