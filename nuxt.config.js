@@ -47,7 +47,6 @@ export default {
   },
   css: [
     '~/assets/styles/style.scss',
-    'embetty-vue/dist/embetty-vue.css',
   ],
   publicRuntimeConfig: {
     websiteUrl,
@@ -71,7 +70,7 @@ export default {
         },
       },
     },
-    transpile: ['a11y-dialog', 'embetty-vue', 'uuid', 'vue-ts-types'],
+    transpile: ['a11y-dialog', 'uuid', 'vue-ts-types'],
     babel: {
       plugins: ['@babel/plugin-transform-logical-assignment-operators'],
     },
