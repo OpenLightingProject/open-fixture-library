@@ -21,6 +21,8 @@ fixtures/register.json
 # Temporary files
 tmp/
 .eslintcache
+test-results/
+playwright-report/
 
 # secret files
 server/ofl-secrets.json

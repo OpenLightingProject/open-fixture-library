@@ -33,6 +33,7 @@
     "lint:stylelint": "stylelint **/*.scss **/*.vue",
 
     "test": "npm run lint && npm run test:fixtures-valid",
+    "test:browser": "node tests/with-server.js \"playwright test\"",
     "test:dmx-value-scaling": "vitest run tests/dmx-value-scaling.test.js",
     "test:fixtures-valid": "node tests/fixtures-valid.js -a",
     "test:http-status": "node tests/with-server.js \"vitest run tests/http-status.test.js\"",
@@ -75,6 +76,7 @@
   "devDependencies": {
     "@eslint/js": "~10.0.1",
     "@eslint/markdown": "~9.0.0",
+    "@playwright/test": "^1.65.2",
     "@stylistic/eslint-plugin": "~6.0.2",
     "@stylistic/stylelint-config": "~5.0.0",
     "@vitest/eslint-plugin": "^1.6.28",
