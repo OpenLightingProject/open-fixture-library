@@ -106,22 +106,63 @@
     "widdershins": "^4.0.1"
   },
   "overrides": {
+    "@nuxt/loading-screen": {
+      "defu": "^6.1.7"
+    },
+    "@nuxtjs/axios": {
+      "defu": "^6.1.7"
+    },
+    "@nuxtjs/proxy": {
+      "http-proxy-middleware": "^2.0.12"
+    },
+    "@nuxtjs/youch@4.2.3": {
+      "cookie": "^0.7.2"
+    },
+    "axios": "^1.22.0",
+    "braces": "^3.0.3",
     "broken-link-checker@^0.7.8": {
+      "bhttp": {
+        "form-data2": {
+          "uuid": "^11.1.1"
+        },
+        "tough-cookie": "^4.1.4"
+      },
+      "robots-txt-guard": "^1.0.2",
       "useragent@2.3.0": {
         "tmp": "^0.2.7"
       }
     },
+    "cacache@15.3.0": {
+      "tar": "^8.0.2"
+    },
+    "cookie-universal@2.2.2": {
+      "cookie": "^0.7.2"
+    },
     "external-editor@3.1.0": {
       "tmp": "^0.2.7"
+    },
+    "jsonpointer": "^5.0.1",
+    "micromark-extension-math": {
+      "katex": "^0.18.2"
     },
     "nuxt@~2.18.1": {
       "source-map-resolve@0.5.3": {
         "decode-uri-component": "^0.5.0"
       }
     },
+    "postcss": "^8.5.34",
+    "serialize-javascript": "^7.1.3",
     "widdershins@^4.0.1": {
       "httpsnippet@1.25.0": {
-        "form-data": "3.0.5"
+        "form-data": "^3.0.5"
+      },
+      "swagger2openapi": {
+        "oas-validator": {
+          "ajv": "^6.15.0"
+        }
+      },
+      "yargs": {
+        "yargs-parser": "^13.1.2"
       }
     }
   },
