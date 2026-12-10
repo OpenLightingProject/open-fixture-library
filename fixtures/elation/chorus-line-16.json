@@ -1,0 +1,2400 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Chorus Line 16",
+  "shortName": "ChrsL16",
+  "categories": ["Other"],
+  "meta": {
+    "authors": ["GTAV"],
+    "createDate": "2023-06-13",
+    "lastModifyDate": "2026-05-24",
+    "importPlugin": {
+      "plugin": "gdtf",
+      "date": "2026-12-10",
+      "comment": "GDTF v1.2 fixture type ID: B6ECFC0B-2F25-4F08-AF3E-9733F126D082"
+    }
+  },
+  "comment": "CHORUS LINE 16™ is a 16 pixel bar wash luminaire featuring 40W 4-in-1 RGBW LEDs, motorized 4° to 40° zoom and 220° tilt movement, full pixel control, 2,700K - 7,000K adjustable linear color temperature, 64 color presets and 14 unique color macros, electronic strobe and 16-bit variable dimming curve modes, adjustable LED refresh rate frequency and gamma brightness for flicker free operation for TV and FILM, DMX, RDM, Kling-NET, and Art-NET protocol support, DMX, RJ45 ethernet, and Locking Power Cable in/out connections, 4 button LCD control panel display, dual quick-lock omega bracket rigging, and a multi-voltage universal auto switching power supply (100-240v).",
+  "wheels": {
+    "Color Macro": {
+      "slots": [
+        {
+          "type": "Color",
+          "name": "Color Macro 1",
+          "colors": ["#4ee4d2"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 2",
+          "colors": ["#4ee496"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 3",
+          "colors": ["#4ce469"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 4",
+          "colors": ["#6ee451"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 5",
+          "colors": ["#93e44c"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 6",
+          "colors": ["#c8e451"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 7",
+          "colors": ["#e4d94c"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 8",
+          "colors": ["#e4b549"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 9",
+          "colors": ["#e4984c"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 10",
+          "colors": ["#e47549"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 11",
+          "colors": ["#e45d4c"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 12",
+          "colors": ["#e4464c"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 13",
+          "colors": ["#e4517c"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 14",
+          "colors": ["#e459a5"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 15",
+          "colors": ["#e45cd3"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 16",
+          "colors": ["#d559e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 17",
+          "colors": ["#b154e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 18",
+          "colors": ["#8a57e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 19",
+          "colors": ["#5f4ce4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 20",
+          "colors": ["#5f4ce4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 21",
+          "colors": ["#4388e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 22",
+          "colors": ["#4bb0e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 23",
+          "colors": ["#4bd2e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 24",
+          "colors": ["#91e485"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 25",
+          "colors": ["#e4e08d"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 26",
+          "colors": ["#e49f87"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 27",
+          "colors": ["#e480a9"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 28",
+          "colors": ["#e487e0"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 29",
+          "colors": ["#8b80e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 30",
+          "colors": ["#8b80e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 31",
+          "colors": ["#809ae4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 32",
+          "colors": ["#e4e4e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 33",
+          "colors": ["#e4ba84"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 34",
+          "colors": ["#e3a18d"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 35",
+          "colors": ["#e3ae80"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 36",
+          "colors": ["#e3975d"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 37",
+          "colors": ["#e37100"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 38",
+          "colors": ["#a01800"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 39",
+          "colors": ["#5c0013"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 40",
+          "colors": ["#d2819c"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 41",
+          "colors": ["#c90d5d"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 42",
+          "colors": ["#9f4c9e"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 43",
+          "colors": ["#6f79b4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 44",
+          "colors": ["#8796bf"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 45",
+          "colors": ["#550895"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 46",
+          "colors": ["#002a53"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 47",
+          "colors": ["#0083bc"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 48",
+          "colors": ["#3688bc"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 49",
+          "colors": ["#097cb6"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 50",
+          "colors": ["#0986bf"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 51",
+          "colors": ["#e40100"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 52",
+          "colors": ["#00e400"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 53",
+          "colors": ["#09516c"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 54",
+          "colors": ["#025d98"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 55",
+          "colors": ["#085f99"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 56",
+          "colors": ["#082c53"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 57",
+          "colors": ["#bcc5a5"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 58",
+          "colors": ["#2e9752"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 59",
+          "colors": ["#003128"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 60",
+          "colors": ["#1065c8"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 61",
+          "colors": ["#658fcf"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 62",
+          "colors": ["#97b3dd"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 63",
+          "colors": ["#0000e4"]
+        },
+        {
+          "type": "Color",
+          "name": "Color Macro 64",
+          "colors": ["#e3e3e3"]
+        },
+        {
+          "type": "Color",
+          "name": "Off",
+          "colors": ["#e4e4e4"]
+        }
+      ]
+    }
+  },
+  "availableChannels": {
+    "T": {
+      "fineChannelAliases": ["T fine"],
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Min "
+        },
+        {
+          "dmxRange": [1, 32767],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg"
+        },
+        {
+          "dmxRange": [32768, 32768],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Center"
+        },
+        {
+          "dmxRange": [32769, 65534],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg"
+        },
+        {
+          "dmxRange": [65535, 65535],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Max"
+        }
+      ]
+    },
+    "R": {
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G": {
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B": {
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "White": {
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    },
+    "CTO": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 23],
+          "type": "ColorTemperature",
+          "colorTemperature": 0,
+          "comment": "Open"
+        },
+        {
+          "dmxRange": [24, 255],
+          "type": "ColorTemperature",
+          "colorTemperatureStart": 2700,
+          "colorTemperatureEnd": 7000,
+          "comment": "CTO 2700K  to 7000K"
+        }
+      ]
+    },
+    "C1": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 65
+        },
+        {
+          "dmxRange": [1, 4],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 1
+        },
+        {
+          "dmxRange": [5, 8],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 2,
+          "comment": "Color Macro  2"
+        },
+        {
+          "dmxRange": [9, 12],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 3,
+          "comment": "Color Macro  3"
+        },
+        {
+          "dmxRange": [13, 16],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 4
+        },
+        {
+          "dmxRange": [17, 20],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 5
+        },
+        {
+          "dmxRange": [21, 24],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 6
+        },
+        {
+          "dmxRange": [25, 28],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 7
+        },
+        {
+          "dmxRange": [29, 32],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 8
+        },
+        {
+          "dmxRange": [33, 36],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 9
+        },
+        {
+          "dmxRange": [37, 40],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 10
+        },
+        {
+          "dmxRange": [41, 44],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 11
+        },
+        {
+          "dmxRange": [45, 48],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 12
+        },
+        {
+          "dmxRange": [49, 52],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 13
+        },
+        {
+          "dmxRange": [53, 56],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 14
+        },
+        {
+          "dmxRange": [57, 60],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 15
+        },
+        {
+          "dmxRange": [61, 64],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 16
+        },
+        {
+          "dmxRange": [65, 68],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 17
+        },
+        {
+          "dmxRange": [69, 72],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 18
+        },
+        {
+          "dmxRange": [73, 76],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 19
+        },
+        {
+          "dmxRange": [77, 80],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 20
+        },
+        {
+          "dmxRange": [81, 84],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 21
+        },
+        {
+          "dmxRange": [85, 88],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 22
+        },
+        {
+          "dmxRange": [89, 92],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 23,
+          "comment": "Color Macro  23"
+        },
+        {
+          "dmxRange": [93, 96],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 24
+        },
+        {
+          "dmxRange": [97, 100],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 25
+        },
+        {
+          "dmxRange": [101, 104],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 26
+        },
+        {
+          "dmxRange": [105, 108],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 27
+        },
+        {
+          "dmxRange": [109, 112],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 28
+        },
+        {
+          "dmxRange": [113, 116],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 29
+        },
+        {
+          "dmxRange": [117, 120],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 30
+        },
+        {
+          "dmxRange": [121, 124],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 31
+        },
+        {
+          "dmxRange": [125, 128],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 32
+        },
+        {
+          "dmxRange": [129, 132],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 33
+        },
+        {
+          "dmxRange": [133, 136],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 34
+        },
+        {
+          "dmxRange": [137, 140],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 35
+        },
+        {
+          "dmxRange": [141, 144],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 36
+        },
+        {
+          "dmxRange": [145, 148],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 37
+        },
+        {
+          "dmxRange": [149, 152],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 38
+        },
+        {
+          "dmxRange": [153, 156],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 39
+        },
+        {
+          "dmxRange": [157, 160],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 40
+        },
+        {
+          "dmxRange": [161, 164],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 41
+        },
+        {
+          "dmxRange": [165, 168],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 42
+        },
+        {
+          "dmxRange": [169, 172],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 43
+        },
+        {
+          "dmxRange": [173, 176],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 44
+        },
+        {
+          "dmxRange": [177, 180],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 45
+        },
+        {
+          "dmxRange": [181, 184],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 46
+        },
+        {
+          "dmxRange": [185, 188],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 47
+        },
+        {
+          "dmxRange": [189, 192],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 48
+        },
+        {
+          "dmxRange": [193, 196],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 49
+        },
+        {
+          "dmxRange": [197, 200],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 50
+        },
+        {
+          "dmxRange": [201, 204],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 51
+        },
+        {
+          "dmxRange": [205, 208],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 52
+        },
+        {
+          "dmxRange": [209, 212],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 53
+        },
+        {
+          "dmxRange": [213, 216],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 54
+        },
+        {
+          "dmxRange": [217, 220],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 55
+        },
+        {
+          "dmxRange": [221, 224],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 56
+        },
+        {
+          "dmxRange": [225, 228],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 57
+        },
+        {
+          "dmxRange": [229, 232],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 58
+        },
+        {
+          "dmxRange": [233, 236],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 59
+        },
+        {
+          "dmxRange": [237, 240],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 60
+        },
+        {
+          "dmxRange": [241, 244],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 61,
+          "comment": "Color Macro  61"
+        },
+        {
+          "dmxRange": [245, 248],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 62,
+          "comment": "Color Macro  62"
+        },
+        {
+          "dmxRange": [249, 252],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 63,
+          "comment": "Color Macro  63"
+        },
+        {
+          "dmxRange": [253, 255],
+          "type": "WheelSlot",
+          "wheel": "Color Macro",
+          "slotNumber": 64,
+          "comment": "Color Macro  64"
+        }
+      ]
+    },
+    "Sh1": {
+      "highlightValue": 32,
+      "capabilities": [
+        {
+          "dmxRange": [0, 31],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed",
+          "comment": "Closed"
+        },
+        {
+          "dmxRange": [32, 63],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Open"
+        },
+        {
+          "dmxRange": [64, 64],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "0.5Hz",
+          "speedEnd": "10Hz",
+          "comment": "Strobe Min"
+        },
+        {
+          "dmxRange": [65, 94],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "0.5Hz",
+          "speedEnd": "10Hz"
+        },
+        {
+          "dmxRange": [95, 95],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "0.5Hz",
+          "speedEnd": "10Hz",
+          "comment": "Strobe Max"
+        },
+        {
+          "dmxRange": [96, 127],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Open"
+        },
+        {
+          "dmxRange": [128, 128],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Pulse",
+          "speedStart": "0.5Hz",
+          "speedEnd": "10Hz",
+          "comment": "Strobe Pulse Min"
+        },
+        {
+          "dmxRange": [129, 158],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Pulse",
+          "speedStart": "0.5Hz",
+          "speedEnd": "10Hz"
+        },
+        {
+          "dmxRange": [159, 159],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Pulse",
+          "speedStart": "0.5Hz",
+          "speedEnd": "10Hz",
+          "comment": "Strobe Pulse Max"
+        },
+        {
+          "dmxRange": [160, 191],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Open"
+        },
+        {
+          "dmxRange": [192, 192],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "0.5Hz",
+          "speedEnd": "10Hz",
+          "randomTiming": true,
+          "comment": "Random Strobe Min"
+        },
+        {
+          "dmxRange": [193, 222],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "0.5Hz",
+          "speedEnd": "10Hz",
+          "randomTiming": true
+        },
+        {
+          "dmxRange": [223, 223],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "0.5Hz",
+          "speedEnd": "10Hz",
+          "randomTiming": true,
+          "comment": "Random Strobe Max"
+        },
+        {
+          "dmxRange": [224, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Open"
+        }
+      ]
+    },
+    "Dim": {
+      "fineChannelAliases": ["Dim fine"],
+      "highlightValue": 65535,
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "0 percent "
+        },
+        {
+          "dmxRange": [1, 16382],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1
+        },
+        {
+          "dmxRange": [16383, 16383],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "25 percent "
+        },
+        {
+          "dmxRange": [16384, 32766],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1
+        },
+        {
+          "dmxRange": [32767, 32767],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "50 percent "
+        },
+        {
+          "dmxRange": [32768, 49150],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1
+        },
+        {
+          "dmxRange": [49151, 49151],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "75 percent "
+        },
+        {
+          "dmxRange": [49152, 65534],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1
+        },
+        {
+          "dmxRange": [65535, 65535],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "100 percent "
+        }
+      ]
+    },
+    "Zoom": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg",
+          "comment": "Min(4deg)"
+        },
+        {
+          "dmxRange": [1, 126],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg"
+        },
+        {
+          "dmxRange": [127, 127],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg",
+          "comment": "Center(21deg)"
+        },
+        {
+          "dmxRange": [128, 254],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg"
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg",
+          "comment": "Max (40deg)"
+        }
+      ]
+    },
+    "FX1": {
+      "highlightValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 14],
+          "type": "Effect",
+          "effectName": "Idle",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [15, 30],
+          "type": "Effect",
+          "effectName": "Program 1",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [31, 46],
+          "type": "Effect",
+          "effectName": "Program 2",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [47, 62],
+          "type": "Effect",
+          "effectName": "Program 3",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [63, 78],
+          "type": "Effect",
+          "effectName": "Program 4",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [79, 94],
+          "type": "Effect",
+          "effectName": "Program 5",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [95, 110],
+          "type": "Effect",
+          "effectName": "Program 6",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [111, 126],
+          "type": "Effect",
+          "effectName": "Program 7",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [127, 142],
+          "type": "Effect",
+          "effectName": "Program 8",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [143, 158],
+          "type": "Effect",
+          "effectName": "Program 9",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [159, 174],
+          "type": "Effect",
+          "effectName": "Program 10",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [175, 190],
+          "type": "Effect",
+          "effectName": "Program 11",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [191, 206],
+          "type": "Effect",
+          "effectName": "Program 12",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [207, 222],
+          "type": "Effect",
+          "effectName": "Program 13",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [223, 242],
+          "type": "Effect",
+          "effectName": "Program 14",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [243, 255],
+          "type": "Effect",
+          "effectName": "Program 15",
+          "speedStart": 0,
+          "speedEnd": 1
+        }
+      ]
+    },
+    "FX1 Rate": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "0Hz",
+        "speedEnd": "1Hz",
+        "comment": "Speed Slot to Fast"
+      }
+    },
+    "FX1 Fade": {
+      "capability": {
+        "type": "EffectDuration",
+        "durationStart": 0,
+        "durationEnd": 1,
+        "comment": "Fade Slow to Fast"
+      }
+    },
+    "Dim Mode": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 20],
+          "type": "Maintenance",
+          "parameterStart": 0,
+          "parameterEnd": 1,
+          "comment": "STANDARD"
+        },
+        {
+          "dmxRange": [21, 40],
+          "type": "Maintenance",
+          "parameterStart": 0,
+          "parameterEnd": 1,
+          "comment": "STAGE"
+        },
+        {
+          "dmxRange": [41, 60],
+          "type": "Maintenance",
+          "parameterStart": 0,
+          "parameterEnd": 1,
+          "comment": "TV"
+        },
+        {
+          "dmxRange": [61, 80],
+          "type": "Maintenance",
+          "parameterStart": 0,
+          "parameterEnd": 1,
+          "comment": "ARCHITECTURAL"
+        },
+        {
+          "dmxRange": [81, 100],
+          "type": "Maintenance",
+          "parameterStart": 0,
+          "parameterEnd": 1,
+          "comment": "THEATER"
+        },
+        {
+          "dmxRange": [101, 120],
+          "type": "Maintenance",
+          "parameterStart": 0,
+          "parameterEnd": 1,
+          "comment": "STAGE 2"
+        },
+        {
+          "dmxRange": [121, 121],
+          "type": "Maintenance",
+          "parameter": 0,
+          "comment": "0s"
+        },
+        {
+          "dmxRange": [122, 122],
+          "type": "Maintenance",
+          "parameter": 0.1,
+          "comment": "0'1s"
+        },
+        {
+          "dmxRange": [123, 123],
+          "type": "Maintenance",
+          "parameter": 0.2,
+          "comment": "0'2s"
+        },
+        {
+          "dmxRange": [124, 124],
+          "type": "Maintenance",
+          "parameter": 0.3,
+          "comment": "0'3s"
+        },
+        {
+          "dmxRange": [125, 125],
+          "type": "Maintenance",
+          "parameterStart": 4,
+          "parameterEnd": 0.4,
+          "comment": "0'4s"
+        },
+        {
+          "dmxRange": [126, 126],
+          "type": "Maintenance",
+          "parameter": 0.5,
+          "comment": "0'5s"
+        },
+        {
+          "dmxRange": [127, 127],
+          "type": "Maintenance",
+          "parameter": 0.6,
+          "comment": "0'6s"
+        },
+        {
+          "dmxRange": [128, 128],
+          "type": "Maintenance",
+          "parameter": 0.7,
+          "comment": "0'7s"
+        },
+        {
+          "dmxRange": [129, 129],
+          "type": "Maintenance",
+          "parameter": 0.8,
+          "comment": "0'8s"
+        },
+        {
+          "dmxRange": [130, 130],
+          "type": "Maintenance",
+          "parameter": 0.9,
+          "comment": "0'9s"
+        },
+        {
+          "dmxRange": [131, 131],
+          "type": "Maintenance",
+          "parameter": 1,
+          "comment": "1s"
+        },
+        {
+          "dmxRange": [132, 132],
+          "type": "Maintenance",
+          "parameter": 1.5,
+          "comment": "1'5s"
+        },
+        {
+          "dmxRange": [133, 133],
+          "type": "Maintenance",
+          "parameter": 2,
+          "comment": "2s"
+        },
+        {
+          "dmxRange": [134, 134],
+          "type": "Maintenance",
+          "parameter": 3,
+          "comment": "3s"
+        },
+        {
+          "dmxRange": [135, 135],
+          "type": "Maintenance",
+          "parameter": 4,
+          "comment": "4s"
+        },
+        {
+          "dmxRange": [136, 136],
+          "type": "Maintenance",
+          "parameter": 5,
+          "comment": "5s"
+        },
+        {
+          "dmxRange": [137, 137],
+          "type": "Maintenance",
+          "parameter": 6,
+          "comment": "6s"
+        },
+        {
+          "dmxRange": [138, 138],
+          "type": "Maintenance",
+          "parameter": 7,
+          "comment": "7s"
+        },
+        {
+          "dmxRange": [139, 139],
+          "type": "Maintenance",
+          "parameter": 8,
+          "comment": "8s"
+        },
+        {
+          "dmxRange": [140, 140],
+          "type": "Maintenance",
+          "parameter": 9,
+          "comment": "9s"
+        },
+        {
+          "dmxRange": [141, 141],
+          "type": "Maintenance",
+          "parameter": 10,
+          "comment": "10s"
+        },
+        {
+          "dmxRange": [142, 255],
+          "type": "Maintenance",
+          "parameter": 0,
+          "comment": "Default"
+        }
+      ]
+    },
+    "Pos MSpeed": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "PanTiltSpeed",
+          "speedStart": 100,
+          "speedEnd": 1,
+          "comment": "Max Speed"
+        },
+        {
+          "dmxRange": [1, 224],
+          "type": "PanTiltSpeed",
+          "speedStart": 100,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [225, 225],
+          "type": "PanTiltSpeed",
+          "speedStart": 100,
+          "speedEnd": 1,
+          "comment": "Min Speed"
+        },
+        {
+          "dmxRange": [226, 235],
+          "type": "Unknown (BlackoutMode)",
+          "physicalStart": 0,
+          "physicalEnd": 1,
+          "comment": "Blackout by Movement"
+        },
+        {
+          "dmxRange": [236, 245],
+          "type": "Unknown (BlackoutMode)",
+          "physicalStart": 0,
+          "physicalEnd": 1,
+          "comment": "Blackout by ALL Wheel Movement"
+        },
+        {
+          "dmxRange": [246, 255],
+          "type": "NoFunction"
+        }
+      ]
+    },
+    "Ctrl1": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "Maintenance",
+          "parameterStart": 0,
+          "parameterEnd": 1,
+          "comment": "Idle"
+        },
+        {
+          "dmxRange": [6, 10],
+          "type": "Maintenance",
+          "parameterStart": 0,
+          "parameterEnd": 1,
+          "comment": "Reset "
+        },
+        {
+          "dmxRange": [11, 15],
+          "type": "Unknown (FanMode)",
+          "physicalStart": 1,
+          "physicalEnd": 3,
+          "comment": "Fan Mode Auto"
+        },
+        {
+          "dmxRange": [16, 20],
+          "type": "Unknown (FanMode)",
+          "physicalStart": 1,
+          "physicalEnd": 3,
+          "comment": "Fan Mode High"
+        },
+        {
+          "dmxRange": [21, 24],
+          "type": "Unknown (FanMode)",
+          "physicalStart": 1,
+          "physicalEnd": 3,
+          "comment": "Fan Mode silent"
+        },
+        {
+          "dmxRange": [25, 29],
+          "type": "Effect",
+          "effectName": "Program 1",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [30, 34],
+          "type": "Effect",
+          "effectName": "Program 2",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [35, 39],
+          "type": "Effect",
+          "effectName": "Program 3",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [40, 44],
+          "type": "Effect",
+          "effectName": "Program 4",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [45, 49],
+          "type": "Effect",
+          "effectName": "Program 5",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [50, 54],
+          "type": "Effect",
+          "effectName": "Program 6",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [55, 59],
+          "type": "Effect",
+          "effectName": "Program 7",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [60, 64],
+          "type": "Effect",
+          "effectName": "Program 8",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [65, 69],
+          "type": "Effect",
+          "effectName": "Program 9",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [70, 74],
+          "type": "Effect",
+          "effectName": "Program 10",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [75, 79],
+          "type": "Effect",
+          "effectName": "Program 11",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [80, 100],
+          "type": "Effect",
+          "effectName": "Program 12",
+          "speedStart": 1,
+          "speedEnd": 12
+        },
+        {
+          "dmxRange": [101, 105],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "900Hz",
+          "comment": "900"
+        },
+        {
+          "dmxRange": [106, 110],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "1000Hz",
+          "comment": "1000"
+        },
+        {
+          "dmxRange": [111, 115],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "1100Hz",
+          "comment": "1100"
+        },
+        {
+          "dmxRange": [116, 120],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "1200Hz",
+          "comment": "1200"
+        },
+        {
+          "dmxRange": [121, 125],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "1300Hz",
+          "comment": "1300"
+        },
+        {
+          "dmxRange": [126, 130],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "1400Hz",
+          "comment": "1400"
+        },
+        {
+          "dmxRange": [131, 135],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "1500Hz",
+          "comment": "1500"
+        },
+        {
+          "dmxRange": [136, 140],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "2500Hz",
+          "comment": "2500"
+        },
+        {
+          "dmxRange": [141, 145],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "4000Hz",
+          "comment": "4000"
+        },
+        {
+          "dmxRange": [146, 150],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "5000Hz",
+          "comment": "5000"
+        },
+        {
+          "dmxRange": [151, 155],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "10000Hz",
+          "comment": "10000"
+        },
+        {
+          "dmxRange": [156, 160],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "15000Hz",
+          "comment": "15000"
+        },
+        {
+          "dmxRange": [161, 165],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "20000Hz",
+          "comment": "20000"
+        },
+        {
+          "dmxRange": [166, 170],
+          "type": "Unknown (LEDFrequency)",
+          "physical": "25000Hz",
+          "comment": "25000"
+        },
+        {
+          "dmxRange": [171, 200],
+          "type": "Maintenance",
+          "parameterStart": 0,
+          "parameterEnd": 1,
+          "comment": "Idle"
+        },
+        {
+          "dmxRange": [201, 210],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "Dimmer Curve Linear (default)"
+        },
+        {
+          "dmxRange": [211, 220],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "Dimmer Curve Square"
+        },
+        {
+          "dmxRange": [221, 230],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "Dimmer Curve Inverse Square"
+        },
+        {
+          "dmxRange": [231, 240],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "Dimmer Curve S-Curve"
+        },
+        {
+          "dmxRange": [241, 255],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "Idle"
+        }
+      ]
+    },
+    "CTC": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 22],
+          "type": "ColorTemperature",
+          "colorTemperature": 7300,
+          "comment": "CTC Idle"
+        },
+        {
+          "dmxRange": [23, 23],
+          "type": "ColorTemperature",
+          "colorTemperatureStart": 2500,
+          "colorTemperatureEnd": 7000,
+          "comment": "2500K"
+        },
+        {
+          "dmxRange": [24, 254],
+          "type": "ColorTemperature",
+          "colorTemperatureStart": 2500,
+          "colorTemperatureEnd": 7000
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "ColorTemperature",
+          "colorTemperatureStart": 2500,
+          "colorTemperatureEnd": 7000,
+          "comment": "7000K"
+        }
+      ]
+    },
+    "Dim 2": {
+      "name": "Dim",
+      "fineChannelAliases": ["Dim 2 fine"],
+      "highlightValue": 65535,
+      "capability": {
+        "type": "Intensity",
+        "brightnessStart": 0,
+        "brightnessEnd": 1
+      }
+    },
+    "Zoom 2": {
+      "name": "Zoom",
+      "highlightValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg",
+          "comment": "Narrow"
+        },
+        {
+          "dmxRange": [1, 126],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg"
+        },
+        {
+          "dmxRange": [127, 127],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg",
+          "comment": "Medium"
+        },
+        {
+          "dmxRange": [128, 254],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg"
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg",
+          "comment": "Wide"
+        }
+      ]
+    },
+    "FX1 2": {
+      "name": "FX1",
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "Effect",
+          "effectName": "Idle",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [1, 14],
+          "type": "Effect",
+          "effectName": "Off",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [15, 30],
+          "type": "Effect",
+          "effectName": "Program 1",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [31, 46],
+          "type": "Effect",
+          "effectName": "Program 2",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [47, 62],
+          "type": "Effect",
+          "effectName": "Program 3",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [63, 78],
+          "type": "Effect",
+          "effectName": "Program 4",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [79, 94],
+          "type": "Effect",
+          "effectName": "Program 5",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [95, 110],
+          "type": "Effect",
+          "effectName": "Program 6",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [111, 126],
+          "type": "Effect",
+          "effectName": "Program 7",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [127, 142],
+          "type": "Effect",
+          "effectName": "Program 8",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [143, 158],
+          "type": "Effect",
+          "effectName": "Program 9",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [159, 174],
+          "type": "Effect",
+          "effectName": "Program 10",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [175, 190],
+          "type": "Effect",
+          "effectName": "Program 11",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [191, 206],
+          "type": "Effect",
+          "effectName": "Program 12",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [207, 222],
+          "type": "Effect",
+          "effectName": "Program 13",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [223, 242],
+          "type": "Effect",
+          "effectName": "Program 14",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [243, 255],
+          "type": "Effect",
+          "effectName": "Program 15",
+          "speedStart": 0,
+          "speedEnd": 1
+        }
+      ]
+    },
+    "Pos MSpeed 2": {
+      "name": "Pos MSpeed",
+      "capabilities": [
+        {
+          "dmxRange": [0, 225],
+          "type": "PanTiltSpeed",
+          "speedStart": 0,
+          "speedEnd": 1,
+          "comment": "MAX to MIN Speed"
+        },
+        {
+          "dmxRange": [226, 235],
+          "type": "Unknown (BlackoutMode)",
+          "physicalStart": 0,
+          "physicalEnd": 1,
+          "comment": "Blackout by Movement"
+        },
+        {
+          "dmxRange": [236, 245],
+          "type": "Unknown (BlackoutMode)",
+          "physicalStart": 0,
+          "physicalEnd": 1,
+          "comment": "Blackout by ALL Wheel Movement"
+        },
+        {
+          "dmxRange": [246, 255],
+          "type": "NoFunction",
+          "comment": "NO FUNCTION"
+        }
+      ]
+    },
+    "Ctrl1 2": {
+      "name": "Ctrl1",
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "Unknown (FanMode)",
+          "physicalStart": 0,
+          "physicalEnd": 1,
+          "comment": "Idle"
+        },
+        {
+          "dmxRange": [6, 10],
+          "type": "Unknown (FanMode)",
+          "physicalStart": 0,
+          "physicalEnd": 1,
+          "comment": "Reset"
+        },
+        {
+          "dmxRange": [11, 15],
+          "type": "Unknown (FanMode)",
+          "physicalStart": 0,
+          "physicalEnd": 1,
+          "comment": "Fan Mode Auto"
+        },
+        {
+          "dmxRange": [16, 20],
+          "type": "Unknown (FanMode)",
+          "physicalStart": 0,
+          "physicalEnd": 1,
+          "comment": "Fan Mode High"
+        },
+        {
+          "dmxRange": [21, 24],
+          "type": "Unknown (FanMode)",
+          "physicalStart": 0,
+          "physicalEnd": 1,
+          "comment": "Fan Mode silent"
+        },
+        {
+          "dmxRange": [25, 29],
+          "type": "Effect",
+          "effectName": "Program 1",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [30, 34],
+          "type": "Effect",
+          "effectName": "Program 2",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [35, 39],
+          "type": "Effect",
+          "effectName": "Program 3",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [40, 44],
+          "type": "Effect",
+          "effectName": "Program 4",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [45, 49],
+          "type": "Effect",
+          "effectName": "Program 5",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [50, 54],
+          "type": "Effect",
+          "effectName": "Program 6",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [55, 59],
+          "type": "Effect",
+          "effectName": "Program 7",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [60, 64],
+          "type": "Effect",
+          "effectName": "Program 8",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [65, 69],
+          "type": "Effect",
+          "effectName": "Program 9",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [70, 74],
+          "type": "Effect",
+          "effectName": "Program 10",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [75, 79],
+          "type": "Effect",
+          "effectName": "Program 11",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [80, 100],
+          "type": "Effect",
+          "effectName": "Program 12",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [101, 105],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "900"
+        },
+        {
+          "dmxRange": [106, 110],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "1000"
+        },
+        {
+          "dmxRange": [111, 115],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "1100"
+        },
+        {
+          "dmxRange": [116, 120],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "1200"
+        },
+        {
+          "dmxRange": [121, 125],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "1300"
+        },
+        {
+          "dmxRange": [126, 130],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "1400"
+        },
+        {
+          "dmxRange": [131, 135],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "1500"
+        },
+        {
+          "dmxRange": [136, 140],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "2500"
+        },
+        {
+          "dmxRange": [141, 145],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "4000"
+        },
+        {
+          "dmxRange": [146, 150],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "5000"
+        },
+        {
+          "dmxRange": [151, 155],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "10000"
+        },
+        {
+          "dmxRange": [156, 160],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "15000"
+        },
+        {
+          "dmxRange": [161, 165],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "20000"
+        },
+        {
+          "dmxRange": [166, 170],
+          "type": "Unknown (LEDFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz",
+          "comment": "25000"
+        },
+        {
+          "dmxRange": [171, 200],
+          "type": "Maintenance",
+          "parameterStart": 0,
+          "parameterEnd": 1,
+          "comment": "Idle"
+        },
+        {
+          "dmxRange": [201, 210],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "Dimmer Curve Linear (default)"
+        },
+        {
+          "dmxRange": [211, 220],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "Dimmer Curve Square"
+        },
+        {
+          "dmxRange": [221, 230],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "Dimmer Curve Inverse Square"
+        },
+        {
+          "dmxRange": [231, 240],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "Dimmer Curve S-Curve"
+        },
+        {
+          "dmxRange": [241, 255],
+          "type": "Intensity",
+          "brightnessStart": 0,
+          "brightnessEnd": 1,
+          "comment": "Idle"
+        }
+      ]
+    },
+    "T 2": {
+      "name": "T",
+      "fineChannelAliases": ["T 2 fine"],
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Min"
+        },
+        {
+          "dmxRange": [1, 32767],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Empty Channel Set"
+        },
+        {
+          "dmxRange": [32768, 32768],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Center"
+        },
+        {
+          "dmxRange": [32769, 65534],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Empty Channel Set"
+        },
+        {
+          "dmxRange": [65535, 65535],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Max"
+        }
+      ]
+    },
+    "Dim 3": {
+      "name": "Dim",
+      "dmxValueResolution": "16bit",
+      "highlightValue": 65535,
+      "capability": {
+        "type": "Intensity",
+        "brightnessStart": 0,
+        "brightnessEnd": 1
+      }
+    },
+    "T 3": {
+      "name": "T",
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Min "
+        },
+        {
+          "dmxRange": [1, 127],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg"
+        },
+        {
+          "dmxRange": [128, 128],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Center"
+        },
+        {
+          "dmxRange": [129, 254],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg"
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "Tilt",
+          "angleStart": "-110deg",
+          "angleEnd": "110deg",
+          "comment": "Max"
+        }
+      ]
+    },
+    "Zoom 3": {
+      "name": "Zoom",
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg",
+          "comment": "Min (4deg)"
+        },
+        {
+          "dmxRange": [1, 126],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg"
+        },
+        {
+          "dmxRange": [127, 127],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg",
+          "comment": "Center (21deg)"
+        },
+        {
+          "dmxRange": [128, 254],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg"
+        },
+        {
+          "dmxRange": [255, 255],
+          "type": "Zoom",
+          "angleStart": "4deg",
+          "angleEnd": "40deg",
+          "comment": "Max (40deg)"
+        }
+      ]
+    }
+  },
+  "modes": [
+    {
+      "name": "Standard ",
+      "channels": [
+        "T",
+        "T fine",
+        "R",
+        "G",
+        "B",
+        "White",
+        "CTO",
+        "C1",
+        "Sh1",
+        "Dim",
+        "Dim fine",
+        "Zoom",
+        "FX1",
+        "FX1 Rate",
+        "FX1 Fade",
+        "Dim Mode",
+        "Pos MSpeed",
+        "Ctrl1"
+      ]
+    },
+    {
+      "name": "Extend ",
+      "channels": [
+        "T 2",
+        "T 2 fine",
+        "B",
+        "White",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "CTC",
+        "C1",
+        "Sh1",
+        "Dim 2",
+        "Dim 2 fine",
+        "Zoom 2",
+        "FX1 2",
+        "FX1 Rate",
+        "FX1 Fade",
+        "Dim Mode",
+        "Pos MSpeed 2",
+        "Ctrl1 2"
+      ]
+    },
+    {
+      "name": "Basic",
+      "channels": [
+        "T 3",
+        "R",
+        "G",
+        "B",
+        "White",
+        "C1",
+        "Sh1",
+        "Dim",
+        "Dim fine",
+        "Zoom 3",
+        "FX1 2",
+        "FX1 Rate",
+        "FX1 Fade",
+        "Dim Mode",
+        "Pos MSpeed 2",
+        "Ctrl1 2"
+      ]
+    }
+  ]
+}
