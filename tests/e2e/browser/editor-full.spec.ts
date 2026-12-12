@@ -17,6 +17,24 @@ interface EditorFixture {
   availableChannels: Record<string, { name?: string }>;
 }
 
+interface DownloadEditorPayload {
+  manufacturers: Record<string, unknown>;
+  fixtures: Record<string, unknown>;
+  warnings: Record<string, unknown>;
+  errors: Record<string, unknown>;
+}
+
+interface SubmitPayload {
+  githubUsername: string;
+  githubComment: string | null;
+  fixtureCreateResult: {
+    fixtures: Record<string, unknown>;
+    manufacturers: Record<string, unknown>;
+    warnings: Record<string, unknown>;
+    errors: Record<string, string[]>;
+  };
+}
+
 /**
  * Opens the fixture editor.
  * @param {object} page - The Playwright page.
@@ -182,7 +200,12 @@ test('the complete editor flow validates, previews, downloads and submits with a
     await route.fulfill({ response: await route.fetch() });
   });
 
-  let downloadBody: any;
+  let downloadBody: DownloadEditorPayload = {
+    manufacturers: {},
+    fixtures: {},
+    warnings: {},
+    errors: {},
+  };
   await page.route(DOWNLOAD_EDITOR_ENDPOINT, async (route) => {
     downloadBody = route.request().postDataJSON();
     await route.fulfill({
@@ -195,7 +218,16 @@ test('the complete editor flow validates, previews, downloads and submits with a
     });
   });
 
-  let submitBody: any;
+  let submitBody: SubmitPayload = {
+    githubUsername: '',
+    githubComment: null,
+    fixtureCreateResult: {
+      fixtures: {},
+      manufacturers: {},
+      warnings: {},
+      errors: {},
+    },
+  };
   await page.route(SUBMIT_ENDPOINT, async (route) => {
     submitBody = route.request().postDataJSON();
     await route.fulfill({
