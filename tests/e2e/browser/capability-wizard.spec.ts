@@ -3,20 +3,13 @@ import { expect, test } from '../helpers/fixtures';
 
 const VALIDATION_TIMEOUT = 20_000;
 
-/**
- * Opens the fixture editor.
- * @param {object} page - The Playwright page.
- */
+/** Opens the fixture editor. */
 async function openEditor(page: Page) {
   await page.goto('/fixture-editor', { waitUntil: 'load' });
   await page.waitForSelector('form.only-js');
 }
 
-/**
- * Fills the minimum fixture data needed for validation.
- * @param {object} page - The Playwright page.
- * @param {string} fixtureName - The fixture name to enter.
- */
+/** Fills the minimum fixture data needed for validation. */
 async function fillFixtureBasics(page: Page, fixtureName: string) {
   await page.selectOption('select[name="manufacturerKey"]', { index: 1 });
   await page.fill('input[name="fixture-name"]', fixtureName);
@@ -32,28 +25,19 @@ async function fillFixtureBasics(page: Page, fixtureName: string) {
   }
 }
 
-/**
- * Opens a new channel dialog, creating a channel from the `add-existing` picker
- * after the first channel exists.
- * @param {object} page - The Playwright page.
- */
+/** Opens a new channel dialog, creating a channel from the `add-existing` picker after the first channel exists. */
 async function openNewChannel(page: Page) {
   await page.locator('section[data-mode-uuid]').first().locator('a:has-text("add channel")').click();
   await expect(page.locator('#channel-dialog')).toBeVisible();
 
-  // With unchosen channels available the dialog first shows the picker;
-  // otherwise it already opens the create form.
+  // With unchosen channels available the dialog shows the picker first.
   const createChannelLink = page.locator('#channel-dialog a:has-text("create a new channel")');
   if (await createChannelLink.isVisible()) {
     await createChannelLink.click();
   }
 }
 
-/**
- * Opens the capability wizard for the channel currently being edited.
- * @param {object} page - The Playwright page.
- * @returns {object} The visible wizard locator.
- */
+/** Opens the capability wizard for the channel currently being edited. */
 async function openCapabilityWizard(page: Page) {
   await page.click('#channel-dialog a:has-text("Open Capability Wizard")');
   const wizard = page.locator('#channel-dialog .capability-wizard');
@@ -62,13 +46,7 @@ async function openCapabilityWizard(page: Page) {
   return wizard;
 }
 
-/**
- * Generates capabilities through the wizard template form.
- * @param {object} page - The Playwright page.
- * @param {object} options - Wizard options.
- * @param {string} options.type - Capability type to generate.
- * @param {function(object): Promise<void>} [options.fillTypeData] - Fills the type data form before generating.
- */
+/** Generates capabilities through the wizard template form. */
 async function generateCapabilities(
   page: Page,
   { type, fillTypeData }: { type: string; fillTypeData?: (wizard: Locator) => Promise<void> },
@@ -90,13 +68,7 @@ async function generateCapabilities(
   await expect(wizard).toBeHidden();
 }
 
-/**
- * Asserts that the capability at the given index has the expected DMX range and type.
- * @param {object} page - The Playwright page.
- * @param {number} index - Zero-based capability index in the channel dialog.
- * @param {string} range - Expected human-readable DMX range.
- * @param {string} type - Expected capability type.
- */
+/** Asserts that the capability at the given index has the expected DMX range and type. */
 async function expectCapability(page: Page, index: number, range: string, type: string) {
   const capability = page.locator('#channel-dialog details.capability').nth(index);
   const summary = capability.locator('summary').first();
@@ -104,11 +76,7 @@ async function expectCapability(page: Page, index: number, range: string, type: 
   await expect(summary).toContainText(type);
 }
 
-/**
- * Saves the channel dialog and asserts that it closes.
- * @param {object} page - The Playwright page.
- * @param {string} channelName - Name of the channel to save.
- */
+/** Saves the channel dialog and asserts that it closes. */
 async function saveChannel(page: Page, channelName: string) {
   await page.fill('#channel-dialog input[name="name"]', channelName);
   await page.locator('#channel-dialog input[name="name"]').blur();
@@ -278,12 +246,7 @@ test('wheel slot type data forms work for every wheel slot type', async ({ page 
   const slots = capability.locator('details.editor-wheel-slot');
   await expect(slots).toHaveCount(8);
 
-  /**
-   * Expands a wheel slot and selects its type.
-   * @param {number} index - Zero-based wheel slot index.
-   * @param {string} type - Wheel slot type.
-   * @returns {object} The expanded wheel slot details locator.
-   */
+  /** Expands a wheel slot and selects its type. */
   async function selectSlotType(index: number, type: string) {
     const slot = slots.nth(index);
     await slot.locator('summary').click();
