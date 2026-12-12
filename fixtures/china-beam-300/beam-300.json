@@ -1,0 +1,183 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Beam 300",
+  "categories": ["Moving Head"],
+  "meta": {
+    "authors": ["Ossa"],
+    "createDate": "2026-12-12",
+    "lastModifyDate": "2026-12-12"
+  },
+  "links": {
+    "manual": [
+      "https://open-fixture-library.org/fixture-editor"
+    ]
+  },
+  "availableChannels": {
+    "Color": {
+      "defaultValue": "100%",
+      "constant": true,
+      "capability": {
+        "type": "ColorPreset"
+      }
+    },
+    "Estrobo": {
+      "constant": true,
+      "capability": {
+        "type": "ShutterStrobe",
+        "shutterEffect": "Open"
+      }
+    },
+    "Dimer": {
+      "constant": true,
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Gobo": {
+      "constant": true,
+      "capability": {
+        "type": "WheelSlot"
+      }
+    },
+    "Prisma": {
+      "constant": true,
+      "capability": {
+        "type": "Iris",
+        "openPercentStart": "open",
+        "openPercentEnd": "closed"
+      }
+    },
+    "Prisma 1": {
+      "constant": true,
+      "capability": {
+        "type": "Prism"
+      }
+    },
+    "Prisma 2": {
+      "constant": true,
+      "capability": {
+        "type": "BladeInsertion",
+        "blade": "Bottom",
+        "insertionStart": "out",
+        "insertionEnd": "in"
+      }
+    },
+    "Prismar art 2": {
+      "constant": true,
+      "capability": {
+        "type": "PrismRotation"
+      }
+    },
+    "Raimbow": {
+      "constant": true,
+      "capability": {
+        "type": "IrisEffect",
+        "effectName": "Raimbow"
+      }
+    },
+    "Focus": {
+      "constant": true,
+      "capability": {
+        "type": "Focus",
+        "distanceStart": "near",
+        "distanceEnd": "far"
+      }
+    },
+    "Focus time": {
+      "constant": true,
+      "capability": {
+        "type": "Time",
+        "timeStart": "short",
+        "timeEnd": "long"
+      }
+    },
+    "Pan": {
+      "constant": true,
+      "capability": {
+        "type": "Pan",
+        "angleStart": "0deg",
+        "angleEnd": "255deg"
+      }
+    },
+    "Pan 2": {
+      "name": "Pan",
+      "constant": true,
+      "capability": {
+        "type": "Pan",
+        "angleStart": "0deg",
+        "angleEnd": "255deg"
+      }
+    },
+    "Til": {
+      "constant": true,
+      "capability": {
+        "type": "Tilt",
+        "angleStart": "0deg",
+        "angleEnd": "255deg"
+      }
+    },
+    "Til 2": {
+      "name": "Til",
+      "constant": true,
+      "capability": {
+        "type": "TiltContinuous"
+      }
+    },
+    "Pan til speed": {
+      "constant": true,
+      "capability": {
+        "type": "PanTiltSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    },
+    "Fros": {
+      "constant": true,
+      "capability": {
+        "type": "Frost",
+        "frostIntensityStart": "off",
+        "frostIntensityEnd": "high"
+      }
+    },
+    "Lamp": {
+      "constant": true,
+      "capability": {
+        "type": "NoFunction",
+        "comment": "Lampara"
+      }
+    },
+    "Reset": {
+      "constant": true,
+      "capability": {
+        "type": "Maintenance"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "China Beam",
+      "shortName": "Beam 300 18Ch",
+      "channels": [
+        "Color",
+        "Estrobo",
+        "Dimer",
+        "Gobo",
+        "Prisma",
+        "Prisma 1",
+        "Prisma 2",
+        "Prismar art 2",
+        "Raimbow",
+        "Focus",
+        "Focus time",
+        "Pan",
+        "Pan 2",
+        "Til",
+        "Til 2",
+        "Pan til speed",
+        "Fros",
+        "Lamp",
+        "Reset"
+      ]
+    }
+  ]
+}
