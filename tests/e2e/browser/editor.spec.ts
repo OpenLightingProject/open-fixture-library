@@ -3,20 +3,13 @@ import { expect, test } from '../helpers/fixtures';
 
 const VALIDATION_TIMEOUT = 20_000;
 
-/**
- * Opens the fixture editor.
- * @param {object} page - The Playwright page.
- */
+/** Opens the fixture editor. */
 async function openEditor(page: Page) {
   await page.goto('/fixture-editor', { waitUntil: 'load' });
   await page.waitForSelector('form.only-js');
 }
 
-/**
- * Fills the minimum fixture data needed for validation.
- * @param {object} page - The Playwright page.
- * @param {string} fixtureName - The fixture name to enter.
- */
+/** Fills the minimum fixture data needed for validation. */
 async function fillFixtureBasics(page: Page, fixtureName: string) {
   await page.selectOption('select[name="manufacturerKey"]', { index: 1 });
   await page.fill('input[name="fixture-name"]', fixtureName);
@@ -30,11 +23,7 @@ async function fillFixtureBasics(page: Page, fixtureName: string) {
   }
 }
 
-/**
- * Seeds the editor's localStorage auto-save entry before the page loads.
- * @param {object} page - The Playwright page.
- * @param {object} fixture - Partial fixture data to restore.
- */
+/** Seeds the editor's localStorage auto-save entry before the page loads. */
 async function seedAutoSave(page: Page, fixture: object) {
   await page.addInitScript((autoSaveFixture) => {
     localStorage.setItem('autoSave', JSON.stringify([{
@@ -49,13 +38,11 @@ test('creating a channel with the capability wizard reaches the fixture preview'
   await openEditor(page);
   await fillFixtureBasics(page, 'Test Fixture');
 
-  // Adding the first channel opens the create dialog directly (there is no
-  // existing channel to pick yet).
+  // The first channel has no existing channel to pick, so the create dialog opens directly.
   await page.locator('section[data-mode-uuid]').first().locator('a:has-text("add channel")').click();
   await expect(page.locator('#channel-dialog')).toBeVisible();
 
-  // The color-name suggestions come from capabilityTypes and must stay in
-  // the datalist.
+  // Color-name suggestions come from capabilityTypes and must stay in the datalist.
   const colorSuggestions = page.locator('#channel-name-suggestions option');
   expect(await colorSuggestions.allTextContents()).toContain('Red');
 
