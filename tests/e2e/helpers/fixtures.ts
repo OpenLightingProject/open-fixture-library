@@ -3,10 +3,8 @@ import { expect, test as base } from '@playwright/test';
 export { expect };
 
 /**
- * Playwright test with a global console guard: every test fails on uncaught
- * page errors or console errors/warnings, so specs don't need their own
- * listeners. Error pages (HTTP 4xx/5xx) are exempt, as they log their own
- * failure by design.
+ * Playwright test with a global console guard that fails on page errors or
+ * console errors/warnings; error pages are exempt.
  */
 export const test = base.extend({
   page: async ({ page }, use) => {

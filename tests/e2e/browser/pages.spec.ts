@@ -1,13 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../helpers/fixtures';
 
-/**
- * One representative route per page component.
- *
- * Titles and headings are compared as rendered text, so the Nuxt 2
- * `window.__NUXT__` payload never enters an assertion. The selectors are shared
- * classes from the page templates.
- */
+// One representative route per page component; titles and headings are compared as rendered text.
 const pageCases = [
   {
     path: '/',

@@ -1,12 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '../helpers/fixtures';
 
-/**
- * Reads the styles that the shared `.icon` rules are responsible for.
- * @param {object} page - The Playwright page.
- * @param {string} selector - Selector for the icon element.
- * @returns {Promise<object>} The computed icon styles and bounding box.
- */
+/** Reads the styles that the shared `.icon` rules are responsible for. */
 async function iconStyles(page: Page, selector: string) {
   return page.locator(selector).first().evaluate((element) => {
     const styles = getComputedStyle(element);

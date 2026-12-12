@@ -1,14 +1,12 @@
 import { expect, test } from '../helpers/fixtures.js';
 
-// `waitUntil: 'hydration'` is Nuxt-specific, so these tests use `load` plus
-// `document.fonts.ready`, which works on any site and still proves the font is loaded.
+// Use load + document.fonts.ready instead of Nuxt's hydration wait, which doesn't exist on every site.
 const VENDORED_FONT_DIR = '/fonts/AtkinsonHyperlegibleNext/';
 const VENDORED_NORMAL = `${VENDORED_FONT_DIR}AtkinsonHyperlegibleNext-Variable.woff2`;
 const VENDORED_ITALIC = `${VENDORED_FONT_DIR}AtkinsonHyperlegibleNext-Italic-Variable.woff2`;
 
 test('body uses the vendored Atkinson Hyperlegible Next font', async ({ page }) => {
-  // URLs are not enough: a preload fetch keeps the vendored URL in the list even when
-  // a substituted face does the rendering, so statuses are recorded as well.
+  // Record statuses too: a preload keeps the vendored URL in the list even when another face renders.
   const fontResponses: { url: string; status: number }[] = [];
   page.on('response', (response) => {
     if (/\.woff2?($|\?)/.test(response.url())) {
@@ -23,12 +21,10 @@ test('body uses the vendored Atkinson Hyperlegible Next font', async ({ page }) 
     await document.fonts.ready;
   });
 
-  // Negative provenance: no proxy for a provider-fetched (Google) build, and no
-  // direct Google Fonts request. A preload of the vendored file does not satisfy the
-  // actual @font-face source, so this catches a substitution regression.
+  // No provider-fetched (Google) font may appear, directly or through its proxy.
   expect(fontResponses.filter(({ url }) => /\/_fonts\/|gstatic\.com|googleapis\.com/.test(url))).toStrictEqual([]);
 
-  // Positive provenance: the vendored files were fetched successfully.
+  // The vendored files must have been fetched successfully.
   const statusFor = (url: string) => fontResponses
     .filter((response) => response.url.endsWith(url))
     .map((response) => response.status);
@@ -37,8 +33,7 @@ test('body uses the vendored Atkinson Hyperlegible Next font', async ({ page }) 
 
   const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
   expect(family).toContain('Atkinson Hyperlegible Next');
-  // Metric-matched "… Fallback: …" families would indicate a font provider
-  // resolved the family itself; the vendored stack has none.
+  // Metric-matched "… Fallback: …" families would mean a provider resolved the font.
   expect(family).not.toContain('Fallback:');
 
   expect(await page.evaluate(() => document.fonts.check('12pt "Atkinson Hyperlegible Next"'))).toBe(true);

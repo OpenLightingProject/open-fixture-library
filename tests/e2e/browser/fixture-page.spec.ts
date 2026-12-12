@@ -11,17 +11,11 @@ const fixtures: TestFixture[] = JSON.parse(
   readFileSync(new URL('../../test-fixtures.json', import.meta.url), 'utf-8'),
 );
 
-// Redirect fixtures are covered by their own test, as their title and mode
-// cards belong to the redirect target.
+// Redirect fixtures are covered by their own test.
 const redirectKeys = new Set(['stairville/mh-x30', 'uking/mini-gobo-moving-head-light']);
 const regularFixtures = fixtures.filter((fixture) => !redirectKeys.has(`${fixture.man}/${fixture.key}`));
 
-/**
- * Reads the manufacturer's display name from the site's API.
- * @param {object} page - The Playwright page (shares the target site's base URL).
- * @param {string} manufacturerKey - Manufacturer key, e.g. `cameo`.
- * @returns {Promise<string>} The manufacturer name as rendered in titles.
- */
+/** Reads the manufacturer's display name from the site's API. */
 async function manufacturerName(page: Page, manufacturerKey: string) {
   const response = await page.request.get(`/api/v1/manufacturers/${manufacturerKey}`);
   expect(response.ok()).toBe(true);
@@ -116,15 +110,13 @@ test('wheel sections render with one figure per wheel', async ({ page }) => {
 });
 
 test('multi-color wheel slots render one pie segment per color', async ({ page }) => {
-  // Not part of the 22-fixture feature matrix: none of those has a slot with
-  // more than one color, which is the only case where the wheel geometry differs.
+  // Not in the feature matrix: no test fixture has a multi-color wheel slot.
   await page.goto('/eurolite/ts-2', { waitUntil: 'load' });
 
   const colorWheel = page.locator('figure.wheel').first();
   await expect(colorWheel.locator('figcaption summary')).toHaveText('Color Wheel');
 
-  // Two two-color slots × two wedges each = four paths. The direction arrow
-  // lives in `g.arrow`, outside the slot groups.
+  // Two two-color slots × two wedges each = four paths (the arrow is outside the slots).
   expect(await colorWheel.locator('g.slot path').count()).toBe(4);
 });
 
@@ -196,9 +188,7 @@ test('redirected fixtures land on the target URL with the same Location', async 
     const navigation = await page.goto(redirect.from, { waitUntil: 'load' });
     expect(navigation?.status(), redirect.from).toBe(200);
 
-    // The server's Location uses `%2F`, but client-side hydration normalizes it
-    // to `/` in the browser URL at a timing-dependent point. Compare the decoded
-    // query value so the assertion does not depend on hydration timing.
+    // Compare the decoded query: hydration normalizes %2F in the URL at a timing-dependent point.
     const landedUrl = new URL(page.url());
     expect(landedUrl.pathname).toBe(redirect.to);
     expect(landedUrl.searchParams.get('redirectFrom')).toBe(
@@ -221,11 +211,7 @@ test('unknown manufacturer and unknown fixture both return 404', async ({ page }
   expect(unknownFixture?.status()).toBe(404);
 });
 
-/**
- * Escapes regular expression metacharacters in a literal string.
- * @param {string} text - The literal text.
- * @returns {string} The text safe to embed in a RegExp.
- */
+/** Escapes regular expression metacharacters in a literal string. */
 function escapeRegExp(text: string) {
   return text.replaceAll(/[$()*+.?[\\\]^{|}]/g, String.raw`\$&`);
 }

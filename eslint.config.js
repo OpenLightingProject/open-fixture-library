@@ -451,7 +451,9 @@ export default defineConfig([
       'import-x/no-unresolved': 'off',
       'no-undef': 'off',
       // TypeScript declares parameter and return types.
+      'jsdoc/require-param': 'off',
       'jsdoc/require-param-type': 'off',
+      'jsdoc/require-returns': 'off',
       'jsdoc/require-returns-type': 'off',
     },
   },
