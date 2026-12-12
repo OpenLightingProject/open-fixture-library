@@ -1,12 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, test } from '../helpers/fixtures';
-
-interface TestFixture {
-  man: string;
-  key: string;
-  name: string;
-}
+import type { TestFixture } from '../types/fixture';
 
 const FIXTURE_MATRIX_TIMEOUT = 180_000;
 const MODE_CARDS_TIMEOUT = 120_000;
