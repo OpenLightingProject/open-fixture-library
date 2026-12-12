@@ -9,21 +9,13 @@ const FROM_EDITOR_ENDPOINT = '**/api/v1/fixtures/from-editor';
 const SUBMIT_ENDPOINT = '**/api/v1/fixtures/submit';
 const DOWNLOAD_EDITOR_ENDPOINT = '**/download-editor.*';
 
-/**
- * Opens the fixture editor.
- * @param {object} page - The Playwright page.
- */
+/** Opens the fixture editor. */
 async function openEditor(page: Page) {
   await page.goto('/fixture-editor', { waitUntil: 'load' });
   await page.waitForSelector('form.only-js');
 }
 
-/**
- * Fills the minimum fixture data needed for validation.
- * @param {object} page - The Playwright page.
- * @param {string} fixtureName - The fixture name to enter.
- * @param {string} [githubUsername] - Optional GitHub username to enter.
- */
+/** Fills the minimum fixture data needed for validation. */
 async function fillFixtureBasics(page: Page, fixtureName: string, githubUsername = '') {
   await page.selectOption('select[name="manufacturerKey"]', { index: 1 });
   await page.fill('input[name="fixture-name"]', fixtureName);
@@ -41,12 +33,7 @@ async function fillFixtureBasics(page: Page, fixtureName: string, githubUsername
   }
 }
 
-/**
- * Creates the first channel in the given mode through the channel dialog.
- * @param {object} page - The Playwright page.
- * @param {string} channelName - Name of the channel to create.
- * @param {number} [resolution] - Channel resolution (1 = 8 bit, 2 = 16 bit).
- */
+/** Creates the first channel in the given mode through the channel dialog. */
 async function createChannel(page: Page, channelName: string, resolution = 1) {
   await page.locator('section[data-mode-uuid]').first().locator('a:has-text("add channel")').click();
   await expect(page.locator('#channel-dialog')).toBeVisible();
@@ -73,12 +60,7 @@ async function createChannel(page: Page, channelName: string, resolution = 1) {
   await expect(page.locator('#channel-dialog')).toBeHidden();
 }
 
-/**
- * Adds an existing channel (and its fine channels) to the given mode.
- * @param {object} page - The Playwright page.
- * @param {number} modeIndex - Zero-based mode index.
- * @param {string} channelName - Name of the existing channel to select.
- */
+/** Adds an existing channel (and its fine channels) to the given mode. */
 async function addExistingChannel(page: Page, modeIndex: number, channelName: string) {
   await page.locator('section[data-mode-uuid]').nth(modeIndex).locator('a:has-text("add channel")').click();
   await expect(page.locator('#channel-dialog')).toBeVisible();
@@ -89,32 +71,18 @@ async function addExistingChannel(page: Page, modeIndex: number, channelName: st
   await expect(page.locator('#channel-dialog')).toBeHidden();
 }
 
-/**
- * Returns the channel names shown in a mode's channel list.
- * @param {object} page - The Playwright page.
- * @param {number} modeIndex - Zero-based mode index.
- * @returns {object} The channel name locator.
- */
+/** Returns the channel names shown in a mode's channel list. */
 function modeChannelNames(page: Page, modeIndex: number): Locator {
   return page.locator('section[data-mode-uuid]').nth(modeIndex).locator('.mode-channels li .channel-name');
 }
 
-/**
- * Opens the edit dialog for a channel.
- * @param {object} page - The Playwright page.
- * @param {number} modeIndex - Zero-based mode index.
- * @param {string} channelName - Name of the channel to edit.
- */
+/** Opens the edit dialog for a channel. */
 async function editChannel(page: Page, modeIndex: number, channelName: string) {
   const channelRow = page.locator('section[data-mode-uuid]').nth(modeIndex).locator('.mode-channels li').filter({ hasText: channelName }).first();
   await channelRow.locator('button[title="Edit channel"]').click();
 }
 
-/**
- * Picks how an edited channel is saved when it is used in multiple modes.
- * @param {object} page - The Playwright page.
- * @param {string} buttonName - `In all modes` or `Only in this mode`.
- */
+/** Picks how an edited channel is saved when it is used in multiple modes. */
 async function chooseChannelEditMode(page: Page, buttonName: string) {
   const chooseDialog = page.locator('#choose-channel-edit-mode-dialog');
   await expect(chooseDialog).toBeVisible();
@@ -123,22 +91,14 @@ async function chooseChannelEditMode(page: Page, buttonName: string) {
   await expect(page.locator('#channel-dialog')).toBeVisible();
 }
 
-/**
- * Renames the channel in the currently open channel dialog and saves it.
- * @param {object} page - The Playwright page.
- * @param {string} channelName - New channel name.
- */
+/** Renames the channel in the currently open channel dialog and saves it. */
 async function renameChannel(page: Page, channelName: string) {
   await page.fill('#channel-dialog input[name="name"]', channelName);
   await page.locator('#channel-dialog button[type=submit]').click();
   await expect(page.locator('#channel-dialog')).toBeHidden();
 }
 
-/**
- * Reads the text of the submit dialog's error output.
- * @param {object} page - The Playwright page.
- * @returns {Promise<string>} The displayed upload/validation error.
- */
+/** Reads the text of the submit dialog's error output. */
 async function getSubmitErrorText(page: Page): Promise<string> {
   const errorOutput = page.locator('#submit-dialog textarea, #submit-dialog pre.error-container');
   await expect(errorOutput).toHaveCount(1);
@@ -148,11 +108,7 @@ async function getSubmitErrorText(page: Page): Promise<string> {
   });
 }
 
-/**
- * Seeds the editor's localStorage auto-save entry before the page loads.
- * @param {object} page - The Playwright page.
- * @param {object} fixture - Partial fixture data to restore.
- */
+/** Seeds the editor's localStorage auto-save entry before the page loads. */
 async function seedAutoSave(page: Page, fixture: object) {
   await page.addInitScript((autoSaveFixture) => {
     localStorage.setItem('autoSave', JSON.stringify([{
@@ -166,8 +122,7 @@ async function seedAutoSave(page: Page, fixture: object) {
 test('the complete editor flow validates, previews, downloads and submits with a stubbed request', async ({ page }) => {
   const pullRequestUrl = 'https://github.com/OpenLightingProject/open-fixture-library/pull/9999';
 
-  // Validation stays real API behaviour, but the request body is captured so
-  // the editor payload contract can be asserted without a GitHub call.
+  // Validation stays real, but the request body is captured to assert the payload contract.
   let fromEditorBody: EditorFixture[] = [];
   await page.route(FROM_EDITOR_ENDPOINT, async (route) => {
     fromEditorBody = route.request().postDataJSON();
@@ -235,8 +190,7 @@ test('the complete editor flow validates, previews, downloads and submits with a
   await expect(page.locator('#submit-dialog .fixture-page h1')).toContainText('Full Flow Fixture');
   await expect(page.locator('#submit-dialog .fixture-page')).toContainText('Intensity');
 
-  // Downloading from the preview goes through /download-editor and must send
-  // the current editor fixture data.
+  // Downloading from the preview sends the current editor fixture data.
   await page.locator('#submit-dialog .download-button .title').hover();
   const [download] = await Promise.all([
     page.waitForEvent('download', { timeout: DOWNLOAD_TIMEOUT }),
