@@ -23,6 +23,12 @@ Reusable agent skills live in `.agents/skills/`.
 
 - [`fixture-review`](.agents/skills/fixture-review/SKILL.md) — reviewing new fixture-definition PRs (the `new-fixture` label): cross-check against the manual, validate against `master`, create a pending GitHub review.
 
+## Code style
+
+- Use TypeScript for all new code.
+- **Avoid `as any`** - reach for proper types first: discriminated unions, generics, narrowing, or `as unknown as T` only when the runtime contract genuinely differs from the static type. If you think you need `as any`, stop and consider a different design (e.g. make the helper generic, narrow with `Exclude<>`/`Extract<>`, or add the missing type to the schema).
+- **Comments**: Keep them concise - a single line is usually enough. Short single-line comments that convey intent or act as section markers (e.g. `// Get the device`, `// Validate the payload`, `// Ensure that the to date is after the from date`) are fine and help readers navigate longer handlers. The aim is to cut verbose or multi-line comments that restate what the code does, not to strip every comment. Use JSDoc on exported/public functions to document params and return types when the name + signature aren't self-explanatory. When applying a fix, don't add a comment explaining *why* the fix was done.
+
 ## Common commands
 
 For validating specific fixtures after changes:
