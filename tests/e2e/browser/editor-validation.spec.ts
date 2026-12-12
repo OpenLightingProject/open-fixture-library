@@ -3,19 +3,13 @@ import { expect, test } from '../helpers/fixtures';
 
 const VALIDATION_TIMEOUT = 20_000;
 
-/**
- * Opens the fixture editor and waits for the client-side form.
- * @param {object} page - The Playwright page.
- */
+/** Opens the fixture editor and waits for the client-side form. */
 async function openEditor(page: Page) {
   await page.goto('/fixture-editor', { waitUntil: 'load' });
   await page.waitForSelector('form.only-js');
 }
 
-/**
- * Fills the editor with the minimum valid fixture data.
- * @param {object} page - The Playwright page.
- */
+/** Fills the editor with the minimum valid fixture data. */
 async function fillValidFixture(page: Page) {
   await page.selectOption('select[name="manufacturerKey"]', { index: 1 });
   await page.fill('input[name="fixture-name"]', 'Test Fixture');
@@ -74,8 +68,7 @@ test('an incomplete compound field shows its message on blur, before submit', as
   await start.fill('10');
   await page.locator('input[name="fixture-name"]').click();
 
-  // Nuxt 2's validator directive was bound to the compound component and
-  // marked it touched on blur, so this message appears before any submit.
+  // Nuxt 2 marks the compound field touched on blur, so the message appears before submit.
   const rangeMessage = page.locator('section.fixture-physical-lens-degreesMinMax .error-message');
   await expect(rangeMessage).toBeVisible();
   await expect(rangeMessage).toContainText('Please fill out both start and end of the range.');
@@ -86,8 +79,7 @@ test('an invalid optional numeric input follows the Nuxt 2 oracle', async ({ pag
   await openEditor(page);
   await fillValidFixture(page);
 
-  // The Nuxt 2 oracle drops the 'invalid' sentinel here: no client-side number
-  // message is shown, and the form reaches server-side fixture validation.
+  // Nuxt 2 drops the 'invalid' sentinel, so the form reaches server-side validation.
   const rdmModelId = page.locator('input[name="rdmModelId"]');
   await rdmModelId.scrollIntoViewIfNeeded();
   await rdmModelId.click();
