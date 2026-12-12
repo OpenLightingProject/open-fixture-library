@@ -443,10 +443,9 @@ export default defineConfig([
   },
   {
     files: ['**/*.ts'],
-    languageOptions: {
-      parser: tseslint.parser,
-    },
+    extends: [tseslint.configs.recommended],
     rules: {
+      '@typescript-eslint/no-explicit-any': 'error',
       // TypeScript reports undefined identifiers and resolves imports itself.
       'import-x/extensions': 'off',
       'import-x/no-unresolved': 'off',
