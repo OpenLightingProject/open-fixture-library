@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '../helpers/fixtures';
+import type { DownloadEditorPayload, EditorFixture, SubmitPayload } from '../types/editor';
 
 const DOWNLOAD_TIMEOUT = 10_000;
 const VALIDATION_TIMEOUT = 20_000;
@@ -7,33 +8,6 @@ const VALIDATION_TIMEOUT = 20_000;
 const FROM_EDITOR_ENDPOINT = '**/api/v1/fixtures/from-editor';
 const SUBMIT_ENDPOINT = '**/api/v1/fixtures/submit';
 const DOWNLOAD_EDITOR_ENDPOINT = '**/download-editor.*';
-
-interface EditorFixture {
-  name: string;
-  categories: string[];
-  metaAuthor: string;
-  manufacturerKey: string;
-  modes: Array<Record<string, unknown>>;
-  availableChannels: Record<string, { name?: string }>;
-}
-
-interface DownloadEditorPayload {
-  manufacturers: Record<string, unknown>;
-  fixtures: Record<string, unknown>;
-  warnings: Record<string, unknown>;
-  errors: Record<string, unknown>;
-}
-
-interface SubmitPayload {
-  githubUsername: string;
-  githubComment: string | null;
-  fixtureCreateResult: {
-    fixtures: Record<string, unknown>;
-    manufacturers: Record<string, unknown>;
-    warnings: Record<string, unknown>;
-    errors: Record<string, string[]>;
-  };
-}
 
 /**
  * Opens the fixture editor.
