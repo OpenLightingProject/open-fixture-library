@@ -2,6 +2,8 @@ import { expect, test as base } from '@playwright/test';
 
 export { expect };
 
+const IGNORED_CONSOLE_ERROR = /ERR_CERT_AUTHORITY_INVALID|embetty\.open-fixture-library\.org/;
+
 /**
  * Playwright test with a global console guard that fails on page errors or
  * console errors/warnings; error pages are exempt.
@@ -30,7 +32,7 @@ export const test = base.extend({
       // Error pages log the very error they render, and the sandbox
       // certificate store does not trust the embetty server.
       const isExpectedError = documentStatus >= 400
-        || /ERR_CERT_AUTHORITY_INVALID|embetty\.open-fixture-library\.org/.test(text);
+        || IGNORED_CONSOLE_ERROR.test(text);
       if (isExpectedError) {
         return;
       }

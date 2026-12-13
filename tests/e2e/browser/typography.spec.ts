@@ -5,12 +5,13 @@ const VENDORED_FONT_DIR = '/fonts/AtkinsonHyperlegibleNext/';
 const VENDORED_NORMAL = `${VENDORED_FONT_DIR}AtkinsonHyperlegibleNext-Variable.woff2`;
 const VENDORED_ITALIC = `${VENDORED_FONT_DIR}AtkinsonHyperlegibleNext-Italic-Variable.woff2`;
 const PROVIDER_FONT_URL = /\/_fonts\/|gstatic\.com|googleapis\.com/;
+const FONT_FILE_URL = /\.woff2?($|\?)/;
 
 test('body uses the vendored Atkinson Hyperlegible Next font', async ({ page }) => {
   // Record statuses too: a preload keeps the vendored URL in the list even when another face renders.
   const fontResponses: { url: string; status: number }[] = [];
   page.on('response', (response) => {
-    if (/\.woff2?($|\?)/.test(response.url())) {
+    if (FONT_FILE_URL.test(response.url())) {
       fontResponses.push({ url: response.url(), status: response.status() });
     }
   });
