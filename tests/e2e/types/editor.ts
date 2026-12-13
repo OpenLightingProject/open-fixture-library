@@ -3,7 +3,7 @@ export interface EditorFixture {
   categories: string[];
   metaAuthor: string;
   manufacturerKey: string;
-  modes: Array<Record<string, unknown>>;
+  modes: Record<string, unknown>[];
   availableChannels: Record<string, { name?: string }>;
 }
 

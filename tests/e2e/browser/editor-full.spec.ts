@@ -104,7 +104,11 @@ async function getSubmitErrorText(page: Page): Promise<string> {
   await expect(errorOutput).toHaveCount(1);
 
   return errorOutput.evaluate((element) => {
-    return element instanceof HTMLTextAreaElement ? element.value : element.textContent ?? '';
+    if (element instanceof HTMLTextAreaElement) {
+      return element.value;
+    }
+
+    return element.textContent;
   });
 }
 
@@ -125,7 +129,7 @@ test('the complete editor flow validates, previews, downloads and submits with a
   // Validation stays real, but the request body is captured to assert the payload contract.
   let fromEditorBody: EditorFixture[] = [];
   await page.route(FROM_EDITOR_ENDPOINT, async (route) => {
-    fromEditorBody = route.request().postDataJSON();
+    fromEditorBody = route.request().postDataJSON() as EditorFixture[];
     await route.fulfill({ response: await route.fetch() });
   });
 
@@ -136,7 +140,7 @@ test('the complete editor flow validates, previews, downloads and submits with a
     errors: {},
   };
   await page.route(DOWNLOAD_EDITOR_ENDPOINT, async (route) => {
-    downloadBody = route.request().postDataJSON();
+    downloadBody = route.request().postDataJSON() as DownloadEditorPayload;
     await route.fulfill({
       status: 200,
       headers: {
@@ -158,7 +162,7 @@ test('the complete editor flow validates, previews, downloads and submits with a
     },
   };
   await page.route(SUBMIT_ENDPOINT, async (route) => {
-    submitBody = route.request().postDataJSON();
+    submitBody = route.request().postDataJSON() as SubmitPayload;
     await route.fulfill({
       status: 201,
       contentType: 'application/json',
