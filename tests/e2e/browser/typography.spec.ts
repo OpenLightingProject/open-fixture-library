@@ -4,6 +4,7 @@ import { expect, test } from '../helpers/fixtures.js';
 const VENDORED_FONT_DIR = '/fonts/AtkinsonHyperlegibleNext/';
 const VENDORED_NORMAL = `${VENDORED_FONT_DIR}AtkinsonHyperlegibleNext-Variable.woff2`;
 const VENDORED_ITALIC = `${VENDORED_FONT_DIR}AtkinsonHyperlegibleNext-Italic-Variable.woff2`;
+const PROVIDER_FONT_URL = /\/_fonts\/|gstatic\.com|googleapis\.com/;
 
 test('body uses the vendored Atkinson Hyperlegible Next font', async ({ page }) => {
   // Record statuses too: a preload keeps the vendored URL in the list even when another face renders.
@@ -22,7 +23,7 @@ test('body uses the vendored Atkinson Hyperlegible Next font', async ({ page }) 
   });
 
   // No provider-fetched (Google) font may appear, directly or through its proxy.
-  expect(fontResponses.filter(({ url }) => /\/_fonts\/|gstatic\.com|googleapis\.com/.test(url))).toStrictEqual([]);
+  expect(fontResponses.filter(({ url }) => PROVIDER_FONT_URL.test(url))).toStrictEqual([]);
 
   // The vendored files must have been fetched successfully.
   const statusFor = (url: string) => fontResponses
