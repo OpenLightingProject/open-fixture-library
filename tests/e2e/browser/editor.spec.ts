@@ -122,5 +122,5 @@ test('auto-saved editor data can be discarded', async ({ page }) => {
   await expect(restoreDialog).toBeHidden();
   await expect(page.locator('input[name="fixture-name"]')).toHaveValue('');
 
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('autoSave') || 'null'))).toStrictEqual([]);
+  expect(await page.evaluate((): unknown => JSON.parse(localStorage.getItem('autoSave') ?? 'null'))).toStrictEqual([]);
 });
