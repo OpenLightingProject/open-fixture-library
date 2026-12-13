@@ -32,15 +32,16 @@ test('OflSvg icons scale their v-html SVG to the container', async ({ page }) =>
   const svgBox = await svg.boundingBox();
   const svgDisplay = await svg.evaluate((element) => getComputedStyle(element).display);
 
-  expect(iconBox).not.toBeNull();
-  expect(svgBox).not.toBeNull();
+  if (iconBox === null || svgBox === null) {
+    throw new Error('Expected the icon and its SVG to have a bounding box');
+  }
 
   // `.card-category > .icon` is 3rem (48px at the default root font size).
-  expect(iconBox!.width).toBeGreaterThan(30);
+  expect(iconBox.width).toBeGreaterThan(30);
   // `OflSvg`'s global `& svg` rule must reach the SVG injected with `v-html`.
   expect(svgDisplay).toBe('block');
-  expect(svgBox!.width).toBeCloseTo(iconBox!.width, 0);
-  expect(svgBox!.height).toBeCloseTo(iconBox!.height, 0);
+  expect(svgBox.width).toBeCloseTo(iconBox.width, 0);
+  expect(svgBox.height).toBeCloseTo(iconBox.height, 0);
 });
 
 test('CapabilityTypeIcon images keep the shared gobo icon styles', async ({ page }) => {

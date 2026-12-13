@@ -443,9 +443,16 @@ export default defineConfig([
   },
   {
     files: ['**/*.ts'],
-    extends: [tseslint.configs.recommended],
+    extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
       // TypeScript reports undefined identifiers and resolves imports itself.
       'import-x/extensions': 'off',
       'import-x/no-unresolved': 'off',
