@@ -1,26 +1,12 @@
 import type { Page } from '@playwright/test';
+import { fillFixtureBasics, openEditor } from '../helpers/editor';
 import { expect, test } from '../helpers/fixtures';
 
 const VALIDATION_TIMEOUT = 20_000;
 
-/** Opens the fixture editor and waits for the client-side form. */
-async function openEditor(page: Page) {
-  await page.goto('/fixture-editor', { waitUntil: 'load' });
-  await page.waitForSelector('form.only-js');
-}
-
 /** Fills the editor with the minimum valid fixture data. */
 async function fillValidFixture(page: Page) {
-  await page.selectOption('select[name="manufacturerKey"]', { index: 1 });
-  await page.fill('input[name="fixture-name"]', 'Test Fixture');
-  await page.locator('.category-badge', { hasText: 'Dimmer' }).click();
-  await page.fill('input[name="mode-0-name"]', 'Default');
-  await page.fill('input[name="author"]', 'Tester');
-
-  const links = page.locator('input[name^="links-"]');
-  for (let index = 0; index < await links.count(); index++) {
-    await links.nth(index).fill(`https://example.org/link-${index}`);
-  }
+  await fillFixtureBasics(page, 'Test Fixture');
 
   // The mode needs at least one channel. Create an Intensity channel.
   await page.click('a:has-text("add channel")');
@@ -68,18 +54,18 @@ test('an incomplete compound field shows its message on blur, before submit', as
   await start.fill('10');
   await page.locator('input[name="fixture-name"]').click();
 
-  // Nuxt 2 marks the compound field touched on blur, so the message appears before submit.
+  // The compound field is marked touched on blur, so the message appears before submit.
   const rangeMessage = page.locator('section.fixture-physical-lens-degreesMinMax .error-message');
   await expect(rangeMessage).toBeVisible();
   await expect(rangeMessage).toContainText('Please fill out both start and end of the range.');
   await expect(page.locator('#submit-dialog')).toBeHidden();
 });
 
-test('an invalid optional numeric input follows the Nuxt 2 oracle', async ({ page }) => {
+test('an invalid optional numeric input reaches server-side validation', async ({ page }) => {
   await openEditor(page);
   await fillValidFixture(page);
 
-  // Nuxt 2 drops the 'invalid' sentinel, so the form reaches server-side validation.
+  // The 'invalid' sentinel is dropped, so the form reaches server-side validation.
   const rdmModelId = page.locator('input[name="rdmModelId"]');
   await rdmModelId.scrollIntoViewIfNeeded();
   await rdmModelId.click();
