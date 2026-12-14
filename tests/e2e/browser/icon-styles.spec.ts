@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { assert } from 'vitest';
 import { expect, test } from '../helpers/fixtures';
 
 /** Reads the styles that the shared `.icon` rules are responsible for. */
@@ -32,9 +33,8 @@ test('OflSvg icons scale their v-html SVG to the container', async ({ page }) =>
   const svgBox = await svg.boundingBox();
   const svgDisplay = await svg.evaluate((element) => getComputedStyle(element).display);
 
-  if (iconBox === null || svgBox === null) {
-    throw new Error('Expected the icon and its SVG to have a bounding box');
-  }
+  assert.isNotNull(iconBox);
+  assert.isNotNull(svgBox);
 
   // `.card-category > .icon` is 3rem (48px at the default root font size).
   expect(iconBox.width).toBeGreaterThan(30);
