@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
+import { openEditor } from '../helpers/editor';
 import { expect, test } from '../helpers/fixtures';
 import type { DownloadEditorPayload, EditorFixture, SubmitPayload } from '../types/editor';
 
@@ -8,12 +9,6 @@ const VALIDATION_TIMEOUT = 20_000;
 const FROM_EDITOR_ENDPOINT = '**/api/v1/fixtures/from-editor';
 const SUBMIT_ENDPOINT = '**/api/v1/fixtures/submit';
 const DOWNLOAD_EDITOR_ENDPOINT = '**/download-editor.*';
-
-/** Opens the fixture editor. */
-async function openEditor(page: Page) {
-  await page.goto('/fixture-editor', { waitUntil: 'load' });
-  await page.waitForSelector('form.only-js');
-}
 
 /** Fills the minimum fixture data needed for validation. */
 async function fillFixtureBasics(page: Page, fixtureName: string, githubUsername = '') {
