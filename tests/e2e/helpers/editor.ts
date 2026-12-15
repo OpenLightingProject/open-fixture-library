@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 /** Opens the fixture editor and waits for the client-side form. */
 export async function openEditor(page: Page) {
@@ -18,4 +18,14 @@ export async function fillFixtureBasics(page: Page, fixtureName: string) {
   for (let index = 0; index < await links.count(); index++) {
     await links.nth(index).fill(`https://example.org/link-${index}`);
   }
+}
+
+/** Creates an Intensity channel in the currently open mode. */
+export async function createIntensityChannel(page: Page) {
+  await page.click('a:has-text("add channel")');
+  await page.waitForSelector('#channel-dialog input[name="name"]');
+  await page.fill('#channel-dialog input[name="name"]', 'Intensity');
+  await page.locator('#channel-dialog select[name$="-type"]').first().selectOption('Intensity');
+  await page.locator('#channel-dialog button[type=submit]').click();
+  await expect(page.locator('#channel-dialog')).toBeHidden();
 }
