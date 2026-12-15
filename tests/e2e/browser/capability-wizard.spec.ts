@@ -1,13 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
+import { openEditor } from '../helpers/editor';
 import { expect, test } from '../helpers/fixtures';
 
 const VALIDATION_TIMEOUT = 20_000;
-
-/** Opens the fixture editor. */
-async function openEditor(page: Page) {
-  await page.goto('/fixture-editor', { waitUntil: 'load' });
-  await page.waitForSelector('form.only-js');
-}
 
 /** Fills the minimum fixture data needed for validation. */
 async function fillFixtureBasics(page: Page, fixtureName: string) {
