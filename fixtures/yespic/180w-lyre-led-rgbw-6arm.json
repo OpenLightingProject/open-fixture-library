@@ -1,0 +1,234 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "180w-lyre-led-rgbw-6arm",
+  "shortName": "180w-lyre-led-rgbw-6arm",
+  "categories": ["Other"],
+  "meta": {
+    "authors": ["Stefano Panzeri"],
+    "createDate": "2026-12-15",
+    "lastModifyDate": "2026-12-15"
+  },
+  "links": {
+    "manual": [
+      "https://m.media-amazon.com/images/I/815PpouhZBL.pdf"
+    ],
+    "productPage": [
+      "https://www.amazon.es/dp/B0HBWTTD43"
+    ],
+    "video": [
+      "https://m.media-amazon.com/images/S/vse-vms-transcoding-artifact-eu-west-1-prod/d00bfd73-20c7-47dd-b30d-f214c79f7fb4/default.jobtemplate.hls.m3u8"
+    ]
+  },
+  "physical": {
+    "weight": 3.21,
+    "power": 180,
+    "DMXconnector": "3-pin"
+  },
+  "availableChannels": {
+    "X Axis": {
+      "capability": {
+        "type": "Rotation",
+        "angleStart": "0deg",
+        "angleEnd": "540deg"
+      }
+    },
+    "X axis speed": {
+      "capability": {
+        "type": "Speed",
+        "speedStart": "fast",
+        "speedEnd": "slow"
+      }
+    },
+    "Bee eye rotation": {
+      "capability": {
+        "type": "Generic",
+        "comment": "0-127 (0-360º) - 128-191 (Forward rotation, slow to fast) - 192-255 (Backwards rotation, slow to fast)"
+      }
+    },
+    "Beam 1": {
+      "capability": {
+        "type": "BeamAngle",
+        "angleStart": "0deg",
+        "angleEnd": "90deg"
+      }
+    },
+    "Beam 2": {
+      "capability": {
+        "type": "BeamAngle",
+        "angleStart": "0deg",
+        "angleEnd": "90deg"
+      }
+    },
+    "Beam 3": {
+      "capability": {
+        "type": "BeamAngle",
+        "angleStart": "0deg",
+        "angleEnd": "90deg"
+      }
+    },
+    "Beam 4": {
+      "capability": {
+        "type": "BeamAngle",
+        "angleStart": "0deg",
+        "angleEnd": "90deg"
+      }
+    },
+    "Beam 5": {
+      "capability": {
+        "type": "BeamAngle",
+        "angleStart": "0deg",
+        "angleEnd": "90deg"
+      }
+    },
+    "Beam 6": {
+      "capability": {
+        "type": "BeamAngle",
+        "angleStart": "0deg",
+        "angleEnd": "90deg"
+      }
+    },
+    "Master dimming": {
+      "capability": {
+        "type": "Intensity",
+        "brightnessStart": "dark",
+        "brightnessEnd": "bright"
+      }
+    },
+    "Strobe speed": {
+      "capability": {
+        "type": "ShutterStrobe",
+        "shutterEffect": "Strobe",
+        "speedStart": "stop",
+        "speedEnd": "fast",
+        "comment": "0-9 is off, 10 to 255 is slow to fast"
+      }
+    },
+    "Bee eye red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Bee eye green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Bee eye blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Bee eye white": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    },
+    "Red beam": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Green beam": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Blue beam": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "White beam": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    },
+    "Red laser": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Green laser": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "White light strobe": {
+      "capability": {
+        "type": "StrobeSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    },
+    "Golden light strobe": {
+      "capability": {
+        "type": "StrobeSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    },
+    "LED strip macro": {
+      "capability": {
+        "type": "Generic",
+        "comment": "0-12: No function, 13-21: Red LED strip, 22-30: Green LED strip, 31-39: Blue LED strip, 40-48: Yellow LED strip, 49-57: Magenta LED strip, 58-66: Cyan LED strip, 67-75: White LED strip, 76-255: 31 kinds of light strip water effects"
+      }
+    },
+    "LED strip macro function speed": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    },
+    "Macro function control": {
+      "capability": {
+        "type": "Generic",
+        "comment": "0-50: No function, 51-150: Random self propelled, 151-250: Voice controlled self propelled, 251-255: 3 second reset"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "DMX",
+      "shortName": "DMX",
+      "channels": [
+        "X Axis",
+        "X axis speed",
+        "Bee eye rotation",
+        "Beam 1",
+        "Beam 2",
+        "Beam 3",
+        "Beam 4",
+        "Beam 5",
+        "Beam 6",
+        "Master dimming",
+        "Strobe speed",
+        "Bee eye red",
+        "Bee eye green",
+        "Bee eye blue",
+        "Bee eye white",
+        "Red beam",
+        "Green beam",
+        "Blue beam",
+        "White beam",
+        "Red laser",
+        "Green laser",
+        "White light strobe",
+        "Golden light strobe",
+        "LED strip macro",
+        "LED strip macro function speed",
+        "Macro function control"
+      ]
+    }
+  ]
+}
