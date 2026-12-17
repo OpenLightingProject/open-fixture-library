@@ -1,0 +1,184 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "LightBox5 (153.692)",
+  "categories": ["Other"],
+  "meta": {
+    "authors": ["OpenAI", "Roan"],
+    "createDate": "2026-12-17",
+    "lastModifyDate": "2026-12-17",
+    "importPlugin": {
+      "plugin": "qlcplus_4.12.1",
+      "date": "2026-12-17",
+      "comment": "created by OpenAI fixture profile (version 1.0)"
+    }
+  },
+  "availableChannels": {
+    "Speed": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Effect",
+        "effectName": "Rotation speed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    },
+    "Jellyball Motor": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Effect",
+        "effectName": "Jellyball motor position / automatic rotation"
+      }
+    },
+    "Laser Rotation": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Effect",
+        "effectName": "Laser rotation direction and speed"
+      }
+    },
+    "Master Dimmer": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Master Strobe": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ShutterStrobe",
+        "shutterEffect": "Strobe",
+        "speedStart": "slow",
+        "speedEnd": "fast",
+        "comment": "Master strobe: 0-10 off, 11-255"
+      }
+    },
+    "Jellyball Red": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Jellyball Green": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Jellyball Blue": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Jellyball White": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    },
+    "Laser Red": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Intensity",
+        "comment": "Red laser intensity"
+      }
+    },
+    "Laser Green": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Intensity",
+        "comment": "Green laser intensity"
+      }
+    },
+    "PAR Red": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "PAR Green": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "PAR Blue": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "PAR White": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    },
+    "UV": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Intensity",
+        "comment": "UV intensity"
+      }
+    },
+    "White Strobe": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ShutterStrobe",
+        "shutterEffect": "Strobe",
+        "speedStart": "slow",
+        "speedEnd": "fast",
+        "comment": "White strobe: 0-10 off, 11-255"
+      }
+    },
+    "Macro": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Effect",
+        "effectName": "0-50 none, 51-150 auto program, 151-255 sound program",
+        "soundControlled": true
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "18-channel DMX",
+      "shortName": "18ch DMX",
+      "physical": {
+        "dimensions": [1, 1, 1],
+        "weight": 1,
+        "bulb": {
+          "type": "LED"
+        }
+      },
+      "channels": [
+        "Speed",
+        "Jellyball Motor",
+        "Laser Rotation",
+        "Master Dimmer",
+        "Master Strobe",
+        "Jellyball Red",
+        "Jellyball Green",
+        "Jellyball Blue",
+        "Jellyball White",
+        "Laser Red",
+        "Laser Green",
+        "PAR Red",
+        "PAR Green",
+        "PAR Blue",
+        "PAR White",
+        "UV",
+        "White Strobe",
+        "Macro"
+      ]
+    }
+  ]
+}
