@@ -1,0 +1,135 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Ultra LB18 Linear LED Wash",
+  "shortName": "Ultra LB18",
+  "categories": ["Strobe"],
+  "meta": {
+    "authors": ["Jayden Stallsmith"],
+    "createDate": "2026-12-07",
+    "lastModifyDate": "2026-12-07"
+  },
+  "comment": "Linear Fixture",
+  "links": {
+    "manual": [
+      "https://www.manualslib.com/manual/2612881/Adj-Ultra-Lb18.html"
+    ],
+    "productPage": [
+      "https://www.adj.com/products/ultra-lb18"
+    ],
+    "video": [
+      "https://m.youtube.com/watch?v=IY5fIwdIkAI"
+    ]
+  },
+  "physical": {
+    "dimensions": [996, 188.4, 86],
+    "weight": 5.1,
+    "power": 130,
+    "DMXconnector": "5-pin XLR IP65",
+    "bulb": {
+      "type": "LED",
+      "colorTemperature": 6120
+    },
+    "lens": {
+      "name": "Ultra LB18",
+      "degreesMinMax": [17, 40]
+    }
+  },
+  "availableChannels": {
+    "Red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Amber": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Amber"
+      }
+    },
+    "Lime": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Lime"
+      }
+    },
+    "Shutter / Strobe": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 31],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed"
+        },
+        {
+          "dmxRange": [32, 63],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        },
+        {
+          "dmxRange": [64, 95],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [96, 255],
+          "type": "NoFunction"
+        }
+      ]
+    },
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Dimmer 2": {
+      "name": "Dimmer",
+      "fineChannelAliases": ["Dimmer 2 fine"],
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Dimmer 3": {
+      "name": "Dimmer",
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Dimmer 4": {
+      "name": "Dimmer",
+      "fineChannelAliases": ["Dimmer 4 fine"],
+      "capability": {
+        "type": "Intensity"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "6 zone pixel",
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "Amber",
+        "Lime",
+        "Shutter / Strobe",
+        "Dimmer 3",
+        "Dimmer 4",
+        "Dimmer 4 fine"
+      ]
+    }
+  ]
+}
