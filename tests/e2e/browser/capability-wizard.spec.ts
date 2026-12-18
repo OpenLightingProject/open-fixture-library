@@ -1,24 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
-import { openEditor } from '../helpers/editor';
+import { fillFixtureBasics, openEditor } from '../helpers/editor';
 import { expect, test } from '../helpers/fixtures';
 
 const VALIDATION_TIMEOUT = 20_000;
-
-/** Fills the minimum fixture data needed for validation. */
-async function fillFixtureBasics(page: Page, fixtureName: string) {
-  await page.selectOption('select[name="manufacturerKey"]', { index: 1 });
-  await page.fill('input[name="fixture-name"]', fixtureName);
-  await page.locator('.category-badge', { hasText: 'Dimmer' }).click();
-  await page.locator('.category-badge', { hasText: 'Color Changer' }).click();
-  await page.locator('.category-badge', { hasText: 'Hazer' }).click();
-  await page.fill('input[name="mode-0-name"]', 'Default');
-  await page.fill('input[name="author"]', 'Tester');
-
-  const links = page.locator('input[name^="links-"]');
-  for (let index = 0; index < await links.count(); index++) {
-    await links.nth(index).fill(`https://example.org/link-${index}`);
-  }
-}
 
 /** Opens a new channel dialog, creating a channel from the `add-existing` picker after the first channel exists. */
 async function openNewChannel(page: Page) {
@@ -82,6 +66,8 @@ async function saveChannel(page: Page, channelName: string) {
 test('capability wizard generates ranges and type data for every capability family', async ({ page }) => {
   await openEditor(page);
   await fillFixtureBasics(page, 'Wizard Fixture');
+  await page.locator('.category-badge', { hasText: 'Color Changer' }).click();
+  await page.locator('.category-badge', { hasText: 'Hazer' }).click();
 
   // Color: a multi-capability range, so count and range arithmetic are covered.
   await openNewChannel(page);
@@ -226,6 +212,8 @@ test('capability wizard generates ranges and type data for every capability fami
 test('wheel slot type data forms work for every wheel slot type', async ({ page }) => {
   await openEditor(page);
   await fillFixtureBasics(page, 'Wheel Fixture');
+  await page.locator('.category-badge', { hasText: 'Color Changer' }).click();
+  await page.locator('.category-badge', { hasText: 'Hazer' }).click();
 
   await openNewChannel(page);
   await generateCapabilities(page, {
