@@ -1,0 +1,877 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Studio Spot 250",
+  "categories": ["Moving Head", "Color Changer"],
+  "meta": {
+    "authors": ["Ken Harris"],
+    "createDate": "2026-12-18",
+    "lastModifyDate": "2026-12-18"
+  },
+  "comment": "actually made by High End Systems, which was acquired by ETC in 2017",
+  "links": {
+    "manual": [
+      "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737505270"
+    ],
+    "other": [
+      "https://www.etcconnect.com/WorkArea/DownloadAsset.aspx?id=10737505286"
+    ]
+  },
+  "physical": {
+    "dimensions": [295.1, 497.5, 569.6],
+    "weight": 22.4,
+    "power": 375,
+    "DMXconnector": "3-pin and 5-pin",
+    "bulb": {
+      "type": "MSD 250/2",
+      "colorTemperature": 6500,
+      "lumens": 4000
+    },
+    "lens": {
+      "name": "Studio Spot 250 18° Standard Angle Lense Assembly",
+      "degreesMinMax": [18, 18]
+    }
+  },
+  "wheels": {
+    "Color Wheel Position FIXME": {
+      "slots": [
+        {
+          "type": "Open"
+        },
+        {
+          "type": "Color",
+          "name": "Pink"
+        },
+        {
+          "type": "Color",
+          "name": "Aqua"
+        },
+        {
+          "type": "Color",
+          "name": "Dark Magenta"
+        },
+        {
+          "type": "Color",
+          "name": "Green"
+        },
+        {
+          "type": "Color",
+          "name": "Amber"
+        },
+        {
+          "type": "Color",
+          "name": "Yellow"
+        },
+        {
+          "type": "Color",
+          "name": "Dark Blue"
+        },
+        {
+          "type": "Color",
+          "name": "Red"
+        },
+        {
+          "type": "Color",
+          "name": "Indigo"
+        },
+        {
+          "type": "Color",
+          "name": "Orange"
+        },
+        {
+          "type": "Color",
+          "name": "Light Blue"
+        },
+        {
+          "type": "Color",
+          "colorTemperature": "CTO"
+        },
+        {
+          "type": "Color"
+        }
+      ]
+    },
+    "Litho Wheel Position": {
+      "slots": [
+        {
+          "type": "Open"
+        },
+        {
+          "type": "Gobo",
+          "name": "Trism"
+        },
+        {
+          "type": "Gobo",
+          "name": "Off-center circle"
+        },
+        {
+          "type": "Gobo",
+          "name": "Fade"
+        },
+        {
+          "type": "Gobo",
+          "name": "Swirl"
+        },
+        {
+          "type": "Gobo",
+          "name": "Perfora - red"
+        },
+        {
+          "type": "Gobo",
+          "name": "Belly"
+        },
+        {
+          "type": "Gobo",
+          "name": "Radium"
+        }
+      ]
+    }
+  },
+  "availableChannels": {
+    "Pan": {
+      "fineChannelAliases": ["Pan fine"],
+      "capability": {
+        "type": "Pan",
+        "angleStart": "0deg",
+        "angleEnd": "540deg"
+      }
+    },
+    "Tilt": {
+      "fineChannelAliases": ["Tilt fine"],
+      "capability": {
+        "type": "Tilt",
+        "angleStart": "0deg",
+        "angleEnd": "270deg"
+      }
+    },
+    "Color Function TODO": {
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "Color Wheel Position FIXME": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 23],
+          "type": "WheelSlot",
+          "slotNumber": 1
+        },
+        {
+          "dmxRange": [24, 31],
+          "type": "WheelSlot",
+          "slotNumber": 2
+        },
+        {
+          "dmxRange": [32, 39],
+          "type": "WheelSlot",
+          "slotNumber": 3
+        },
+        {
+          "dmxRange": [40, 47],
+          "type": "WheelSlot",
+          "slotNumber": 4
+        },
+        {
+          "dmxRange": [48, 55],
+          "type": "WheelSlot",
+          "slotNumber": 5
+        },
+        {
+          "dmxRange": [56, 63],
+          "type": "WheelSlot",
+          "slotNumber": 6
+        },
+        {
+          "dmxRange": [64, 71],
+          "type": "WheelSlot",
+          "slotNumber": 7
+        },
+        {
+          "dmxRange": [72, 79],
+          "type": "WheelSlot",
+          "slotNumber": 8
+        },
+        {
+          "dmxRange": [80, 87],
+          "type": "WheelSlot",
+          "slotNumber": 9
+        },
+        {
+          "dmxRange": [88, 95],
+          "type": "WheelSlot",
+          "slotNumber": 10
+        },
+        {
+          "dmxRange": [96, 103],
+          "type": "WheelSlot",
+          "slotNumber": 11
+        },
+        {
+          "dmxRange": [104, 111],
+          "type": "WheelSlot",
+          "slotNumber": 12
+        },
+        {
+          "dmxRange": [112, 127],
+          "type": "WheelSlot",
+          "slotNumber": 13
+        },
+        {
+          "dmxRange": [128, 143],
+          "type": "WheelSlot",
+          "slotNumber": 1.5
+        },
+        {
+          "dmxRange": [144, 151],
+          "type": "WheelSlot",
+          "slotNumber": 2.5
+        },
+        {
+          "dmxRange": [152, 159],
+          "type": "WheelSlot",
+          "slotNumber": 3.5
+        },
+        {
+          "dmxRange": [160, 167],
+          "type": "WheelSlot",
+          "slotNumber": 4.5
+        },
+        {
+          "dmxRange": [168, 175],
+          "type": "WheelSlot",
+          "slotNumber": 5.5
+        },
+        {
+          "dmxRange": [176, 183],
+          "type": "WheelSlot",
+          "slotNumber": 6.5
+        },
+        {
+          "dmxRange": [184, 191],
+          "type": "WheelSlot",
+          "slotNumber": 7.5
+        },
+        {
+          "dmxRange": [192, 199],
+          "type": "WheelSlot",
+          "slotNumber": 8.5
+        },
+        {
+          "dmxRange": [200, 207],
+          "type": "WheelSlot",
+          "slotNumber": 9.5
+        },
+        {
+          "dmxRange": [208, 215],
+          "type": "WheelSlot",
+          "slotNumber": 10.5
+        },
+        {
+          "dmxRange": [216, 223],
+          "type": "WheelSlot",
+          "slotNumber": 11.5
+        },
+        {
+          "dmxRange": [224, 231],
+          "type": "WheelSlot",
+          "slotNumber": 12.5
+        },
+        {
+          "dmxRange": [232, 247],
+          "type": "WheelSlot",
+          "slotNumber": 13.5
+        },
+        {
+          "dmxRange": [248, 255],
+          "type": "WheelSlot",
+          "slotNumber": 1
+        }
+      ]
+    },
+    "Litho Wheel Position": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 15],
+          "type": "WheelSlot",
+          "slotNumber": 1
+        },
+        {
+          "dmxRange": [16, 47],
+          "type": "WheelSlot",
+          "slotNumber": 2
+        },
+        {
+          "dmxRange": [48, 79],
+          "type": "WheelSlot",
+          "slotNumber": 3
+        },
+        {
+          "dmxRange": [80, 111],
+          "type": "WheelSlot",
+          "slotNumber": 4
+        },
+        {
+          "dmxRange": [112, 143],
+          "type": "WheelSlot",
+          "slotNumber": 5
+        },
+        {
+          "dmxRange": [144, 175],
+          "type": "WheelSlot",
+          "slotNumber": 6
+        },
+        {
+          "dmxRange": [176, 207],
+          "type": "WheelSlot",
+          "slotNumber": 7
+        },
+        {
+          "dmxRange": [208, 239],
+          "type": "WheelSlot",
+          "slotNumber": 8
+        },
+        {
+          "dmxRange": [240, 255],
+          "type": "WheelSlot",
+          "slotNumber": 1
+        }
+      ]
+    },
+    "Effects FIXME": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 25],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [26, 51],
+          "type": "Prism",
+          "comment": "Three-facet prism"
+        },
+        {
+          "dmxRange": [52, 76],
+          "type": "Prism",
+          "comment": "Step prism"
+        },
+        {
+          "dmxRange": [77, 102],
+          "type": "Effect",
+          "effectName": "Slow glass"
+        },
+        {
+          "dmxRange": [103, 127],
+          "type": "Frost",
+          "frostIntensity": "high"
+        },
+        {
+          "dmxRange": [128, 255],
+          "type": "NoFunction"
+        }
+      ]
+    },
+    "Focus": {
+      "capability": {
+        "type": "Focus",
+        "distanceStart": "near",
+        "distanceEnd": "far"
+      }
+    },
+    "Shutter": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 23],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed"
+        },
+        {
+          "dmxRange": [24, 49],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [50, 75],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "randomTiming": true
+        },
+        {
+          "dmxRange": [76, 101],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "randomTiming": true,
+          "comment": "Sync"
+        },
+        {
+          "dmxRange": [102, 127],
+          "type": "ShutterStrobe",
+          "shutterEffect": "RampUp",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [128, 153],
+          "type": "ShutterStrobe",
+          "shutterEffect": "RampDown"
+        },
+        {
+          "dmxRange": [154, 179],
+          "type": "ShutterStrobe",
+          "shutterEffect": "RampUpDown",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [180, 205],
+          "type": "ShutterStrobe",
+          "shutterEffect": "RampUp",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "randomTiming": true
+        },
+        {
+          "dmxRange": [206, 231],
+          "type": "ShutterStrobe",
+          "shutterEffect": "RampDown",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "randomTiming": true
+        },
+        {
+          "dmxRange": [232, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        }
+      ]
+    },
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Iris": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 128],
+          "type": "Iris",
+          "openPercentStart": "closed",
+          "openPercentEnd": "open"
+        },
+        {
+          "dmxRange": [129, 135],
+          "type": "Iris",
+          "openPercent": "open"
+        },
+        {
+          "dmxRange": [136, 151],
+          "type": "IrisEffect",
+          "effectName": "Periodic strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [152, 167],
+          "type": "IrisEffect",
+          "effectName": "Random strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [168, 183],
+          "type": "IrisEffect",
+          "effectName": "RampUp",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [184, 199],
+          "type": "IrisEffect",
+          "effectName": "RampDown",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [200, 215],
+          "type": "IrisEffect",
+          "effectName": "RampUpDown",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [216, 231],
+          "type": "IrisEffect",
+          "effectName": "Random RampUp",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [232, 247],
+          "type": "IrisEffect",
+          "effectName": "Random RampDown",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [248, 255],
+          "type": "Iris",
+          "openPercent": "open"
+        }
+      ]
+    },
+    "Effects Rotate": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 120],
+          "type": "WheelSlotRotation",
+          "speedStart": "fast CCW",
+          "speedEnd": "slow CCW",
+          "comment": "TODO: how do i indicate this is for the Effect wheel?"
+        },
+        {
+          "dmxRange": [121, 134],
+          "type": "WheelSlotRotation",
+          "speed": "stop"
+        },
+        {
+          "dmxRange": [135, 255],
+          "type": "WheelSlotRotation",
+          "speedStart": "slow CW",
+          "speedEnd": "fast CW"
+        }
+      ]
+    },
+    "Effect Speed": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 3],
+          "type": "NoFunction",
+          "comment": "does \"Disable\" mean this?"
+        },
+        {
+          "dmxRange": [4, 255],
+          "type": "EffectDuration",
+          "durationStart": "252.7s",
+          "durationEnd": "0.15s"
+        }
+      ]
+    },
+    "Macro/LAD": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 7],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [8, 11],
+          "type": "Effect",
+          "effectName": "Macro 1"
+        },
+        {
+          "dmxRange": [12, 15],
+          "type": "Effect",
+          "effectName": "Macro 2"
+        },
+        {
+          "dmxRange": [16, 19],
+          "type": "Effect",
+          "effectName": "Macro 3"
+        },
+        {
+          "dmxRange": [20, 23],
+          "type": "Effect",
+          "effectName": "Macro 4"
+        },
+        {
+          "dmxRange": [24, 27],
+          "type": "Effect",
+          "effectName": "Macro 5"
+        },
+        {
+          "dmxRange": [28, 31],
+          "type": "Effect",
+          "effectName": "Macro 6"
+        },
+        {
+          "dmxRange": [32, 35],
+          "type": "Effect",
+          "effectName": "Macro 7"
+        },
+        {
+          "dmxRange": [36, 39],
+          "type": "Effect",
+          "effectName": "Macro 8"
+        },
+        {
+          "dmxRange": [40, 43],
+          "type": "Effect",
+          "effectName": "Macro 9"
+        },
+        {
+          "dmxRange": [44, 47],
+          "type": "Effect",
+          "effectName": "Macro 10"
+        },
+        {
+          "dmxRange": [48, 51],
+          "type": "Effect",
+          "effectName": "Macro 11"
+        },
+        {
+          "dmxRange": [52, 55],
+          "type": "Effect",
+          "effectName": "Macro 12"
+        },
+        {
+          "dmxRange": [56, 59],
+          "type": "Effect",
+          "effectName": "Macro 13"
+        },
+        {
+          "dmxRange": [60, 63],
+          "type": "Effect",
+          "effectName": "Macro 14"
+        },
+        {
+          "dmxRange": [64, 67],
+          "type": "Effect",
+          "effectName": "Macro 15"
+        },
+        {
+          "dmxRange": [68, 71],
+          "type": "Effect",
+          "effectName": "Macro 16"
+        },
+        {
+          "dmxRange": [72, 75],
+          "type": "Effect",
+          "effectName": "Macro 17"
+        },
+        {
+          "dmxRange": [76, 79],
+          "type": "Effect",
+          "effectName": "Macro 18"
+        },
+        {
+          "dmxRange": [80, 83],
+          "type": "Effect",
+          "effectName": "Macro 19"
+        },
+        {
+          "dmxRange": [84, 87],
+          "type": "Effect",
+          "effectName": "Macro 20"
+        },
+        {
+          "dmxRange": [88, 91],
+          "type": "Effect",
+          "effectName": "Macro 21"
+        },
+        {
+          "dmxRange": [92, 95],
+          "type": "Effect",
+          "effectName": "Macro 22"
+        },
+        {
+          "dmxRange": [96, 99],
+          "type": "Effect",
+          "effectName": "Macro 23"
+        },
+        {
+          "dmxRange": [100, 103],
+          "type": "Effect",
+          "effectName": "Macro 24"
+        },
+        {
+          "dmxRange": [104, 107],
+          "type": "Effect",
+          "effectName": "Macro 25"
+        },
+        {
+          "dmxRange": [108, 111],
+          "type": "Effect",
+          "effectName": "Macro 26"
+        },
+        {
+          "dmxRange": [112, 115],
+          "type": "Effect",
+          "effectName": "Macro 27"
+        },
+        {
+          "dmxRange": [116, 119],
+          "type": "Effect",
+          "effectName": "Macro 28"
+        },
+        {
+          "dmxRange": [120, 123],
+          "type": "Effect",
+          "effectName": "Macro 29"
+        },
+        {
+          "dmxRange": [124, 127],
+          "type": "Effect",
+          "effectName": "Macro 30"
+        },
+        {
+          "dmxRange": [128, 131],
+          "type": "Effect",
+          "effectName": "Macro 31"
+        },
+        {
+          "dmxRange": [132, 135],
+          "type": "Effect",
+          "effectName": "Macro 32"
+        },
+        {
+          "dmxRange": [136, 167],
+          "type": "Effect",
+          "effectName": "Random Macros",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [168, 199],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [200, 231],
+          "type": "Effect",
+          "effectName": "LAD Modulate",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [232, 255],
+          "type": "Effect",
+          "effectName": "LAD On"
+        }
+      ]
+    },
+    "Control": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 9],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [10, 19],
+          "type": "Maintenance",
+          "comment": "Pan & Tilt MSpeed Off"
+        },
+        {
+          "dmxRange": [20, 28],
+          "type": "Maintenance",
+          "comment": "Display Off"
+        },
+        {
+          "dmxRange": [29, 29],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [30, 38],
+          "type": "Maintenance",
+          "comment": "Display Dim"
+        },
+        {
+          "dmxRange": [39, 39],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [40, 48],
+          "type": "Maintenance",
+          "comment": "Display Bright"
+        },
+        {
+          "dmxRange": [49, 59],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [60, 68],
+          "type": "Maintenance",
+          "comment": "Home"
+        },
+        {
+          "dmxRange": [69, 79],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [80, 88],
+          "type": "Maintenance",
+          "comment": "Lamp On"
+        },
+        {
+          "dmxRange": [89, 89],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [90, 98],
+          "type": "Maintenance",
+          "comment": "Lamp Off"
+        },
+        {
+          "dmxRange": [99, 119],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [120, 130],
+          "type": "Maintenance",
+          "hold": "2s",
+          "comment": "Shutdown"
+        },
+        {
+          "dmxRange": [131, 255],
+          "type": "NoFunction"
+        }
+      ]
+    },
+    "Litho Wheel Function TODO": {
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "Litho Wheel Rotate FIXME": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 3],
+          "type": "WheelSlotRotation",
+          "speed": "stop"
+        },
+        {
+          "dmxRange": [4, 255],
+          "type": "WheelSlotRotation",
+          "speedStart": "slow CW",
+          "speedEnd": "fast CW"
+        }
+      ]
+    }
+  },
+  "modes": [
+    {
+      "name": "18-channel",
+      "shortName": "18ch",
+      "channels": [
+        "Pan",
+        "Pan fine",
+        "Tilt",
+        "Tilt fine",
+        "Color Function TODO",
+        "Color Wheel Position FIXME",
+        "Litho Wheel Function TODO",
+        "Litho Wheel Position",
+        "Litho Wheel Rotate FIXME",
+        "Effects FIXME",
+        "Effects Rotate",
+        "Focus",
+        "Iris",
+        "Shutter",
+        "Dimmer",
+        "Effect Speed",
+        "Macro/LAD",
+        "Control"
+      ]
+    }
+  ]
+}
