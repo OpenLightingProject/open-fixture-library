@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Stage Matrix 36 RGB",
+  "categories": ["Matrix"],
+  "meta": {
+    "authors": ["q"],
+    "createDate": "2026-12-08",
+    "lastModifyDate": "2026-12-08"
+  },
+  "links": {
+    "manual": [
+      "https://rockvilleaudio.com/cdn/shop/files/STAGEMATRIX-36-RGB_Manual_v2_OL.pdf?v=15691151463269663064"
+    ],
+    "productPage": [
+      "https://rockvilleaudio.com/products/stage-matrix-36-rgb"
+    ],
+    "video": [
+      "https://rockvilleaudio.com/products/stage-matrix-36-rgb"
+    ]
+  },
+  "physical": {
+    "power": 130,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "LED"
+    }
+  },
+  "availableChannels": {
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Shutter / Strobe": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 4],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [5, 8],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [9, 255],
+          "type": "StrobeSpeed",
+          "speedStart": "8Hz",
+          "speedEnd": "255Hz"
+        }
+      ]
+    },
+    "Red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "No function": {
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "No function 2": {
+      "name": "No function",
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "Effect Speed": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    },
+    "Program Duration": {
+      "capability": {
+        "type": "EffectDuration",
+        "durationStart": "short",
+        "durationEnd": "long"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "11 Channel",
+      "channels": [
+        "Dimmer",
+        "Shutter / Strobe",
+        "Red",
+        "Green",
+        "Blue",
+        "No function",
+        "No function 2",
+        "Effect Speed",
+        "Program Duration"
+      ]
+    }
+  ]
+}
