@@ -212,8 +212,6 @@ test('capability wizard generates ranges and type data for every capability fami
 test('wheel slot type data forms work for every wheel slot type', async ({ page }) => {
   await openEditor(page);
   await fillFixtureBasics(page, 'Wheel Fixture');
-  await page.locator('.category-badge', { hasText: 'Color Changer' }).click();
-  await page.locator('.category-badge', { hasText: 'Hazer' }).click();
 
   await openNewChannel(page);
   await generateCapabilities(page, {
