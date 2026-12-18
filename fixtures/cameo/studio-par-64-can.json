@@ -1,0 +1,102 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Studio PAR 64 CAN",
+  "shortName": "CLPST64RGBAQ8W",
+  "categories": ["Dimmer", "Color Changer", "Strobe", "Effect"],
+  "meta": {
+    "authors": ["H@N$!"],
+    "createDate": "2026-12-12",
+    "lastModifyDate": "2026-12-12"
+  },
+  "links": {
+    "manual": [
+      "https://www.bedienungsanleitu.ng/cameo/studio-par-64-can/anleitung"
+    ],
+    "productPage": [
+      "https://www.cameolight.com/en/studio-par-series/studio-par-dtw-clpstdtw"
+    ],
+    "video": [
+      "https://www.youtube.com/watch?v=_zEvlw_ye7I"
+    ]
+  },
+  "physical": {
+    "weight": 4.9,
+    "power": 170,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "LED"
+    }
+  },
+  "availableChannels": {
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Strobe": {
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "Red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Amber": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Amber"
+      }
+    },
+    "No function": {
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "No function 2": {
+      "name": "No function",
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "Color Macros": {
+      "capability": {
+        "type": "Effect",
+        "effectName": "Color Macros",
+        "parameterStart": "low",
+        "parameterEnd": "high"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "9-Channel",
+      "shortName": "9ch",
+      "channels": [
+        "Dimmer",
+        "Strobe",
+        "Red",
+        "Green",
+        "Blue",
+        "Amber",
+        "No function",
+        "No function 2",
+        "Color Macros"
+      ]
+    }
+  ]
+}
