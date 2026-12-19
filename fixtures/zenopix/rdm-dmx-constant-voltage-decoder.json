@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "RDM/DMX Constant Voltage Decoder",
+  "categories": ["Color Changer", "Dimmer"],
+  "meta": {
+    "authors": ["Zenopix"],
+    "createDate": "2026-12-19",
+    "lastModifyDate": "2026-12-19"
+  },
+  "comment": "4-channel constant voltage RGBW LED decoder, 12–48 VDC, RDM support",
+  "links": {
+    "manual": [
+      "https://zenopix.com/media/zenopix-constant-voltage-decoder-user-manual-2611"
+    ],
+    "productPage": [
+      "https://zenopix.com/en/products/rdm-dmx-constant-voltage-decoder-cased-and-button-operated"
+    ],
+    "video": [
+      "https://www.youtube.com/watch?v=GtSEtg8R-BY"
+    ]
+  },
+  "physical": {
+    "power": 380,
+    "DMXconnector": "Terminal block"
+  },
+  "availableChannels": {
+    "Red": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Blue": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Green": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "White": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "4-channel",
+      "shortName": "4ch",
+      "channels": [
+        "Red",
+        "Blue",
+        "Green",
+        "White"
+      ]
+    }
+  ]
+}
