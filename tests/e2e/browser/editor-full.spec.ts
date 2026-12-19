@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { openEditor } from '../helpers/editor';
+import { fillFixtureBasics, openEditor, openNewChannel, saveChannel } from '../helpers/editor';
 import { expect, test } from '../helpers/fixtures';
 import type { DownloadEditorPayload, EditorFixture, SubmitPayload } from '../types/editor';
 
@@ -10,37 +10,9 @@ const FROM_EDITOR_ENDPOINT = '**/api/v1/fixtures/from-editor';
 const SUBMIT_ENDPOINT = '**/api/v1/fixtures/submit';
 const DOWNLOAD_EDITOR_ENDPOINT = '**/download-editor.*';
 
-/** Fills the minimum fixture data needed for validation. */
-async function fillFixtureBasics(page: Page, fixtureName: string, githubUsername = '') {
-  await page.selectOption('select[name="manufacturerKey"]', { index: 1 });
-  await page.fill('input[name="fixture-name"]', fixtureName);
-  await page.locator('.category-badge', { hasText: 'Dimmer' }).click();
-  await page.fill('input[name="mode-0-name"]', 'Default');
-  await page.fill('input[name="author"]', 'Tester');
-
-  if (githubUsername) {
-    await page.fill('input[name="github-username"]', githubUsername);
-  }
-
-  const links = page.locator('input[name^="links-"]');
-  for (let index = 0; index < await links.count(); index++) {
-    await links.nth(index).fill(`https://example.org/link-${index}`);
-  }
-}
-
 /** Creates the first channel in the given mode through the channel dialog. */
 async function createChannel(page: Page, channelName: string, resolution = 1) {
-  await page.locator('section[data-mode-uuid]').first().locator('a:has-text("add channel")').click();
-  await expect(page.locator('#channel-dialog')).toBeVisible();
-
-  // With no unchosen channels the dialog already shows the create form.
-  const createChannelLink = page.locator('#channel-dialog a:has-text("create a new channel")');
-  if (await createChannelLink.isVisible()) {
-    await createChannelLink.click();
-  }
-
-  await page.fill('#channel-dialog input[name="name"]', channelName);
-  await page.locator('#channel-dialog input[name="name"]').blur();
+  await openNewChannel(page);
 
   if (resolution > 1) {
     await page.selectOption('#channel-dialog select[name="resolution"]', String(resolution));
@@ -51,8 +23,7 @@ async function createChannel(page: Page, channelName: string, resolution = 1) {
   const capabilityType = page.locator('#channel-dialog select[name$="-type"]').first();
   await capabilityType.selectOption('Intensity');
 
-  await page.locator('#channel-dialog button[type=submit]').click();
-  await expect(page.locator('#channel-dialog')).toBeHidden();
+  await saveChannel(page, channelName);
 }
 
 /** Adds an existing channel (and its fine channels) to the given mode. */
@@ -166,7 +137,8 @@ test('the complete editor flow validates, previews, downloads and submits with a
   });
 
   await openEditor(page);
-  await fillFixtureBasics(page, 'Full Flow Fixture', 'octocat');
+  await fillFixtureBasics(page, 'Full Flow Fixture');
+  await page.fill('input[name="github-username"]', 'octocat');
   await createChannel(page, 'Intensity');
 
   await page.click('button.save-fixture');

@@ -1,20 +1,8 @@
 import type { Locator, Page } from '@playwright/test';
-import { fillFixtureBasics, openEditor } from '../helpers/editor';
+import { fillFixtureBasics, openEditor, openNewChannel, saveChannel } from '../helpers/editor';
 import { expect, test } from '../helpers/fixtures';
 
 const VALIDATION_TIMEOUT = 20_000;
-
-/** Opens a new channel dialog, creating a channel from the `add-existing` picker after the first channel exists. */
-async function openNewChannel(page: Page) {
-  await page.locator('section[data-mode-uuid]').first().locator('a:has-text("add channel")').click();
-  await expect(page.locator('#channel-dialog')).toBeVisible();
-
-  // With unchosen channels available the dialog shows the picker first.
-  const createChannelLink = page.locator('#channel-dialog a:has-text("create a new channel")');
-  if (await createChannelLink.isVisible()) {
-    await createChannelLink.click();
-  }
-}
 
 /** Opens the capability wizard for the channel currently being edited. */
 async function openCapabilityWizard(page: Page) {
@@ -53,14 +41,6 @@ async function expectCapability(page: Page, index: number, range: string, type: 
   const summary = capability.locator('summary').first();
   await expect(summary).toContainText(range);
   await expect(summary).toContainText(type);
-}
-
-/** Saves the channel dialog and asserts that it closes. */
-async function saveChannel(page: Page, channelName: string) {
-  await page.fill('#channel-dialog input[name="name"]', channelName);
-  await page.locator('#channel-dialog input[name="name"]').blur();
-  await page.locator('#channel-dialog button[type=submit]').click();
-  await expect(page.locator('#channel-dialog')).toBeHidden();
 }
 
 test('capability wizard generates ranges and type data for every capability family', async ({ page }) => {
