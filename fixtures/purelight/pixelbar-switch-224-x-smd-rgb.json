@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "PixelBar Switch 224 x SMD RGB",
+  "shortName": "PixelBar Switch",
+  "categories": ["Pixel Bar"],
+  "meta": {
+    "authors": ["Jakob Hambach"],
+    "createDate": "2026-12-20",
+    "lastModifyDate": "2026-12-20"
+  },
+  "links": {
+    "manual": [
+      "https://www.manualslib.com/manual/1950426/Purelight-Pixelbar-Switch.html?page=1#manual"
+    ],
+    "productPage": [
+      "https://www.musicstore.de/de_DE/EUR/PURElight-PixelBar-Switch-224-x-SMD-RGB/art-LIG0016835-000"
+    ],
+    "video": [
+      "https://www.youtube.com/watch?v=98gdoyUQE1Y"
+    ]
+  },
+  "physical": {
+    "dimensions": [100, 1110, 100],
+    "weight": 1,
+    "power": 60,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "LED"
+    }
+  },
+  "availableChannels": {
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity",
+        "brightness": "off"
+      }
+    },
+    "Rot Dimmer": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red",
+        "brightness": "off"
+      }
+    },
+    "Grün Dimmer": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green",
+        "brightness": "off"
+      }
+    },
+    "Blau Dimmer": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green",
+        "brightness": "off"
+      }
+    },
+    "Strobo": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 9],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [10, 255],
+          "type": "StrobeSpeed",
+          "speedStart": "10Hz",
+          "speedEnd": "110Hz"
+        }
+      ]
+    }
+  },
+  "modes": [
+    {
+      "name": "5 Kanal",
+      "channels": [
+        "Dimmer",
+        "Rot Dimmer",
+        "Grün Dimmer",
+        "Blau Dimmer",
+        "Strobo"
+      ]
+    }
+  ]
+}
