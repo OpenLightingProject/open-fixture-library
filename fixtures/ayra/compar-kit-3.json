@@ -1,0 +1,146 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "ComPar Kit 3",
+  "categories": ["Color Changer", "Strobe"],
+  "meta": {
+    "authors": ["Cinezaster"],
+    "createDate": "2026-12-20",
+    "lastModifyDate": "2026-12-20"
+  },
+  "links": {
+    "productPage": ["https://www.bax-shop.be/nl/complete-led-par-set/ayra-compar-kit-3-rgb-cob-led-lichtset"]
+  },
+  "physical": {
+    "power": 96.9,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "4x 30 W COB RGB LED"
+    },
+    "lens": {
+      "degreesMinMax": [30, 120]
+    }
+  },
+  "matrix": {
+    "pixelCount": [4, 1, 1]
+  },
+  "availableChannels": {
+    "Red": {
+      "capability": { "type": "ColorIntensity", "color": "Red" }
+    },
+    "Green": {
+      "capability": { "type": "ColorIntensity", "color": "Green" }
+    },
+    "Blue": {
+      "capability": { "type": "ColorIntensity", "color": "Blue" }
+    },
+    "Dimmer": {
+      "defaultValue": 255,
+      "capability": { "type": "Intensity" }
+    },
+    "Strobe": {
+      "capabilities": [
+        { "dmxRange": [0, 7], "type": "NoFunction" },
+        { "dmxRange": [8, 247], "type": "ShutterStrobe", "shutterEffect": "Strobe", "speedStart": "slow", "speedEnd": "fast" },
+        { "dmxRange": [248, 255], "type": "ShutterStrobe", "shutterEffect": "Strobe", "soundControlled": true }
+      ]
+    },
+    "Colour chase": {
+      "capabilities": [
+        { "dmxRange": [0, 7], "type": "Effect", "effectName": "Manual colour mix" },
+        { "dmxRange": [8, 22], "type": "Effect", "effectName": "Colour chase 1" },
+        { "dmxRange": [23, 37], "type": "Effect", "effectName": "Colour chase 2" },
+        { "dmxRange": [38, 52], "type": "Effect", "effectName": "Colour chase 3" },
+        { "dmxRange": [53, 67], "type": "Effect", "effectName": "Colour chase 4" },
+        { "dmxRange": [68, 82], "type": "Effect", "effectName": "Colour chase 5" },
+        { "dmxRange": [83, 97], "type": "Effect", "effectName": "Colour chase 6" },
+        { "dmxRange": [98, 112], "type": "Effect", "effectName": "Colour chase 7" },
+        { "dmxRange": [113, 127], "type": "Effect", "effectName": "Colour chase 8" },
+        { "dmxRange": [128, 142], "type": "Effect", "effectName": "Colour chase 9" },
+        { "dmxRange": [143, 157], "type": "Effect", "effectName": "Colour chase 10" },
+        { "dmxRange": [158, 172], "type": "Effect", "effectName": "Colour chase 11" },
+        { "dmxRange": [173, 187], "type": "Effect", "effectName": "Colour chase 12" },
+        { "dmxRange": [188, 202], "type": "Effect", "effectName": "Colour chase 13" },
+        { "dmxRange": [203, 217], "type": "Effect", "effectName": "Colour chase 14" },
+        { "dmxRange": [218, 232], "type": "Effect", "effectName": "Colour chase 15" },
+        { "dmxRange": [233, 247], "type": "Effect", "effectName": "Colour chase 16" },
+        { "dmxRange": [248, 255], "type": "Effect", "effectName": "Stand-alone" }
+      ]
+    },
+    "Speed": {
+      "capabilities": [
+        { "dmxRange": [0, 7], "type": "NoFunction", "comment": "Hold" },
+        { "dmxRange": [8, 255], "type": "EffectSpeed", "speedStart": "slow", "speedEnd": "fast" }
+      ]
+    },
+    "Chase": {
+      "capabilities": [
+        { "dmxRange": [0, 7], "type": "NoFunction", "comment": "Blackout" },
+        { "dmxRange": [8, 37], "type": "Effect", "effectName": "Show 01" },
+        { "dmxRange": [38, 67], "type": "Effect", "effectName": "Show 02" },
+        { "dmxRange": [68, 97], "type": "Effect", "effectName": "Show 03" },
+        { "dmxRange": [98, 127], "type": "Effect", "effectName": "Show 04" },
+        { "dmxRange": [128, 157], "type": "Effect", "effectName": "Show 05" },
+        { "dmxRange": [158, 187], "type": "Effect", "effectName": "Show 06" },
+        { "dmxRange": [188, 217], "type": "Effect", "effectName": "Show 07" },
+        { "dmxRange": [218, 247], "type": "Effect", "effectName": "Show 08" },
+        { "dmxRange": [248, 255], "type": "Effect", "effectName": "Random show" }
+      ]
+    }
+  },
+  "templateChannels": {
+    "Red $pixelKey": {
+      "capability": { "type": "ColorIntensity", "color": "Red" }
+    },
+    "Green $pixelKey": {
+      "capability": { "type": "ColorIntensity", "color": "Green" }
+    },
+    "Blue $pixelKey": {
+      "capability": { "type": "ColorIntensity", "color": "Blue" }
+    }
+  },
+  "modes": [
+    {
+      "name": "1-channel",
+      "shortName": "1ch",
+      "channels": ["Chase"]
+    },
+    {
+      "name": "3-channel",
+      "shortName": "3ch",
+      "channels": ["Red", "Green", "Blue"]
+    },
+    {
+      "name": "7-channel",
+      "shortName": "7ch",
+      "channels": ["Red", "Green", "Blue", "Dimmer", "Strobe", "Colour chase", "Speed"]
+    },
+    {
+      "name": "12-channel",
+      "shortName": "12ch",
+      "channels": [
+        {
+          "insert": "matrixChannels",
+          "repeatFor": "eachPixelXYZ",
+          "channelOrder": "perPixel",
+          "templateChannels": ["Red $pixelKey", "Green $pixelKey", "Blue $pixelKey"]
+        }
+      ]
+    },
+    {
+      "name": "16-channel",
+      "shortName": "16ch",
+      "channels": [
+        {
+          "insert": "matrixChannels",
+          "repeatFor": "eachPixelXYZ",
+          "channelOrder": "perPixel",
+          "templateChannels": ["Red $pixelKey", "Green $pixelKey", "Blue $pixelKey"]
+        },
+        "Dimmer",
+        "Strobe",
+        "Colour chase",
+        "Speed"
+      ]
+    }
+  ]
+}
