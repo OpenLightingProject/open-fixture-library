@@ -35,6 +35,12 @@ Reusable agent skills live in `.agents/skills/`.
 - For draft fixtures (i.e. not merged into the library yet), set `meta.createDate` to today's date: it represents the date the fixture is added to the library.
 - `meta.lastModifyDate` follows the rules in [docs/fixture-format.md](docs/fixture-format.md).
 
+## Commits
+
+- Split PRs into focused commits: tests first, then the code change, so the progress and diff are easy to follow.
+- Commit documentation changes separately from code changes.
+- Multiple commits per PR are fine - pull requests are squash merged into `master`.
+
 ## Common commands
 
 For validating specific fixtures after changes:
