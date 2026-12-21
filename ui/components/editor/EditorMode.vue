@@ -71,7 +71,7 @@
       tag="div"
       class="mode-channels">
       <input v-model="mode.channels" :name="`mode-${index}-channels`" type="hidden">
-      <!-- Vue 2 matches component event names case-sensitively -->
+      <!-- Vue 2 matches event names case-sensitively; TODO: remove after the Vue 3 upgrade -->
       <!-- eslint-disable vue/v-on-event-hyphenation -->
       <VueDraggable
         :model-value="mode.channels"
