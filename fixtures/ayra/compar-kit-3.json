@@ -8,11 +8,15 @@
     "lastModifyDate": "2026-12-21"
   },
   "links": {
+    "manual": [
+      "https://www.bax-shop.be/downloads/products/9000-0019-2042/ayra_compar_kit_3_user_manual.pdf"
+    ],
     "productPage": [
-      "https://www.bax-shop.be/nl/complete-led-par-set/ayra-compar-kit-3-rgb-cob-led-lichtset"
+      "https://www.bax-shop.co.uk/lighting-sets/ayra-compar-kit-3-rgb-cob-led-lighting-set"
     ]
   },
   "physical": {
+    "weight": 10.5,
     "power": 96.9,
     "DMXconnector": "3-pin",
     "bulb": {
@@ -49,7 +53,6 @@
       }
     },
     "Dimmer": {
-      "defaultValue": 255,
       "capability": {
         "type": "Intensity"
       }
@@ -58,7 +61,8 @@
       "capabilities": [
         {
           "dmxRange": [0, 7],
-          "type": "NoFunction"
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
         },
         {
           "dmxRange": [8, 247],
@@ -79,8 +83,8 @@
       "capabilities": [
         {
           "dmxRange": [0, 7],
-          "type": "Effect",
-          "effectName": "Manual colour mix"
+          "type": "NoFunction",
+          "comment": "Manual colour mix"
         },
         {
           "dmxRange": [8, 22],
@@ -173,7 +177,8 @@
       "capabilities": [
         {
           "dmxRange": [0, 7],
-          "type": "NoFunction",
+          "type": "EffectSpeed",
+          "speed": "stop",
           "comment": "Hold"
         },
         {
@@ -189,8 +194,7 @@
         {
           "dmxRange": [0, 7],
           "type": "ShutterStrobe",
-          "shutterEffect": "Closed",
-          "comment": "Blackout"
+          "shutterEffect": "Closed"
         },
         {
           "dmxRange": [8, 37],
