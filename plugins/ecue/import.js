@@ -1,20 +1,23 @@
-import { colornames as colorNameList } from 'color-name-list';
 import xml2js from 'xml2js';
+import importJson from '../../lib/import-json.js';
+
+// see https://github.com/OpenLightingProject/open-fixture-library/issues/4415
+const colorNameListPromise = importJson('../../node_modules/color-name-list/dist/colornames.json', import.meta.url);
 
 export const version = '0.3.1';
 
-const colors = {};
-for (const color of colorNameList) {
-  colors[color.name.toLowerCase().replaceAll(/\s/g, '')] = color.hex;
-}
-
 /**
- * @param {Buffer} buffer The imported file.
- * @param {string} filename The imported file's name.
- * @param {string} authorName The importer's name.
+ * @param {Buffer} buffer - The imported file.
+ * @param {string} filename - The imported file's name.
+ * @param {string} authorName - The importer's name.
  * @returns {Promise<object, Error>} A Promise resolving to an out object
  */
 export async function importFixtures(buffer, filename, authorName) {
+  const colorNameList = await colorNameListPromise;
+  const colors = {};
+  for (const color of colorNameList) {
+    colors[color.name.toLowerCase().replaceAll(/\s/g, '')] = color.hex;
+  }
   const timestamp = new Date().toISOString().replace(/T.*/, '');
 
   const out = {
@@ -39,7 +42,7 @@ export async function importFixtures(buffer, filename, authorName) {
   /**
    * Parses the e:cue manufacturer and adds it to `out.manufacturers`.
    * Calls {@link addFixture} for all contained fixtures.
-   * @param {object} ecueManufacturer The e:cue manufacturer object.
+   * @param {object} ecueManufacturer - The e:cue manufacturer object.
    */
   function addManufacturer(ecueManufacturer) {
     const manufacturerName = ecueManufacturer.$.Name;
@@ -56,15 +59,16 @@ export async function importFixtures(buffer, filename, authorName) {
       out.manufacturers[manufacturerKey].website = ecueManufacturer.$.Web;
     }
 
-    for (const fixture of (ecueManufacturer.Fixture || [])) {
+    const ecueFixtures = ecueManufacturer.Fixture || [];
+    for (const fixture of ecueFixtures) {
       addFixture(fixture, manufacturerKey);
     }
   }
 
   /**
    * Parses the e:cue fixture and add it to out.fixtures.
-   * @param {object} ecueFixture The e:cue fixture object.
-   * @param {string} manufacturerKey The manufacturer key of the fixture.
+   * @param {object} ecueFixture - The e:cue fixture object.
+   * @param {string} manufacturerKey - The manufacturer key of the fixture.
    */
   function addFixture(ecueFixture, manufacturerKey) {
     const fixture = {
@@ -117,7 +121,7 @@ export async function importFixtures(buffer, filename, authorName) {
     }];
 
     for (const ecueChannel of getCombinedEcueChannels(ecueFixture)) {
-      addChannelToFixture(ecueChannel, fixture, out.warnings[fixtureKey]);
+      addChannelToFixture(ecueChannel, fixture, out.warnings[fixtureKey], colors);
     }
 
     out.fixtures[fixtureKey] = fixture;
@@ -125,7 +129,7 @@ export async function importFixtures(buffer, filename, authorName) {
 }
 
 /**
- * @param {object} ecueFixture The e:cue fixture object.
+ * @param {object} ecueFixture - The e:cue fixture object.
  * @returns {object} The OFL fixture's physical object.
  */
 function getPhysical(ecueFixture) {
@@ -151,7 +155,7 @@ function getPhysical(ecueFixture) {
 }
 
 /**
- * @param {object} ecueFixture The e:cue fixture object.
+ * @param {object} ecueFixture - The e:cue fixture object.
  * @returns {object[]} An array of all ecue channel objects.
  */
 function getCombinedEcueChannels(ecueFixture) {
@@ -175,7 +179,7 @@ function getCombinedEcueChannels(ecueFixture) {
 }
 
 /**
- * @param {string | undefined} direction A string containing something like "CW", "CCW", "clockwise", "counter-clockwise".
+ * @param {string | undefined} direction - A string containing something like "CW", "CCW", "clockwise", "counter-clockwise".
  * @returns {string} The normalized direction suffix.
  */
 function getDirectionSuffix(direction) {
@@ -188,11 +192,12 @@ function getDirectionSuffix(direction) {
 
 /**
  * Parses the e:cue channel and adds it to OFL fixture's availableChannels and the first mode.
- * @param {object} ecueChannel The e:cue channel object.
- * @param {object} fixture The OFL fixture object.
- * @param {string[]} warningsArray This fixture's warnings array in the `out` object.
+ * @param {object} ecueChannel - The e:cue channel object.
+ * @param {object} fixture - The OFL fixture object.
+ * @param {string[]} warningsArray - This fixture's warnings array in the `out` object.
+ * @param {object} colors - A map from lowercase spaceless color name to hex value.
  */
-function addChannelToFixture(ecueChannel, fixture, warningsArray) {
+function addChannelToFixture(ecueChannel, fixture, warningsArray, colors) {
   const channel = {};
 
   const channelName = ecueChannel.$.Name.trim();
@@ -262,8 +267,8 @@ function addChannelToFixture(ecueChannel, fixture, warningsArray) {
 
   /**
    *
-   * @param {object} ecueRange The e:cue range object.
-   * @param {number} index The index of the capability / range.
+   * @param {object} ecueRange - The e:cue range object.
+   * @param {number} index - The index of the capability / range.
    * @returns {object} The OFL capability object.
    */
   function getCapability(ecueRange, index) {
@@ -403,11 +408,7 @@ function addChannelToFixture(ecueChannel, fixture, warningsArray) {
             return 'ColorIntensity';
           }
 
-          if (/wheel\b/i.test(channelName)) {
-            return 'WheelSlot';
-          }
-
-          return 'ColorPreset';
+          return /wheel\b/i.test(channelName) ? 'WheelSlot' : 'ColorPreset';
         },
         ChannelIntensity() {
           // fall back to default
@@ -428,11 +429,7 @@ function addChannelToFixture(ecueChannel, fixture, warningsArray) {
 
           const panOrTilt = isPan ? 'Pan' : 'Tilt';
 
-          if (/continuous/i.test(channelName)) {
-            return `${panOrTilt}Continuous`;
-          }
-
-          return panOrTilt;
+          return /continuous/i.test(channelName) ? `${panOrTilt}Continuous` : panOrTilt;
         },
         ChannelBeam() {
           const capabilityTypeRegexps = {
@@ -518,7 +515,7 @@ function addChannelToFixture(ecueChannel, fixture, warningsArray) {
 }
 
 /**
- * @param {string} string The string to slugify.
+ * @param {string} string - The string to slugify.
  * @returns {string} A slugified version of the string, i.e. only containing lowercase letters, numbers and dashes.
  */
 function slugify(string) {

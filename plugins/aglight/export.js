@@ -1,23 +1,24 @@
 /* Based on the ofl export plugin */
 
-import { colornames as namedColors } from 'color-name-list';
 import fixtureJsonStringify from '../../lib/fixture-json-stringify.js';
 import importJson from '../../lib/import-json.js';
 import Entity from '../../lib/model/Entity.js';
 import NullChannel from '../../lib/model/NullChannel.js';
+import { downgradeShutterEffect } from '../../lib/plugin-downgrade-helpers/downgrade-burst-shutter-effect.js';
+import replaceNullSwitchChannels from '../../lib/plugin-downgrade-helpers/replace-null-switch-channels.js';
 /** @import Fixture from '../../lib/model/Fixture.js' */
 
 const units = new Set(['K', 'deg', '%', 'ms', 'Hz', 'm^3/min', 'rpm']);
 const excludeKeys = new Set(['comment', 'name', 'helpWanted', 'type', 'effectName', 'effectPreset', 'shutterEffect', 'wheel', 'isShaking', 'fogType', 'menuClick']);
 
-export const version = '1.0.0';
+export const version = '1.0.2';
 
 /**
- * @param {Fixture[]} fixtures An array of Fixture objects.
- * @param {object} options Global options, including:
- * @param {string} options.baseDirectory Absolute path to OFL's root directory.
- * @param {Date} options.date The current time.
- * @param {string | undefined} options.displayedPluginVersion Replacement for plugin version if the plugin version is used in export.
+ * @param {Fixture[]} fixtures - An array of Fixture objects.
+ * @param {object} options - Global options, including:
+ * @param {string} options.baseDirectory - Absolute path to OFL's root directory.
+ * @param {Date} options.date - The current time.
+ * @param {string | undefined} options.displayedPluginVersion - Replacement for plugin version if the plugin version is used in export.
  * @returns {Promise<object[], Error>} The generated files.
  */
 export async function exportFixtures(fixtures, options) {
@@ -47,8 +48,8 @@ export async function exportFixtures(fixtures, options) {
 }
 
 /**
- * @param {Fixture} fixture The fixture to export.
- * @param {object} manufacturers The manufacturers object.
+ * @param {Fixture} fixture - The fixture to export.
+ * @param {object} manufacturers - The manufacturers object.
  * @returns {object} The generated fixture JSON.
  */
 function exportFixture(fixture, manufacturers) {
@@ -57,12 +58,11 @@ function exportFixture(fixture, manufacturers) {
   jsonData.manufacturer = manufacturers[fixture.manufacturer.key];
   jsonData.oflURL = fixture.url;
 
-  if (!jsonData.availableChannels) {
-    jsonData.availableChannels = {};
-  }
+  jsonData.availableChannels ??= {};
 
   downgradePhysical(jsonData.physical);
   transformMatrixChannels(jsonData, fixture);
+  replaceNullSwitchChannels(jsonData, fixture);
   transformSingleCapabilityToArray(jsonData);
   transformNonNumericValues(jsonData);
 
@@ -75,7 +75,7 @@ function exportFixture(fixture, manufacturers) {
 
 /**
  * Removes `powerConnectors` from physical.
- * @param {object|undefined} physicalJsonData The physical object to transform.
+ * @param {object|undefined} physicalJsonData - The physical object to transform.
  */
 function downgradePhysical(physicalJsonData) {
   if (physicalJsonData) {
@@ -86,8 +86,8 @@ function downgradePhysical(physicalJsonData) {
 /**
  * Resolves matrix channels in modes' channel lists.
  * It also adds the resolved template channels to `availableChannels` and adds a `pixelKey` property.
- * @param {object} fixtureJson The fixture JSON object where the resolved matrix channels should be saved to.
- * @param {Fixture} fixture The fixture whose template channels should be resolved.
+ * @param {object} fixtureJson - The fixture JSON object where the resolved matrix channels should be saved to.
+ * @param {Fixture} fixture - The fixture whose template channels should be resolved.
  */
 function transformMatrixChannels(fixtureJson, fixture) {
   for (const [index, mode] of fixture.modes.entries()) {
@@ -119,31 +119,32 @@ function transformMatrixChannels(fixtureJson, fixture) {
 /**
  * All channels with a single capability are converted to `capabilities: [capability]`,
  * and a `singleCapability` attribute with the value true is added.
- * @param {object} fixtureJson The fixture whose channels should be processed
+ * @param {object} fixtureJson - The fixture whose channels should be processed
  */
 function transformSingleCapabilityToArray(fixtureJson) {
   for (const channel of Object.values(fixtureJson.availableChannels)) {
-    if (channel.capability) {
-      channel.capabilities = [channel.capability];
-      channel.singleCapability = true;
-      delete channel.capability;
+    if (!channel.capability) {
+      continue;
     }
+
+    channel.capabilities = [channel.capability];
+    channel.singleCapability = true;
+    delete channel.capability;
   }
 }
 
 /**
  * Replace capability properties' entity strings with unitless numbers, and
- * ColorIntensity capabilities' color property with its hex value.
- * @param {object} fixtureJson The fixture whose capabilities should be processed
+ * Burst shutter effect with Strobe.
+ * @param {object} fixtureJson - The fixture whose capabilities should be processed
  */
 function transformNonNumericValues(fixtureJson) {
   for (const channel of Object.values(fixtureJson.availableChannels)) {
     for (const capability of channel.capabilities) {
+      downgradeShutterEffect(capability);
+
       for (const [key, value] of Object.entries(capability)) {
-        if (key === 'color') {
-          processColor(capability);
-        }
-        else if (typeof value === 'string' && !excludeKeys.has(key)) {
+        if (typeof value === 'string' && !excludeKeys.has(key)) {
           capability[key] = getEntityNumber(value);
         }
       }
@@ -152,21 +153,7 @@ function transformNonNumericValues(fixtureJson) {
 }
 
 /**
- * @param {object} capability The capability where the color name in the color attribute should be replaced with its hex value
- */
-function processColor(capability) {
-  const namedColor = namedColors.find((color) => color.name === capability.color);
-  if (namedColor && namedColor.hex) {
-    capability.color = namedColor.hex;
-  }
-  else {
-    // If the color was not found, just ignore it
-    // console.log(`#### color not found`, capability.color);
-  }
-}
-
-/**
- * @param {string} entityString The property value where the entity number should be extracted from.
+ * @param {string} entityString - The property value where the entity number should be extracted from.
  * @returns {number | string} A unitless number, or the original property value if it can't be parsed as an entity.
  */
 function getEntityNumber(entityString) {
