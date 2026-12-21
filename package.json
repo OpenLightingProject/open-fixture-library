@@ -14,7 +14,6 @@
   "scripts": {
     "dev": "nuxt dev",
     "start": "nuxt start",
-
     "build": "npm run build-without-nuxt && npm run build:nuxt",
     "build-without-nuxt": "npm run build:register && npm run build:plugin-data && npm run build:test-fixtures && npm run build:model-docs && npm run build:api-docs",
     "build:nuxt": "nuxt build",
@@ -23,15 +22,12 @@
     "build:test-fixtures": "node cli/build-test-fixtures.js",
     "build:model-docs": "jsdoc2md --private --files lib/model/*.js > docs/model-api.md",
     "build:api-docs": "widdershins --code true --language_tabs --omitBody true --omitHeader true --resolve true --outfile docs/rest-api.md ui/api/openapi.json && eslint --fix docs/rest-api.md",
-
     "clean": "rm -rf .nuxt tmp",
     "update-package-lock": "rm package-lock.json && npm install && npm audit fix && npx update-browserslist-db@latest",
-
     "lint": "npm run lint:eslint && npm run lint:stylelint",
     "lint:eslint": "eslint --cache",
     "lint:eslint-errors-only": "eslint --cache --quiet",
     "lint:stylelint": "stylelint **/*.scss **/*.vue",
-
     "test": "npm run lint && npm run test:fixtures-valid",
     "test:browser": "node tests/with-server.js \"playwright test\"",
     "test:types": "tsc --noEmit",
@@ -67,9 +63,9 @@
     "scroll-into-view": "^1.16.2",
     "svg-inline-loader": "^0.8.2",
     "uuid": "^14.0.2",
+    "vue-draggable-plus": "^0.6.1",
     "vue-form": "^4.10.3",
     "vue-ts-types": "^1.10.0",
-    "vuedraggable": "^2.24.3",
     "webpack": "^4.47.0",
     "xml2js": "^0.6.2",
     "xmlbuilder": "^15.1.1"

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <Draggable v-model="selectedCategories" tag="span">
+    <VueDraggable v-model="selectedCategories" tag="span">
       <CategoryBadge
         v-for="cat of value"
         :key="cat"
@@ -10,7 +10,7 @@
         @click="deselect(cat)"
         @focus="onFocus()"
         @blur="onBlur($event)" />
-    </Draggable>
+    </VueDraggable>
 
     <CategoryBadge
       v-for="cat of unselectedCategories"
@@ -25,12 +25,12 @@
 
 <script>
 import { arrayProp } from 'vue-ts-types';
-import Draggable from 'vuedraggable';
+import { VueDraggable } from 'vue-draggable-plus';
 import CategoryBadge from '../CategoryBadge.vue';
 
 export default {
   components: {
-    Draggable,
+    VueDraggable,
     CategoryBadge,
   },
   props: {
