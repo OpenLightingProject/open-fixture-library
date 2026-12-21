@@ -27,11 +27,16 @@ jobs:
       - name: Build
         run: npm run build
       - name: Install lychee
+        env:
+          LYCHEE_VERSION: v0.24.2
+          LYCHEE_TARGET: x86_64-unknown-linux-gnu
+          # sha256 of the lychee release tarball for the target above
+          LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/lychee.tar.gz" https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
-          echo "1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a  $RUNNER_TEMP/lychee.tar.gz" | sha256sum -c -
+          curl -fsSL -o "$RUNNER_TEMP/lychee.tar.gz" "https://github.com/lycheeverse/lychee/releases/download/lychee-${LYCHEE_VERSION}/lychee-${LYCHEE_TARGET}.tar.gz"
+          echo "${LYCHEE_SHA256}  $RUNNER_TEMP/lychee.tar.gz" | sha256sum -c -
           tar xzf "$RUNNER_TEMP/lychee.tar.gz" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/lychee-x86_64-unknown-linux-gnu" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/lychee-${LYCHEE_TARGET}" >> "$GITHUB_PATH"
       - name: Restore lychee cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
