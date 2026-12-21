@@ -5,11 +5,15 @@
   "meta": {
     "authors": ["Cinezaster"],
     "createDate": "2026-12-20",
-    "lastModifyDate": "2026-12-20"
+    "lastModifyDate": "2026-12-21"
   },
   "links": {
-    "manual": ["https://images.thomann.de/pics/atg/atgdata/document/manual/591166_v3_en_online.pdf"],
-    "productPage": ["https://www.thomann.de/intl/fun_generation_partypar_12_dmx.htm"]
+    "manual": [
+      "https://images.thomann.de/pics/atg/atgdata/document/manual/591166_v3_en_online.pdf"
+    ],
+    "productPage": [
+      "https://www.thomann.de/be/fun_generation_partypar_12_dmx.htm"
+    ]
   },
   "physical": {
     "dimensions": [155, 190, 90],
@@ -25,66 +29,163 @@
   },
   "availableChannels": {
     "Red": {
-      "capability": { "type": "ColorIntensity", "color": "Red" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
     },
     "Green": {
-      "capability": { "type": "ColorIntensity", "color": "Green" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
     },
     "Blue": {
-      "capability": { "type": "ColorIntensity", "color": "Blue" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
     },
     "Dimmer": {
-      "capability": { "type": "Intensity" }
+      "capability": {
+        "type": "Intensity"
+      }
     },
     "Strobe": {
       "capabilities": [
-        { "dmxRange": [0, 0], "type": "NoFunction" },
-        { "dmxRange": [1, 255], "type": "ShutterStrobe", "shutterEffect": "Strobe", "speedStart": "slow", "speedEnd": "fast" }
+        {
+          "dmxRange": [0, 0],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [1, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        }
       ]
     },
     "Strobe / Sound": {
       "capabilities": [
-        { "dmxRange": [0, 0], "type": "NoFunction" },
-        { "dmxRange": [1, 10], "type": "Effect", "effectName": "Sound control" },
-        { "dmxRange": [11, 255], "type": "ShutterStrobe", "shutterEffect": "Strobe", "speedStart": "slow", "speedEnd": "fast" }
+        {
+          "dmxRange": [0, 0],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [1, 10],
+          "type": "Effect",
+          "effectName": "Sound control",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [11, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        }
       ]
     },
     "Effects": {
       "capabilities": [
-        { "dmxRange": [0, 9], "type": "NoFunction", "comment": "Constant colour, hue set by Red/Green/Blue/Dimmer" },
-        { "dmxRange": [10, 43], "type": "Effect", "effectName": "Colour macro" },
-        { "dmxRange": [44, 67], "type": "Effect", "effectName": "Colour shift", "comment": "speed set by Speed channel" },
-        { "dmxRange": [68, 125], "type": "Effect", "effectName": "Colour transition", "comment": "speed set by Speed channel" },
-        { "dmxRange": [126, 177], "type": "Effect", "effectName": "Colour transition (sound-controlled)", "soundControlled": true },
-        { "dmxRange": [178, 215], "type": "Effect", "effectName": "Colour shift with strobe", "comment": "speed set by Speed channel" },
-        { "dmxRange": [216, 217], "type": "Effect", "effectName": "Automatic" },
-        { "dmxRange": [218, 255], "type": "Effect", "effectName": "Colour shift (sound-controlled)", "soundControlled": true }
+        {
+          "dmxRange": [0, 9],
+          "type": "NoFunction",
+          "comment": "Constant colour, hue set by Red/Green/Blue/Dimmer"
+        },
+        {
+          "dmxRange": [10, 43],
+          "type": "Effect",
+          "effectName": "Colour macro"
+        },
+        {
+          "dmxRange": [44, 67],
+          "type": "Effect",
+          "effectName": "Colour shift",
+          "comment": "speed set by Speed channel"
+        },
+        {
+          "dmxRange": [68, 125],
+          "type": "Effect",
+          "effectName": "Colour transition",
+          "comment": "speed set by Speed channel"
+        },
+        {
+          "dmxRange": [126, 177],
+          "type": "Effect",
+          "effectName": "Colour transition (sound-controlled)",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [178, 215],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe",
+          "comment": "speed set by Speed channel"
+        },
+        {
+          "dmxRange": [216, 217],
+          "type": "Effect",
+          "effectName": "Automatic"
+        },
+        {
+          "dmxRange": [218, 255],
+          "type": "Effect",
+          "effectName": "Colour shift (sound-controlled)",
+          "soundControlled": true
+        }
       ]
     },
     "Speed": {
-      "capability": { "type": "EffectSpeed", "speedStart": "slow", "speedEnd": "fast" }
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
     }
   },
   "modes": [
     {
       "name": "3-channel",
       "shortName": "3ch",
-      "channels": ["Red", "Green", "Blue"]
+      "channels": [
+        "Red",
+        "Green",
+        "Blue"
+      ]
     },
     {
       "name": "4-channel",
       "shortName": "4ch",
-      "channels": ["Red", "Green", "Blue", "Strobe"]
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "Strobe"
+      ]
     },
     {
       "name": "5-channel",
       "shortName": "5ch",
-      "channels": ["Red", "Green", "Blue", "Dimmer", "Strobe / Sound"]
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "Dimmer",
+        "Strobe / Sound"
+      ]
     },
     {
       "name": "6-channel",
       "shortName": "6ch",
-      "channels": ["Red", "Green", "Blue", "Dimmer", "Effects", "Speed"]
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "Dimmer",
+        "Effects",
+        "Speed"
+      ]
     }
   ]
 }

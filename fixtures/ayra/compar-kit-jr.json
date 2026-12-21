@@ -5,10 +5,15 @@
   "meta": {
     "authors": ["Cinezaster"],
     "createDate": "2026-12-20",
-    "lastModifyDate": "2026-12-20"
+    "lastModifyDate": "2026-12-21"
   },
   "links": {
-    "productPage": ["https://www.bax-shop.be/nl/lichteffect-sets/ayra-compar-kit-jr-led-lichtset"]
+    "manual": [
+      "https://www.bax-shop.be/downloads/products/9000-0061-3536/ayra_compar_kit_jr_user_manual_eng.pdf"
+    ],
+    "productPage": [
+      "https://www.bax-shop.be/nl/lichteffect-sets/ayra-compar-kit-jr-led-lichtset"
+    ]
   },
   "physical": {
     "dimensions": [606, 97, 214],
@@ -16,115 +21,323 @@
     "power": 33,
     "DMXconnector": "3-pin",
     "bulb": {
-      "type": "4x 3 W RGBW LED"
+      "type": "12x 3 W RGBW LED"
     },
     "lens": {
       "degreesMinMax": [33, 33]
     }
   },
   "matrix": {
-    "pixelCount": [4, 1, 1]
+    "pixelCount": [
+      4,
+      1,
+      1
+    ]
   },
   "availableChannels": {
     "Red": {
-      "capability": { "type": "ColorIntensity", "color": "Red" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
     },
     "Green": {
-      "capability": { "type": "ColorIntensity", "color": "Green" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
     },
     "Blue": {
-      "capability": { "type": "ColorIntensity", "color": "Blue" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
     },
     "White": {
-      "capability": { "type": "ColorIntensity", "color": "White" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
     },
     "Master dimmer": {
-      "capability": { "type": "Intensity" }
+      "capability": {
+        "type": "Intensity"
+      }
     },
     "Strobe": {
       "capabilities": [
-        { "dmxRange": [0, 5], "type": "NoFunction", "comment": "LED on" },
-        { "dmxRange": [6, 255], "type": "ShutterStrobe", "shutterEffect": "Strobe", "speedStart": "slow", "speedEnd": "fast" }
+        {
+          "dmxRange": [0, 5],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "LED on"
+        },
+        {
+          "dmxRange": [6, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        }
       ]
     },
     "Playback colour selection": {
-      "capability": { "type": "Effect", "effectName": "Colour selection" }
+      "capability": {
+        "type": "ColorPreset",
+        "comment": "Selects a preset colour for the playback",
+        "helpWanted": "Which colour does each DMX value select? The manual does not document the mapping."
+      }
     },
     "Background colour selection": {
-      "capability": { "type": "Effect", "effectName": "Colour selection" }
+      "capability": {
+        "type": "ColorPreset",
+        "comment": "Selects a preset background colour",
+        "helpWanted": "Which colour does each DMX value select? The manual does not document the mapping."
+      }
     },
     "Show selection": {
       "capabilities": [
-        { "dmxRange": [0, 30], "type": "NoFunction", "comment": "Open" },
-        { "dmxRange": [31, 80], "type": "Effect", "effectName": "Show 1" },
-        { "dmxRange": [81, 105], "type": "Effect", "effectName": "Show 2" },
-        { "dmxRange": [106, 130], "type": "Effect", "effectName": "Show 3" },
-        { "dmxRange": [131, 155], "type": "Effect", "effectName": "Show 4" },
-        { "dmxRange": [156, 180], "type": "Effect", "effectName": "Show 5" },
-        { "dmxRange": [181, 205], "type": "Effect", "effectName": "Show 6" },
-        { "dmxRange": [206, 230], "type": "Effect", "effectName": "Show 7" },
-        { "dmxRange": [231, 255], "type": "Effect", "effectName": "Random show" }
+        {
+          "dmxRange": [0, 30],
+          "type": "NoFunction",
+          "comment": "Open"
+        },
+        {
+          "dmxRange": [31, 80],
+          "type": "Effect",
+          "effectName": "Show 1"
+        },
+        {
+          "dmxRange": [81, 105],
+          "type": "Effect",
+          "effectName": "Show 2"
+        },
+        {
+          "dmxRange": [106, 130],
+          "type": "Effect",
+          "effectName": "Show 3"
+        },
+        {
+          "dmxRange": [131, 155],
+          "type": "Effect",
+          "effectName": "Show 4"
+        },
+        {
+          "dmxRange": [156, 180],
+          "type": "Effect",
+          "effectName": "Show 5"
+        },
+        {
+          "dmxRange": [181, 205],
+          "type": "Effect",
+          "effectName": "Show 6"
+        },
+        {
+          "dmxRange": [206, 230],
+          "type": "Effect",
+          "effectName": "Show 7"
+        },
+        {
+          "dmxRange": [231, 255],
+          "type": "Effect",
+          "effectName": "Random show"
+        }
       ]
     },
     "Playback speed": {
       "capabilities": [
-        { "dmxRange": [0, 249], "type": "EffectSpeed", "speedStart": "slow", "speedEnd": "fast" },
-        { "dmxRange": [250, 255], "type": "Effect", "effectName": "Sound-controlled mode", "soundControlled": true }
+        {
+          "dmxRange": [0, 249],
+          "type": "EffectSpeed",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [250, 255],
+          "type": "Effect",
+          "effectName": "Sound-controlled mode",
+          "soundControlled": true
+        }
       ]
     },
     "Colour macros": {
       "capabilities": [
-        { "dmxRange": [0, 5], "type": "NoFunction" },
-        { "dmxRange": [6, 13], "type": "Effect", "effectName": "Colour 1" },
-        { "dmxRange": [14, 21], "type": "Effect", "effectName": "Colour 2" },
-        { "dmxRange": [22, 29], "type": "Effect", "effectName": "Colour 3" },
-        { "dmxRange": [30, 37], "type": "Effect", "effectName": "Colour 4" },
-        { "dmxRange": [38, 45], "type": "Effect", "effectName": "Colour 5" },
-        { "dmxRange": [46, 53], "type": "Effect", "effectName": "Colour 6" },
-        { "dmxRange": [54, 61], "type": "Effect", "effectName": "Colour 7" },
-        { "dmxRange": [62, 69], "type": "Effect", "effectName": "Colour 8" },
-        { "dmxRange": [70, 77], "type": "Effect", "effectName": "Colour 9" },
-        { "dmxRange": [78, 85], "type": "Effect", "effectName": "Colour 10" },
-        { "dmxRange": [86, 93], "type": "Effect", "effectName": "Colour 11" },
-        { "dmxRange": [94, 101], "type": "Effect", "effectName": "Colour 12" },
-        { "dmxRange": [102, 109], "type": "Effect", "effectName": "Colour 13" },
-        { "dmxRange": [110, 117], "type": "Effect", "effectName": "Colour 14" },
-        { "dmxRange": [118, 125], "type": "Effect", "effectName": "Colour 15" },
-        { "dmxRange": [126, 190], "type": "Effect", "effectPreset": "ColorJump", "speedStart": "slow", "speedEnd": "fast" },
-        { "dmxRange": [191, 191], "type": "NoFunction" },
-        { "dmxRange": [192, 255], "type": "Effect", "effectPreset": "ColorFade", "speedStart": "slow", "speedEnd": "fast" }
+        {
+          "dmxRange": [0, 5],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [6, 13],
+          "type": "ColorPreset",
+          "comment": "Colour 1",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [14, 21],
+          "type": "ColorPreset",
+          "comment": "Colour 2",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [22, 29],
+          "type": "ColorPreset",
+          "comment": "Colour 3",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [30, 37],
+          "type": "ColorPreset",
+          "comment": "Colour 4",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [38, 45],
+          "type": "ColorPreset",
+          "comment": "Colour 5",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [46, 53],
+          "type": "ColorPreset",
+          "comment": "Colour 6",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [54, 61],
+          "type": "ColorPreset",
+          "comment": "Colour 7",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [62, 69],
+          "type": "ColorPreset",
+          "comment": "Colour 8",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [70, 77],
+          "type": "ColorPreset",
+          "comment": "Colour 9",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [78, 85],
+          "type": "ColorPreset",
+          "comment": "Colour 10",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [86, 93],
+          "type": "ColorPreset",
+          "comment": "Colour 11",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [94, 101],
+          "type": "ColorPreset",
+          "comment": "Colour 12",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [102, 109],
+          "type": "ColorPreset",
+          "comment": "Colour 13",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [110, 117],
+          "type": "ColorPreset",
+          "comment": "Colour 14",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [118, 125],
+          "type": "ColorPreset",
+          "comment": "Colour 15",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [126, 190],
+          "type": "Effect",
+          "effectPreset": "ColorJump",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [191, 191],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [192, 255],
+          "type": "Effect",
+          "effectPreset": "ColorFade",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        }
       ]
     }
   },
   "templateChannels": {
     "Red $pixelKey": {
-      "capability": { "type": "ColorIntensity", "color": "Red" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
     },
     "Green $pixelKey": {
-      "capability": { "type": "ColorIntensity", "color": "Green" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
     },
     "Blue $pixelKey": {
-      "capability": { "type": "ColorIntensity", "color": "Blue" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
     },
     "White $pixelKey": {
-      "capability": { "type": "ColorIntensity", "color": "White" }
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
     }
   },
   "modes": [
     {
       "name": "4-channel",
       "shortName": "4ch",
-      "channels": ["Red", "Green", "Blue", "White"]
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "White"
+      ]
     },
     {
       "name": "6-channel",
       "shortName": "6ch",
-      "channels": ["Master dimmer", "Strobe", "Playback colour selection", "Background colour selection", "Show selection", "Playback speed"]
+      "channels": [
+        "Master dimmer",
+        "Strobe",
+        "Playback colour selection",
+        "Background colour selection",
+        "Show selection",
+        "Playback speed"
+      ]
     },
     {
       "name": "7-channel",
       "shortName": "7ch",
-      "channels": ["Master dimmer", "Strobe", "Red", "Green", "Blue", "White", "Colour macros"]
+      "channels": [
+        "Master dimmer",
+        "Strobe",
+        "Red",
+        "Green",
+        "Blue",
+        "White",
+        "Colour macros"
+      ]
     },
     {
       "name": "18-channel",
@@ -136,7 +349,12 @@
           "insert": "matrixChannels",
           "repeatFor": "eachPixelXYZ",
           "channelOrder": "perPixel",
-          "templateChannels": ["Red $pixelKey", "Green $pixelKey", "Blue $pixelKey", "White $pixelKey"]
+          "templateChannels": [
+            "Red $pixelKey",
+            "Green $pixelKey",
+            "Blue $pixelKey",
+            "White $pixelKey"
+          ]
         }
       ]
     }
