@@ -17,13 +17,11 @@
   },
   "physical": {
     "dimensions": [130, 130, 100],
-    "weight": 0.4,
+    "weight": 0.63,
     "power": 30,
     "DMXconnector": "3-pin",
     "bulb": {
-      "type": "LED",
-      "colorTemperature": 6500,
-      "lumens": 3700
+      "type": "LED"
     }
   },
   "availableChannels": {
