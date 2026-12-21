@@ -24,8 +24,8 @@
 </template>
 
 <script>
-import { arrayProp } from 'vue-ts-types';
 import { VueDraggable } from 'vue-draggable-plus';
+import { arrayProp } from 'vue-ts-types';
 import CategoryBadge from '../CategoryBadge.vue';
 
 export default {
