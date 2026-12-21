@@ -8,6 +8,9 @@
     "lastModifyDate": "2026-12-21"
   },
   "links": {
+    "manual": [
+      "https://manuals.plus/asin/B0B67XCVKM"
+    ],
     "productPage": [
       "https://www.amazon.com/SHEHDS-Control-Activated-uplighting-Christmas/dp/B0B67XCVKM"
     ]
@@ -16,6 +19,7 @@
     "dimensions": [130, 130, 100],
     "weight": 0.4,
     "power": 30,
+    "DMXconnector": "3-pin",
     "bulb": {
       "type": "LED",
       "colorTemperature": 6500,
@@ -69,8 +73,7 @@
       "capability": {
         "type": "Speed",
         "speedStart": "slow",
-        "speedEnd": "fast",
-        "comment": "Speed control of CH6"
+        "speedEnd": "fast"
       }
     },
     "Red": {
