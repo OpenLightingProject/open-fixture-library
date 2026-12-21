@@ -40,6 +40,7 @@ jobs:
                 --no-progress
                 --verbose
                 --exclude-path node_modules
+                --exclude-loopback
                 './**/*.md'
       - name: Upload external links results
         if: always()
