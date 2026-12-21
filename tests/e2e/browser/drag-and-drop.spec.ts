@@ -1,28 +1,40 @@
 import type { Page } from '@playwright/test';
-import { fillFixtureBasics, openEditor, openNewChannel, saveChannel } from '../helpers/editor';
+import { assert } from 'vitest';
+import { createIntensityChannel, fillFixtureBasics, openEditor } from '../helpers/editor';
 import { expect, test } from '../helpers/fixtures';
 
-/** Creates a channel with the given name in the first mode. */
-async function createChannel(page: Page, channelName: string) {
-  await openNewChannel(page);
-  await page.locator('#channel-dialog select[name$="-type"]').first().selectOption('Intensity');
-  await saveChannel(page, channelName);
+/** Returns the channel UUIDs in their currently rendered order. */
+async function channelOrder(page: Page) {
+  const order = await page.locator('ol.mode-channels li').evaluateAll((items) => (
+    items.map((item) => item.getAttribute('data-channel-uuid'))
+  ));
+  return order.filter((uuid): uuid is string => uuid !== null);
 }
 
 test('channels can be reordered by dragging the drag handle', async ({ page }) => {
   await openEditor(page);
   await fillFixtureBasics(page, 'Drag Fixture');
-  await createChannel(page, 'First');
-  await createChannel(page, 'Second');
+  await createIntensityChannel(page);
+  await createIntensityChannel(page);
 
-  const channelNames = page.locator('.mode-channels li .channel-name');
-  await expect(channelNames).toHaveText(['First', 'Second']);
+  const [firstUuid, secondUuid] = await channelOrder(page);
+  const handle = page.locator('ol.mode-channels li').nth(1).locator('.drag-handle');
+  const firstChannel = page.locator('ol.mode-channels li').first();
+  const handleBox = await handle.boundingBox();
+  const firstChannelBox = await firstChannel.boundingBox();
+  assert.isNotNull(handleBox);
+  assert.isNotNull(firstChannelBox);
 
-  const handle = page.locator('.mode-channels li').nth(1).locator('.drag-handle');
-  const firstChannel = page.locator('.mode-channels li').first();
-  await handle.dragTo(firstChannel);
+  await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(
+    firstChannelBox.x + firstChannelBox.width / 2,
+    firstChannelBox.y + firstChannelBox.height / 2,
+    { steps: 20 },
+  );
+  await page.mouse.up();
 
-  await expect(channelNames).toHaveText(['Second', 'First']);
+  expect(await channelOrder(page)).toStrictEqual([secondUuid, firstUuid]);
 });
 
 test('selected categories can be reordered by dragging', async ({ page }) => {
@@ -41,14 +53,12 @@ test('selected categories can be reordered by dragging', async ({ page }) => {
 test('channels can be reordered with the keyboard on the drag handle', async ({ page }) => {
   await openEditor(page);
   await fillFixtureBasics(page, 'Drag Fixture');
-  await createChannel(page, 'First');
-  await createChannel(page, 'Second');
+  await createIntensityChannel(page);
+  await createIntensityChannel(page);
 
-  const channelNames = page.locator('.mode-channels li .channel-name');
-  await expect(channelNames).toHaveText(['First', 'Second']);
-
-  await page.locator('.mode-channels li').nth(1).locator('.drag-handle').focus();
+  const [firstUuid, secondUuid] = await channelOrder(page);
+  await page.locator('ol.mode-channels li').nth(1).locator('.drag-handle').focus();
   await page.keyboard.press('ArrowUp');
 
-  await expect(channelNames).toHaveText(['Second', 'First']);
+  expect(await channelOrder(page)).toStrictEqual([secondUuid, firstUuid]);
 });
