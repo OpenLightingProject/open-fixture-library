@@ -8,8 +8,9 @@ const IGNORED_CONSOLE_ERROR = /ERR_CERT_AUTHORITY_INVALID|embetty\.open-fixture-
  * Playwright test with a global console guard that fails on page errors or
  * console errors/warnings; error pages are exempt.
  */
-export const test = base.extend({
-  page: async ({ page }, use) => {
+export const test = base.extend<{ allowedConsoleErrors: string[] }>({
+  allowedConsoleErrors: [[], { option: true }],
+  page: async ({ allowedConsoleErrors, page }, use) => {
     const problems: string[] = [];
     let documentStatus = 0;
 
@@ -32,7 +33,8 @@ export const test = base.extend({
       // Error pages log the very error they render, and the sandbox
       // certificate store does not trust the embetty server.
       const isExpectedError = documentStatus >= 400
-        || IGNORED_CONSOLE_ERROR.test(text);
+        || IGNORED_CONSOLE_ERROR.test(text)
+        || allowedConsoleErrors.some((pattern) => text.includes(pattern));
       if (isExpectedError) {
         return;
       }
