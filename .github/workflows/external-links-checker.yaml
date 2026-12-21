@@ -41,3 +41,10 @@ jobs:
                 --verbose
                 --exclude-path node_modules
                 './**/*.md'
+      - name: Upload external links results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: external-links-${{ github.run_id }}
+          path: tmp/external-links-results.json
+          retention-days: 14
