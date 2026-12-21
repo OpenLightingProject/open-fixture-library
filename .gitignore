@@ -8,6 +8,7 @@ npm-debug.log
 .DS_Store
 *.sublime-*
 .vscode/
+.idea/
 
 # Docker
 Dockerfile
@@ -19,6 +20,9 @@ fixtures/register.json
 
 # Temporary files
 tmp/
+.eslintcache
+test-results/
+playwright-report/
 
 # secret files
 server/ofl-secrets.json
