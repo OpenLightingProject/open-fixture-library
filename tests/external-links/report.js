@@ -9,14 +9,55 @@ import { appendOrTruncate } from '../github/pull-request.js';
 
 const GITHUB_COMMENT_HEADING = '## Broken links update';
 const TMP_DIR = path.join(import.meta.dirname, '..', '..', 'tmp');
-const CHECK_RESULTS_PATH = path.join(TMP_DIR, 'external-links-check-results.json');
+const URLS_PATH = path.join(TMP_DIR, 'external-links-urls.txt');
+const LYCHEE_REPORT_PATH = path.join(TMP_DIR, 'lychee-report.json');
 const RESULTS_PATH = path.join(TMP_DIR, 'external-links-results.json');
 
-const checkResults = JSON.parse(await readFile(CHECK_RESULTS_PATH, 'utf-8'));
+const urlsFile = await readFile(URLS_PATH, 'utf-8');
+const checkedUrls = urlsFile.split('\n').filter((line) => line !== '');
+const report = JSON.parse(await readFile(LYCHEE_REPORT_PATH, 'utf-8'));
+const results = getUrlResultsFromLycheeReport(report, checkedUrls);
 
-await writeResults(checkResults.results, checkResults.urls);
-await writeStepSummary(checkResults.results);
-await updateGithubIssue(checkResults.results);
+await writeResults(results, checkedUrls);
+await writeStepSummary(results);
+await updateGithubIssue(results);
+
+/**
+ * @typedef {object} UrlResult
+ * @property {string} url The requested URL.
+ * @property {string} message User-visible information about the URL's status.
+ * @property {boolean} failed Whether the requested URL can be seen as broken.
+ */
+
+/**
+ * Converts a lychee JSON report into one result per checked URL.
+ *
+ * @param {object} lycheeReport - The parsed lychee report.
+ * @param {string[]} externalUrls - All checked URLs.
+ * @returns {UrlResult[]} The results for all checked URLs.
+ */
+function getUrlResultsFromLycheeReport(lycheeReport, externalUrls) {
+  const urlResults = new Map(externalUrls.map((url) => [url, {
+    url,
+    message: 'No result',
+    failed: true,
+  }]));
+
+  for (const mapName of ['success_map', 'error_map', 'timeout_map', 'excluded_map']) {
+    const entriesBySource = Object.values(lycheeReport[mapName] ?? {});
+    for (const entries of entriesBySource) {
+      for (const { url, status } of entries) {
+        urlResults.set(url, {
+          url,
+          message: status.text,
+          failed: mapName !== 'success_map',
+        });
+      }
+    }
+  }
+
+  return urlResults.values().toArray();
+}
 
 /**
  * Writes the fetch results to a JSON file so they can be uploaded as a CI artifact.
@@ -375,30 +416,24 @@ async function updateGithubIssue(urlResults) {
  */
 function getFailedEmoji(message) {
   const trimmedMessage = message.trim().toLowerCase();
+  const statusCode = /\b(\d{3})\b/.exec(trimmedMessage)?.[1];
+  const statusEmojis = new Map([
+    ['301', '⏩'],
+    ['403', '⛔'],
+    ['429', '🆘'],
+  ]);
 
-  if (trimmedMessage.startsWith('timeout of ')) {
+  const statusEmoji = statusEmojis.get(statusCode);
+  if (statusEmoji) {
+    return statusEmoji;
+  }
+
+  if (trimmedMessage.includes('timeout')) {
     return '⌛';
   }
-
-  switch (trimmedMessage) {
-    case '301':
-    case '301 moved permanently': {
-      return '⏩';
-    }
-    case '403':
-    case '403 forbidden': {
-      return '⛔';
-    }
-    case '429':
-    case '429 too many requests': {
-      return '🆘';
-    }
-    case 'certificate has expired':
-    case 'unable to verify the first certificate': {
-      return '🔒';
-    }
-    default: {
-      return '❌';
-    }
+  if (trimmedMessage.includes('certificate')) {
+    return '🔒';
   }
+
+  return '❌';
 }
