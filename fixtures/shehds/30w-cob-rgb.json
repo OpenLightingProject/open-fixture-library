@@ -5,7 +5,7 @@
   "meta": {
     "authors": ["Boaz Michaely"],
     "createDate": "2025-10-26",
-    "lastModifyDate": "2025-10-26"
+    "lastModifyDate": "2026-12-21"
   },
   "links": {
     "productPage": [
@@ -39,7 +39,8 @@
         {
           "dmxRange": [51, 100],
           "type": "ColorPreset",
-          "comment": "Preset"
+          "comment": "Preset",
+          "helpWanted": "What colors, at what values?"
         },
         {
           "dmxRange": [101, 150],
@@ -92,10 +93,12 @@
     },
     "Strobe": {
       "capability": {
-        "type": "StrobeSpeed",
+        "type": "ShutterStrobe",
+        "shutterEffect": "Strobe",
         "speedStart": "slow",
         "speedEnd": "fast",
-        "comment": "Strobe speed"
+        "comment": "Strobe speed",
+        "helpWanted": "At which DMX values is strobe disabled? When is the lamp constantly on/off?"
       }
     }
   },
