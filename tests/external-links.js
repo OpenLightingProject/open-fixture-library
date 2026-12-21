@@ -1,19 +1,32 @@
 #!/usr/bin/env node
 
 import '../lib/load-env-file.js';
+import { execFile } from 'child_process';
 import { appendFile, mkdir, writeFile } from 'fs/promises';
-import http from 'http';
-import https from 'https';
-import { styleText } from 'util';
+import { promisify, styleText } from 'util';
 import { Octokit } from '@octokit/rest';
 import SiteCrawler from '../lib/site-crawler.js';
 import { appendOrTruncate } from './github/pull-request.js';
 
 const USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0';
 const GITHUB_COMMENT_HEADING = '## Broken links update';
-const MAX_HEADER_SIZE = 128 * 1024;
-const TIMEOUT = 30_000;
 const RESULTS_PATH = 'tmp/external-links-results.json';
+const URLS_PATH = 'tmp/external-links-urls.txt';
+const LYCHEE_ARGS = [
+  '--format', 'json',
+  '--verbose',
+  '--no-progress',
+  '--cache',
+  '--max-cache-age', '1d',
+  '--max-retries', '3',
+  '--timeout', '30',
+  // be polite to servers with rate limits or bot protection
+  '--host-concurrency', '2',
+  '--host-request-interval', '1s',
+  '--min-tls', 'TLSv1_0',
+  '--user-agent', USER_AGENT,
+];
+const execFileAsync = promisify(execFile);
 
 const excludedUrls = [
   'https://open-fixture-library.org', // exclude canonical URLs
@@ -76,37 +89,20 @@ process.exit(isErrored ? 1 : 0);
  */
 
 /**
- * Fetches the given URLs in small blocks that reduce the likelihood of false negatives.
- * Pass / fail messages are constantly outputted to console.
+ * Fetches the given URLs with lychee, which limits requests per host and retries rate-limited ones.
+ * Pass / fail messages are outputted to console.
  *
  * @param {string[]} externalUrls - The URLs to fetch.
- * @returns {Promise<UrlResult[]>} The fetch results of the given URLs. Note that the order may (and probably will) be different.
+ * @returns {Promise<UrlResult[]>} The fetch results of the given URLs.
  */
 async function fetchExternalUrls(externalUrls) {
-  const urlResults = [];
+  await mkdir('tmp', { recursive: true });
+  await writeFile(URLS_PATH, `${externalUrls.join('\n')}\n`);
 
-  // shuffle URLs so all requests to one domain are spread out in time
-  externalUrls.sort(() => Math.random() - 0.5);
-
-  const BLOCK_SIZE = 25;
-  const urlBlocks = Array.from(
-    { length: Math.ceil(externalUrls.length / BLOCK_SIZE) },
-    (_, index) => externalUrls.slice(index * BLOCK_SIZE, (index + 1) * BLOCK_SIZE),
-  );
-
-  console.log(styleText(['blue', 'bold'], `Start fetching ${externalUrls.length} external links in blocks of ${BLOCK_SIZE} URLs ...\n`));
+  console.log(styleText(['blue', 'bold'], `Start fetching ${externalUrls.length} external links with lychee ...\n`));
   const fetchStartTime = Date.now();
-  for (const urlBlock of urlBlocks) {
-    await Promise.all(urlBlock.map(async (url) => {
-      const result = await testExternalLink(url);
-      urlResults.push(result);
-
-      const messageColor = result.failed ? 'redBright' : 'greenBright';
-      const coloredMessage = styleText(messageColor, result.message);
-      const coloredUrl = styleText('yellow', result.url);
-      console.log(`[${urlResults.length}/${externalUrls.length}: ${coloredMessage}] ${coloredUrl}`);
-    }));
-  }
+  const lycheeReport = await runLychee();
+  const urlResults = getUrlResultsFromLycheeReport(lycheeReport, externalUrls);
 
   // similar failing links (i.e. same domain) should be written under each other
   urlResults.sort((a, b) => a.url.localeCompare(b.url));
@@ -126,57 +122,55 @@ async function fetchExternalUrls(externalUrls) {
 }
 
 /**
- * @param {string} url - The URL to check.
- * @returns {Promise<UrlResult>} Status of the checked url.
+ * Runs lychee on the URL list file and returns its parsed JSON report.
+ * Exit code 2 (broken links found) is expected, any other error is not.
+ *
+ * @returns {Promise<object>} The parsed lychee report.
  */
-async function testExternalLink(url) {
-  const httpModule = url.startsWith('https') ? https : http;
-
-  const resultHEAD = await getResult('HEAD');
-
-  return resultHEAD.failed ? getResult('GET') : resultHEAD;
-
-  /**
-   * @param {string} method - The HTTP requests method, e.g. GET or HEAD.
-   * @returns {Promise<UrlResult>} Status of the url which has been requested with the given method.
-   */
-  function getResult(method) {
-    const requestOptions = {
-      method,
-      headers: {
-        'user-agent': USER_AGENT,
-      },
-      maxHeaderSize: MAX_HEADER_SIZE,
-      timeout: TIMEOUT,
-    };
-
-    return new Promise((resolve, reject) => {
-      const request = httpModule.get(url, requestOptions, (response) => {
-        resolve({
-          url,
-          message: `${response.statusCode} ${response.statusMessage}`,
-          failed: ![200, 302, 307].includes(response.statusCode),
-        });
-      });
-
-      request.on('timeout', () => {
-        resolve({
-          url,
-          message: `Timeout of ${requestOptions.timeout}ms exceeded.`,
-          failed: true,
-        });
-        request.abort();
-      });
-
-      request.on('error', (error) => {
-        resolve({
-          url,
-          message: error.message,
-          failed: true,
-        });
-      });
+async function runLychee() {
+  try {
+    const { stdout } = await execFileAsync('lychee', [...LYCHEE_ARGS, URLS_PATH], {
+      maxBuffer: 100 * 1024 * 1024,
     });
+    return JSON.parse(stdout);
   }
+  catch (error) {
+    if (error.code === 2 && error.stdout) {
+      return JSON.parse(error.stdout);
+    }
+
+    throw error;
+  }
+}
+
+/**
+ * Converts a lychee JSON report into one result per checked URL.
+ *
+ * @param {object} lycheeReport - The parsed lychee report.
+ * @param {string[]} externalUrls - All checked URLs.
+ * @returns {UrlResult[]} The results for all checked URLs.
+ */
+function getUrlResultsFromLycheeReport(lycheeReport, externalUrls) {
+  const urlResults = new Map(externalUrls.map((url) => [url, {
+    url,
+    message: 'No result',
+    failed: true,
+  }]));
+
+  for (const mapName of ['success_map', 'error_map', 'timeout_map', 'excluded_map']) {
+    const entriesBySource = Object.values(lycheeReport[mapName] ?? {});
+    for (const entries of entriesBySource) {
+      for (const { url, status } of entries) {
+        urlResults.set(url, {
+          url,
+          message: status.text,
+          failed: mapName !== 'success_map',
+        });
+      }
+    }
+  }
+
+  return urlResults.values().toArray();
 }
 
 /**
@@ -535,28 +529,25 @@ async function updateGithubIssue(urlResults) {
  * @returns {string} The emoji to display for that error message.
  */
 function getFailedEmoji(message) {
-  switch (message.trim().toLowerCase()) {
-    case '301':
-    case '301 moved permanently': {
-      return '⏩';
-    }
-    case '403':
-    case '403 forbidden': {
-      return '⛔';
-    }
-    case '429':
-    case '429 too many requests': {
-      return '🆘';
-    }
-    case 'certificate has expired':
-    case 'unable to verify the first certificate': {
-      return '🔒';
-    }
-    case `timeout of ${TIMEOUT}ms exceeded.`: {
-      return '⌛';
-    }
-    default: {
-      return '❌';
-    }
+  const trimmedMessage = message.trim();
+  const statusCode = /\b(\d{3})\b/.exec(trimmedMessage)?.[1];
+  const statusEmojis = new Map([
+    ['301', '⏩'],
+    ['403', '⛔'],
+    ['429', '🆘'],
+  ]);
+
+  const statusEmoji = statusEmojis.get(statusCode);
+  if (statusEmoji) {
+    return statusEmoji;
   }
+
+  if (/timeout/i.test(trimmedMessage)) {
+    return '⌛';
+  }
+  if (/certificate/i.test(trimmedMessage)) {
+    return '🔒';
+  }
+
+  return '❌';
 }
