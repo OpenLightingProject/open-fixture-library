@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import '../lib/load-env-file.js';
-import { mkdir, writeFile } from 'fs/promises';
+import { appendFile, mkdir, writeFile } from 'fs/promises';
 import http from 'http';
 import https from 'https';
 import { styleText } from 'util';
@@ -52,6 +52,7 @@ try {
   console.log();
 
   await writeResults(urlResults, externalUrlSet);
+  await writeStepSummary(urlResults);
   console.log();
 
   console.log(styleText(['blue', 'bold'], 'Updating GitHub issue ...'));
@@ -194,6 +195,33 @@ async function writeResults(urlResults, urls) {
   }, null, 2)}\n`);
 
   console.log(`Wrote results to ${styleText('yellow', RESULTS_PATH)}.`);
+}
+
+/**
+ * Writes a Markdown table of failing URLs to the GitHub Actions step summary, if available.
+ *
+ * @param {UrlResult[]} urlResults - Fetch results of all external URLs.
+ * @returns {Promise<void>} Promise that resolves when the summary has been written.
+ */
+async function writeStepSummary(urlResults) {
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+  if (!summaryPath) {
+    return;
+  }
+
+  const failingUrlResults = urlResults.filter(({ failed }) => failed);
+  const lines = [`## External links: ${failingUrlResults.length} of ${urlResults.length} URLs failed`];
+
+  if (failingUrlResults.length > 0) {
+    lines.push(
+      '',
+      '| Status | URL |',
+      '| --- | --- |',
+      ...failingUrlResults.map(({ url, message }) => `| ${message} | ${url} |`),
+    );
+  }
+
+  await appendFile(summaryPath, `${lines.join('\n')}\n`);
 }
 
 /**
