@@ -15,9 +15,6 @@
     ],
     "productPage": [
       "https://betopperdj.com/de/products/betopper-7-40w-4-in-1-rgbw-moving-head-lights"
-    ],
-    "video": [
-      "https://betopperdj.com/de/products/betopper-7-40w-4-in-1-rgbw-moving-head-lights"
     ]
   },
   "physical": {
@@ -157,62 +154,52 @@
         {
           "dmxRange": [1, 27],
           "type": "ColorTemperature",
-          "colorTemperatureStart": "8500K",
-          "colorTemperatureEnd": "8500K"
+          "colorTemperature": "8500K"
         },
         {
           "dmxRange": [28, 55],
           "type": "ColorTemperature",
-          "colorTemperatureStart": "7500K",
-          "colorTemperatureEnd": "7500K"
+          "colorTemperature": "7500K"
         },
         {
           "dmxRange": [56, 83],
           "type": "ColorTemperature",
-          "colorTemperatureStart": "6800K",
-          "colorTemperatureEnd": "6800K"
+          "colorTemperature": "6800K"
         },
         {
           "dmxRange": [84, 111],
           "type": "ColorTemperature",
-          "colorTemperatureStart": "6200K",
-          "colorTemperatureEnd": "6200K"
+          "colorTemperature": "6200K"
         },
         {
           "dmxRange": [112, 139],
           "type": "ColorTemperature",
-          "colorTemperatureStart": "5600K",
-          "colorTemperatureEnd": "5600K"
+          "colorTemperature": "5600K"
         },
         {
           "dmxRange": [140, 167],
           "type": "ColorTemperature",
-          "colorTemperatureStart": "5000K",
-          "colorTemperatureEnd": "5000K"
+          "colorTemperature": "5000K"
         },
         {
           "dmxRange": [168, 195],
           "type": "ColorTemperature",
-          "colorTemperatureStart": "4500K",
-          "colorTemperatureEnd": "4500K"
+          "colorTemperature": "4500K"
         },
         {
           "dmxRange": [196, 223],
           "type": "ColorTemperature",
-          "colorTemperatureStart": "3600K",
-          "colorTemperatureEnd": "3600K"
+          "colorTemperature": "3600K"
         },
         {
           "dmxRange": [224, 251],
           "type": "ColorTemperature",
-          "colorTemperatureStart": "3200K",
-          "colorTemperatureEnd": "3200K"
+          "colorTemperature": "3200K"
         },
         {
           "dmxRange": [252, 255],
           "type": "ColorTemperature",
-          "colorTemperatureStart": "2800K",
-          "colorTemperatureEnd": "2800K"
+          "colorTemperature": "2800K"
         }
       ]
     },
@@ -228,33 +215,31 @@
         "angleEnd": "narrow"
       }
     },
-    "Prism Rotation": {
+    "Zoom Rotation": {
       "capabilities": [
         {
           "dmxRange": [0, 127],
           "type": "Rotation",
-          "speedStart": "0%",
-          "speedEnd": "100%"
+          "angleStart": "0deg",
+          "angleEnd": "360deg",
+          "helpWanted": "Are these the correct angles?"
         },
         {
           "dmxRange": [128, 190],
           "type": "Rotation",
           "speedStart": "fast CW",
-          "speedEnd": "slow CW",
-          "comment": "Clockwise"
+          "speedEnd": "slow CW"
         },
         {
           "dmxRange": [191, 192],
           "type": "Rotation",
-          "speedStart": "stop",
-          "speedEnd": "stop"
+          "speed": "stop"
         },
         {
           "dmxRange": [193, 255],
           "type": "Rotation",
           "speedStart": "slow CCW",
-          "speedEnd": "fast CCW",
-          "comment": "Counterclockwise"
+          "speedEnd": "fast CCW"
         }
       ]
     },
@@ -453,7 +438,7 @@
         "CCT",
         "Color Macros",
         "Zoom",
-        "Prism Rotation",
+        "Zoom Rotation",
         "FX",
         "Effect Speed",
         "Reset"
@@ -473,7 +458,7 @@
         "CHROMA",
         "SATURATION",
         "Zoom",
-        "Prism Rotation",
+        "Zoom Rotation",
         "Reset"
       ]
     }
