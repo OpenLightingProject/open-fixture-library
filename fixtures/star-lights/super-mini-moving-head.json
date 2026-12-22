@@ -1,0 +1,197 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Super Mini Moving Head",
+  "categories": ["Moving Head"],
+  "meta": {
+    "authors": ["Rodney2K"],
+    "createDate": "2026-12-22",
+    "lastModifyDate": "2026-12-22",
+    "importPlugin": {
+      "plugin": "qlcplus_4.12.1",
+      "date": "2026-12-22",
+      "comment": "created by Q Light Controller Plus (version 5.3.1)"
+    }
+  },
+  "physical": {
+    "dimensions": [350, 450, 350],
+    "weight": 6,
+    "power": 146,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "LED",
+      "lumens": 1598
+    },
+    "lens": {
+      "degreesMinMax": [45, 45]
+    }
+  },
+  "wheels": {
+    "LED Stripe": {
+      "slots": [
+        {
+          "type": "Unknown",
+          "name": "NoFunction"
+        },
+        {
+          "type": "Gobo",
+          "resource": "gobos/aliases/qlcplus/Others/rainbow.png",
+          "name": "LED stripe color mixing"
+        }
+      ]
+    },
+    "LED Stripe Speed": {
+      "slots": [
+        {
+          "type": "Gobo",
+          "resource": "gobos/aliases/qlcplus/Others/rainbow.png",
+          "name": "Speed Adjustable from Fast to Slow"
+        }
+      ]
+    }
+  },
+  "availableChannels": {
+    "Pan": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Pan",
+        "angleStart": "0deg",
+        "angleEnd": "450deg"
+      }
+    },
+    "Tilt": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Tilt",
+        "angleStart": "0deg",
+        "angleEnd": "270deg"
+      }
+    },
+    "XY-Speed": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "PanTiltSpeed",
+        "speedStart": "fast",
+        "speedEnd": "slow"
+      }
+    },
+    "Z-Speed": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "Dimmer": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Stroboskop": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 10],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed",
+          "comment": "NoFunction"
+        },
+        {
+          "dmxRange": [11, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "fast",
+          "speedEnd": "slow",
+          "comment": "Flash from Fast to Slow"
+        }
+      ]
+    },
+    "Gobos": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Beam": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Laser": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "LED Stripe": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 9],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed",
+          "comment": "NoFunction"
+        },
+        {
+          "dmxRange": [10, 255],
+          "type": "WheelSlot",
+          "slotNumber": 2,
+          "comment": "LED stripe color mixing"
+        }
+      ]
+    },
+    "LED Stripe Speed": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "WheelSlot",
+        "slotNumber": 1,
+        "comment": "Speed Adjustable from Fast to Slow"
+      }
+    },
+    "Makrofunktion": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 50],
+          "type": "Maintenance",
+          "comment": "channels 1 to 11"
+        },
+        {
+          "dmxRange": [51, 150],
+          "type": "Maintenance",
+          "comment": "random self auto"
+        },
+        {
+          "dmxRange": [151, 250],
+          "type": "Maintenance",
+          "comment": "voice self auto"
+        },
+        {
+          "dmxRange": [251, 255],
+          "type": "Maintenance",
+          "comment": "Hold for 3 seconds to reset"
+        }
+      ]
+    }
+  },
+  "modes": [
+    {
+      "name": "12-channel",
+      "shortName": "12ch",
+      "channels": [
+        "Pan",
+        "Tilt",
+        "XY-Speed",
+        "Z-Speed",
+        "Dimmer",
+        "Stroboskop",
+        "Gobos",
+        "Beam",
+        "Laser",
+        "LED Stripe",
+        "LED Stripe Speed",
+        "Makrofunktion"
+      ]
+    }
+  ]
+}
