@@ -4,6 +4,7 @@ import '../lib/load-env-file.js';
 import { appendFile, mkdir, writeFile } from 'fs/promises';
 import http from 'http';
 import https from 'https';
+import path from 'path';
 import { styleText } from 'util';
 import { Octokit } from '@octokit/rest';
 import SiteCrawler from '../lib/site-crawler.js';
@@ -13,7 +14,7 @@ const USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Fir
 const GITHUB_COMMENT_HEADING = '## Broken links update';
 const MAX_HEADER_SIZE = 128 * 1024;
 const TIMEOUT = 30_000;
-const RESULTS_PATH = 'tmp/external-links-results.json';
+const RESULTS_PATH = path.join(import.meta.dirname, '..', 'tmp', 'external-links-results.json');
 
 const excludedUrls = [
   'https://open-fixture-library.org', // exclude canonical URLs
@@ -187,7 +188,7 @@ async function testExternalLink(url) {
  * @returns {Promise<void>} Promise that resolves when the file has been written.
  */
 async function writeResults(urlResults, urls) {
-  await mkdir('tmp', { recursive: true });
+  await mkdir(path.dirname(RESULTS_PATH), { recursive: true });
   await writeFile(RESULTS_PATH, `${JSON.stringify({
     generatedAt: new Date().toISOString(),
     urls: [...urls],
