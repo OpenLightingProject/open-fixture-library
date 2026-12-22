@@ -28,11 +28,19 @@ Reusable agent skills live in `.agents/skills/`.
 - Use TypeScript for all new code.
 - **Avoid `as any`** - reach for proper types first: discriminated unions, generics, narrowing, or `as unknown as T` only when the runtime contract genuinely differs from the static type. If you think you need `as any`, stop and consider a different design (e.g. make the helper generic, narrow with `Exclude<>`/`Extract<>`, or add the missing type to the schema).
 - **Comments**: Keep them concise - a single line is usually enough. Short single-line comments that convey intent or act as section markers (e.g. `// Get the device`, `// Validate the payload`, `// Ensure that the to date is after the from date`) are fine and help readers navigate longer handlers. The aim is to cut verbose or multi-line comments that restate what the code does, not to strip every comment. Use JSDoc on exported/public functions to document params and return types when the name + signature aren't self-explanatory. When applying a fix, don't add a comment explaining *why* the fix was done.
+- **Tests**: Reuse the existing test helpers instead of duplicating setup logic, and extend a shared helper when a new test needs a variation.
+- **package.json**: Keep the blank lines between script groups. npm drops them whenever it rewrites the file after a dependency change, so restore them afterwards.
 
 ## Fixture metadata dates
 
 - For draft fixtures (i.e. not merged into the library yet), set `meta.createDate` to today's date: it represents the date the fixture is added to the library.
 - `meta.lastModifyDate` follows the rules in [docs/fixture-format.md](docs/fixture-format.md).
+
+## Commits
+
+- Split PRs into focused commits: tests first, then the code change, so the progress and diff are easy to follow.
+- Commit documentation changes separately from code changes.
+- Multiple commits per PR are fine - pull requests are squash merged into `master`.
 
 ## Common commands
 

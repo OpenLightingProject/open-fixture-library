@@ -42,10 +42,7 @@ export async function saveChannel(page: Page, channelName: string) {
 
 /** Creates an Intensity channel in the currently open mode. */
 export async function createIntensityChannel(page: Page) {
-  await page.click('a:has-text("add channel")');
-  await page.waitForSelector('#channel-dialog input[name="name"]');
-  await page.fill('#channel-dialog input[name="name"]', 'Intensity');
+  await openNewChannel(page);
   await page.locator('#channel-dialog select[name$="-type"]').first().selectOption('Intensity');
-  await page.locator('#channel-dialog button[type=submit]').click();
-  await expect(page.locator('#channel-dialog')).toBeHidden();
+  await saveChannel(page, 'Intensity');
 }
