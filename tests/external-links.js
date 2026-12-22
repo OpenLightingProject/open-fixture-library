@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 
 import '../lib/load-env-file.js';
+import { appendFile, mkdir, writeFile } from 'fs/promises';
 import http from 'http';
 import https from 'https';
+import path from 'path';
 import { styleText } from 'util';
 import { Octokit } from '@octokit/rest';
 import SiteCrawler from '../lib/site-crawler.js';
@@ -12,6 +14,7 @@ const USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Fir
 const GITHUB_COMMENT_HEADING = '## Broken links update';
 const MAX_HEADER_SIZE = 128 * 1024;
 const TIMEOUT = 30_000;
+const RESULTS_PATH = path.join(import.meta.dirname, '..', 'tmp', 'external-links-results.json');
 
 const excludedUrls = [
   'https://open-fixture-library.org', // exclude canonical URLs
@@ -47,6 +50,10 @@ try {
   console.log();
 
   const urlResults = await fetchExternalUrls([...externalUrlSet]);
+  console.log();
+
+  await writeResults(urlResults, externalUrlSet);
+  await writeStepSummary(urlResults);
   console.log();
 
   console.log(styleText(['blue', 'bold'], 'Updating GitHub issue ...'));
@@ -171,6 +178,51 @@ async function testExternalLink(url) {
       });
     });
   }
+}
+
+/**
+ * Writes the fetch results to a JSON file so they can be uploaded as a CI artifact.
+ *
+ * @param {UrlResult[]} urlResults - Fetch results of all external URLs.
+ * @param {Set<string>} urls - All crawled external URLs.
+ * @returns {Promise<void>} Promise that resolves when the file has been written.
+ */
+async function writeResults(urlResults, urls) {
+  await mkdir(path.dirname(RESULTS_PATH), { recursive: true });
+  await writeFile(RESULTS_PATH, `${JSON.stringify({
+    generatedAt: new Date().toISOString(),
+    urls: [...urls],
+    results: urlResults,
+  }, null, 2)}\n`);
+
+  console.log(`Wrote results to ${styleText('yellow', RESULTS_PATH)}.`);
+}
+
+/**
+ * Writes a Markdown table of failing URLs to the GitHub Actions step summary, if available.
+ *
+ * @param {UrlResult[]} urlResults - Fetch results of all external URLs.
+ * @returns {Promise<void>} Promise that resolves when the summary has been written.
+ */
+async function writeStepSummary(urlResults) {
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+  if (!summaryPath) {
+    return;
+  }
+
+  const failingUrlResults = urlResults.filter(({ failed }) => failed);
+  const lines = [`## External links: ${failingUrlResults.length} of ${urlResults.length} URLs failed`];
+
+  if (failingUrlResults.length > 0) {
+    lines.push(
+      '',
+      '| Status | URL |',
+      '| --- | --- |',
+      ...failingUrlResults.map(({ url, message }) => `| ${message} | ${url} |`),
+    );
+  }
+
+  await appendFile(summaryPath, `${lines.join('\n')}\n`);
 }
 
 /**
