@@ -1,5 +1,5 @@
 // @ts-check
-import { reactive } from 'vue';
+import { inject, onBeforeUnmount, onMounted, reactive } from 'vue';
 import { builtInRules, isEmptyValue, validationRules } from './validation-rules.js';
 
 /** Injection key for the form API provided by EditorForm. */
@@ -174,4 +174,19 @@ export function createEditorForm() {
       form.touched = { ...form.touched, [name]: true };
     },
   };
+}
+
+/**
+ * Registers a field with the editor form provided by the closest EditorForm.
+ * @param {EditorField} field - The field definition.
+ */
+export function useEditorFormField(field) {
+  const editorForm = /** @type {EditorFormApi | null} */ (inject(EDITOR_FORM_KEY, null));
+  /** @type {(() => void) | undefined} */
+  let unregister;
+
+  onMounted(() => {
+    unregister = editorForm?.registerField(field);
+  });
+  onBeforeUnmount(() => unregister?.());
 }
