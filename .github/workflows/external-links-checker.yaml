@@ -26,22 +26,27 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
-      - parallel:
-          - name: Check external links
-            run: npm run test:external-links
-            env:
-              GITHUB_USER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              GITHUB_BROKEN_LINKS_ISSUE_NUMBER: 999
-              NODE_ENV: production
-          - name: Check Markdown Links in all files
-            uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
-            with:
-              args: >-
-                --no-progress
-                --verbose
-                --exclude-path node_modules
-                --exclude-loopback
-                './**/*.md'
+      - name: Collect external links
+        run: npm run test:external-links:collect
+        env:
+          NODE_ENV: production
+      - name: Check external links
+        run: npm run test:external-links:check
+      - name: Report external links
+        run: npm run test:external-links:report
+        env:
+          GITHUB_USER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_BROKEN_LINKS_ISSUE_NUMBER: 999
+      - name: Check Markdown Links in all files
+        if: ${{ !cancelled() }}
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress
+            --verbose
+            --exclude-path node_modules
+            --exclude-loopback
+            './**/*.md'
       - name: Upload external links results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
