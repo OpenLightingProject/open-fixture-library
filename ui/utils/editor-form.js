@@ -1,25 +1,5 @@
 import { reactive } from 'vue';
-import { validationRules } from './validation-rules.js';
-
-/**
- * Checks whether a value counts as empty for non-required validators.
- * @param {unknown} value - The value to check.
- * @returns {boolean} Whether the value is empty.
- */
-function isEmptyValue(value) {
-  return ['', null, undefined].includes(value);
-}
-
-/** Validators for the constraints that come from the fixture schema. */
-const builtInRules = {
-  required: (value) => !isEmptyValue(value) && (!Array.isArray(value) || value.length > 0),
-  number: (value) => !Number.isNaN(Number(value)),
-  pattern: (value, pattern) => new RegExp(`^${pattern}$`).test(value),
-  minlength: (value, minimum) => value.length >= Number(minimum),
-  maxlength: (value, maximum) => value.length <= Number(maximum),
-  min: (value, minimum) => Number(value) >= Number(minimum),
-  max: (value, maximum) => Number(value) <= Number(maximum),
-};
+import { builtInRules, isEmptyValue, validationRules } from './validation-rules.js';
 
 /**
  * Runs a field's validators and returns the first failing rule name.

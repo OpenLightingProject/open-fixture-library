@@ -1,5 +1,5 @@
 /**
- * Custom validation rules for the fixture editor forms.
+ * Validation rules for the fixture editor forms.
  * Each rule gets the field value and the matching attribute value.
  */
 export const validationRules = {
@@ -65,4 +65,24 @@ export const validationRules = {
 
     return true;
   },
+};
+
+/**
+ * Checks whether a value counts as empty for non-required validators.
+ * @param {unknown} value - The value to check.
+ * @returns {boolean} Whether the value is empty.
+ */
+export function isEmptyValue(value) {
+  return ['', null, undefined].includes(value);
+}
+
+/** Validators for the constraints that come from the fixture schema. */
+export const builtInRules = {
+  required: (value) => !isEmptyValue(value) && (!Array.isArray(value) || value.length > 0),
+  number: (value) => !Number.isNaN(Number(value)),
+  pattern: (value, pattern) => new RegExp(`^${pattern}$`).test(value),
+  minlength: (value, minimum) => value.length >= Number(minimum),
+  maxlength: (value, maximum) => value.length <= Number(maximum),
+  min: (value, minimum) => Number(value) >= Number(minimum),
+  max: (value, maximum) => Number(value) <= Number(maximum),
 };
