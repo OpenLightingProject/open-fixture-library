@@ -1,6 +1,12 @@
 /**
+ * A validation rule: gets the field value, the rule parameter and extra context.
+ * @typedef {function(unknown, unknown, unknown): boolean} ValidationRule
+ */
+
+/**
  * Validation rules for the fixture editor forms.
  * Each rule gets the field value and the matching attribute value.
+ * @type {Record<string, ValidationRule>}
  */
 export const validationRules = {
   'step'(value, stepValue) {
@@ -76,7 +82,10 @@ export function isEmptyValue(value) {
   return ['', null, undefined].includes(value);
 }
 
-/** Validators for the constraints that come from the fixture schema. */
+/**
+ * Validators for the constraints that come from the fixture schema.
+ * @type {Record<string, ValidationRule>}
+ */
 export const builtInRules = {
   required: (value) => !isEmptyValue(value) && (!Array.isArray(value) || value.length > 0),
   number: (value) => !Number.isNaN(Number(value)),
