@@ -5,8 +5,7 @@
 </template>
 
 <script setup>
-import { inject, onBeforeUnmount, onMounted } from 'vue';
-import { EDITOR_FORM_KEY } from '../../utils/editor-form.js';
+import { useEditorFormField } from '../../utils/editor-form.js';
 
 const properties = defineProps({
   name: {
@@ -31,16 +30,10 @@ const properties = defineProps({
   },
 });
 
-const editorForm = inject(EDITOR_FORM_KEY, null);
-let unregister;
-
-onMounted(() => {
-  unregister = editorForm?.registerField({
-    name: properties.name,
-    getValue: () => properties.value,
-    getRules: () => properties.rules,
-    getEntityData: () => properties.entityData,
-  });
+useEditorFormField({
+  name: properties.name,
+  getValue: () => properties.value,
+  getRules: () => properties.rules,
+  getEntityData: () => properties.entityData,
 });
-onBeforeUnmount(() => unregister?.());
 </script>
