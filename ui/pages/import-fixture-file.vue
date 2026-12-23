@@ -12,16 +12,20 @@
 
     <ClientOnly placeholder="Fixture Importer is loading...">
 
-      <VueForm
-        :state="formstate"
+      <EditorForm
+        ref="editorForm"
         action="#"
         class="only-js"
-        @submit.prevent="onSubmit()">
+        @submit="onSubmit($event)">
 
         <section class="card">
           <h2>File information</h2>
 
-          <LabeledInput :formstate="formstate" name="plugin" label="Import file type">
+          <LabeledInput
+            name="plugin"
+            label="Import file type"
+            :field-value="plugin"
+            :field-rules="[{ name: 'required' }]">
             <select
               v-model="plugin"
               :class="{ empty: plugin === `` }"
@@ -42,10 +46,11 @@
           </LabeledInput>
 
           <LabeledInput
-            :formstate="formstate"
             name="file"
             label="Fixture definition file"
-            hint="Maximum file size is 50MB.">
+            hint="Maximum file size is 50MB."
+            :field-value="file"
+            :field-rules="[{ name: 'required' }, { name: 'max-file-size', params: '50MB' }]">
             <EditorFileUpload
               v-model="file"
               required
@@ -53,7 +58,7 @@
               max-file-size="50MB" />
           </LabeledInput>
 
-          <LabeledInput :formstate="formstate" name="githubComment" label="Comment">
+          <LabeledInput name="githubComment" label="Comment" :field-value="githubComment">
             <textarea v-model="githubComment" name="githubComment" />
           </LabeledInput>
         </section>
@@ -61,7 +66,11 @@
         <section class="user card">
           <h2>Author data</h2>
 
-          <LabeledInput :formstate="formstate" name="author" label="Your name">
+          <LabeledInput
+            name="author"
+            label="Your name"
+            :field-value="author"
+            :field-rules="[{ name: 'required' }]">
             <input
               v-model="author"
               type="text"
@@ -71,10 +80,10 @@
           </LabeledInput>
 
           <LabeledInput
-            :formstate="formstate"
             name="githubUsername"
             label="GitHub username"
-            hint="If you want to be mentioned in the pull request.">
+            hint="If you want to be mentioned in the pull request."
+            :field-value="githubUsername">
             <input
               v-model="githubUsername"
               type="text"
@@ -90,7 +99,7 @@
         <div class="button-bar right">
           <button type="submit" class="primary">Import fixture</button>
         </div>
-      </VueForm>
+      </EditorForm>
 
       <EditorSubmitDialog
         ref="submitDialog"
@@ -105,14 +114,16 @@
 </template>
 
 <script>
-import { getEmptyFormState, scrollToFirstInvalidField } from '../assets/scripts/editor-utilities.js';
+import { scrollToFirstInvalidField } from '../assets/scripts/editor-utilities.js';
 import EditorFileUpload from '../components/editor/EditorFileUpload.vue';
+import EditorForm from '../components/editor/EditorForm.vue';
 import EditorSubmitDialog from '../components/editor/EditorSubmitDialog.vue';
 import LabeledInput from '../components/LabeledInput.vue';
 
 export default {
   components: {
     EditorFileUpload,
+    EditorForm,
     EditorSubmitDialog,
     LabeledInput,
   },
@@ -128,7 +139,6 @@ export default {
   },
   data() {
     return {
-      formstate: getEmptyFormState(),
       plugin: '',
       file: undefined,
       githubComment: '',
@@ -154,8 +164,8 @@ export default {
     this.applyStoredPrefillData();
   },
   methods: {
-    async onSubmit() {
-      if (this.formstate.$invalid) {
+    async onSubmit(valid) {
+      if (!valid) {
         scrollToFirstInvalidField();
         return;
       }
@@ -204,7 +214,7 @@ export default {
       this.githubComment = '';
 
       await this.$nextTick();
-      this.formstate._reset();
+      this.$refs.editorForm.reset();
     },
     applyStoredPrefillData() {
       if (!localStorage) {
