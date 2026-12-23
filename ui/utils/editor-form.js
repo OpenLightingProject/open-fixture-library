@@ -87,8 +87,23 @@ export function createEditorForm() {
       form.fields.push(field);
 
       return () => {
-        form.fields = form.fields.filter((registered) => registered !== field);
-        validateField(field.name);
+        const index = form.fields.indexOf(field);
+        if (index !== -1) {
+          form.fields.splice(index, 1);
+        }
+
+        if (form.fields.some((registered) => registered.name === field.name)) {
+          validateField(field.name);
+          return;
+        }
+
+        const errors = { ...form.errors };
+        delete errors[field.name];
+        form.errors = errors;
+
+        const touched = { ...form.touched };
+        delete touched[field.name];
+        form.touched = touched;
       };
     },
 
@@ -100,7 +115,8 @@ export function createEditorForm() {
      */
     validateAll() {
       form.submitted = true;
-      return form.fields.every((field) => validateField(field.name) === true);
+      const results = form.fields.map((field) => validateField(field.name));
+      return results.every((result) => result === true);
     },
 
     /** Resets the form state. */
