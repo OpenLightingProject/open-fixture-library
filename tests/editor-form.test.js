@@ -29,6 +29,13 @@ describe('evaluateField', () => {
     expect(evaluateField(field('number', 'abc', [{ name: 'number' }]))).toBe('number');
   });
 
+  it('anchors patterns with top-level alternatives', () => {
+    const rules = [{ name: 'pattern', params: 'red|blue' }];
+
+    expect(evaluateField(field('color', 'redX', rules))).toBe('pattern');
+    expect(evaluateField(field('color', 'blue', rules))).toBe(true);
+  });
+
   it('passes rule parameters to the validator', () => {
     expect(evaluateField(field('number', '5', [{ name: 'min', params: 10 }]))).toBe('min');
     expect(evaluateField(field('number', '15', [{ name: 'min', params: 10 }]))).toBe(true);
