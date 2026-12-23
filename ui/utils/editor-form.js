@@ -185,6 +185,7 @@ export function useEditorFormField(field) {
   /** @type {(() => void) | undefined} */
   let unregister;
 
+  // TODO: simplify with VueUse's tryOnMounted/tryOnScopeDispose once on Vue 3.
   onMounted(() => {
     unregister = editorForm?.registerField(field);
   });
