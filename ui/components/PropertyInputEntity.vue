@@ -110,15 +110,6 @@ export default {
     'focus': () => true,
     'blur': () => true,
     'unit-selected': (unitString) => true,
-    'vf:validate': (validationData) => true,
-  },
-  data() {
-    return {
-      validationData: {
-        'entity-complete': '',
-        'entities-have-same-units': '',
-      },
-    };
   },
   computed: {
     entityData() {
@@ -220,9 +211,6 @@ export default {
       return (!this.hasNumber && !hasNumber(otherFieldSelectedUnit, this.enumValues))
         || this.selectedUnit === otherFieldSelectedUnit;
     },
-  },
-  mounted() {
-    this.$emit('vf:validate', this.validationData);
   },
   methods: {
     /** @public */
