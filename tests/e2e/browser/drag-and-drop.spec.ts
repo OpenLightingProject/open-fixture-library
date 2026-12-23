@@ -62,3 +62,39 @@ test('channels can be reordered with the keyboard on the drag handle', async ({ 
 
   expect(await channelOrder(page)).toStrictEqual([secondUuid, firstUuid]);
 });
+
+test('reordering channels with the keyboard keeps the focus and scroll position', async ({ page }) => {
+  await openEditor(page);
+  await fillFixtureBasics(page, 'Drag Fixture');
+  await createIntensityChannel(page);
+  await createIntensityChannel(page);
+  await createIntensityChannel(page);
+
+  const [firstUuid, secondUuid, thirdUuid] = await channelOrder(page);
+  const handle = page.locator(`[data-channel-uuid="${thirdUuid}"] .drag-handle`);
+  await handle.focus();
+  const scrollPosition = await page.evaluate(() => window.scrollY);
+  // otherwise the page could not scroll in either direction
+  expect(scrollPosition).toBeGreaterThan(0);
+
+  const steps = [
+    { key: 'ArrowUp', order: [firstUuid, thirdUuid, secondUuid] },
+    { key: 'ArrowUp', order: [thirdUuid, firstUuid, secondUuid] },
+    // already at the top
+    { key: 'ArrowUp', order: [thirdUuid, firstUuid, secondUuid] },
+    { key: 'ArrowDown', order: [firstUuid, thirdUuid, secondUuid] },
+    { key: 'ArrowDown', order: [firstUuid, secondUuid, thirdUuid] },
+    // already at the bottom
+    { key: 'ArrowDown', order: [firstUuid, secondUuid, thirdUuid] },
+  ];
+
+  for (const { key, order } of steps) {
+    await page.keyboard.press(key);
+    // give the browser time to scroll
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+
+    expect(await channelOrder(page)).toStrictEqual(order);
+    await expect(handle).toBeFocused();
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrollPosition);
+  }
+});
