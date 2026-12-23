@@ -38,9 +38,19 @@ export function evaluateField(field) {
 }
 
 /**
+ * @typedef {object} EditorFormApi
+ * @property {object} state - The reactive form state.
+ * @property {function(object): function(): void} registerField - Registers a field and returns its unregister function.
+ * @property {function(string): (string|true)} validateField - Validates one field, returning true or the failing rule name.
+ * @property {function(): boolean} validateAll - Validates all fields.
+ * @property {function(): void} reset - Resets the form state.
+ * @property {function(string): void} markTouched - Marks a field as touched.
+ */
+
+/**
  * Creates the reactive state for one editor form.
  * Fields register themselves; the form validates and tracks errors by field name.
- * @returns {object} The form API.
+ * @returns {EditorFormApi} The form API.
  */
 export function createEditorForm() {
   const form = reactive({
