@@ -72,6 +72,30 @@ describe('createEditorForm', () => {
     expect(form.state.fields).toHaveLength(0);
   });
 
+  it('validates every field even after the first invalid one', () => {
+    const form = createEditorForm();
+    form.registerField(field('first', '', [{ name: 'required' }]));
+    form.registerField(field('second', '', [{ name: 'required' }]));
+
+    expect(form.validateAll()).toBe(false);
+    expect(form.state.errors).toStrictEqual({ first: 'required', second: 'required' });
+  });
+
+  it('clears the error and touched state when the last field is unregistered', () => {
+    const form = createEditorForm();
+    const unregister = form.registerField(field('author', '', [{ name: 'required' }]));
+    form.validateField('author');
+    form.markTouched('author');
+
+    expect(form.state.errors).toStrictEqual({ author: 'required' });
+    expect(form.state.touched).toStrictEqual({ author: true });
+
+    unregister();
+
+    expect(form.state.errors).toStrictEqual({});
+    expect(form.state.touched).toStrictEqual({});
+  });
+
   it('marks fields as touched', () => {
     const form = createEditorForm();
     form.markTouched('author');
