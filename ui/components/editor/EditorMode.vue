@@ -94,8 +94,8 @@
               type="button"
               title="Drag or press ↓↑ to change channel order"
               class="drag-handle icon-button"
-              @keyup.up.prevent="moveChannel(channelUuid, -1)"
-              @keyup.down.prevent="moveChannel(channelUuid, 1)"
+              @keydown.up.prevent="moveChannelByKey($event, channelUuid, -1)"
+              @keydown.down.prevent="moveChannelByKey($event, channelUuid, 1)"
               @click.prevent>
               <OflSvg name="move" />
             </button>
@@ -329,6 +329,12 @@ export default {
 
       this.mode.channels.splice(channelIndex, 1);
       this.mode.channels.splice(newIndex, 0, channelUuid);
+    },
+    async moveChannelByKey({ currentTarget }, channelUuid, delta) {
+      this.moveChannel(channelUuid, delta);
+
+      await this.$nextTick();
+      currentTarget.focus();
     },
     removeChannel(channelUuid) {
       const channel = this.fixture.availableChannels[channelUuid];
