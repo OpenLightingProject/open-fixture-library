@@ -42,6 +42,10 @@ Reusable agent skills live in `.agents/skills/`.
 - Commit documentation changes separately from code changes.
 - Multiple commits per PR are fine - pull requests are squash merged into `master`.
 
+## Pull requests
+
+- Add the `ai-assisted` label when opening a PR (if you have permission).
+
 ## Common commands
 
 For validating specific fixtures after changes:
