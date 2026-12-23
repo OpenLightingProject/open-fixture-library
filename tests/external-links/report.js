@@ -62,6 +62,7 @@ async function writeStepSummary(urlResults) {
 
   await appendFile(summaryPath, `${lines.join('\n')}\n`);
 }
+
 /**
  * Updates the GitHub issue for broken links.
  *
@@ -367,6 +368,7 @@ async function updateGithubIssue(urlResults) {
     });
   }
 }
+
 /**
  * @param {string} message - The error message.
  * @returns {string} The emoji to display for that error message.
