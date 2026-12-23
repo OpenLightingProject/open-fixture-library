@@ -80,7 +80,7 @@ export function isEmptyValue(value) {
 export const builtInRules = {
   required: (value) => !isEmptyValue(value) && (!Array.isArray(value) || value.length > 0),
   number: (value) => !Number.isNaN(Number(value)),
-  pattern: (value, pattern) => new RegExp(`^${pattern}$`).test(value),
+  pattern: (value, pattern) => new RegExp(`^(?:${pattern})$`).test(value),
   minlength: (value, minimum) => value.length >= Number(minimum),
   maxlength: (value, maximum) => value.length <= Number(maximum),
   min: (value, minimum) => Number(value) >= Number(minimum),
