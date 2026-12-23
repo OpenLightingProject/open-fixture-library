@@ -2,12 +2,10 @@
   <div class="capability-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       :name="`capability${capability.uuid}-comment`"
       label="Color preset name">
       <PropertyInputText
         v-model="capability.typeData.comment"
-        :formstate="formstate"
         :name="`capability${capability.uuid}-comment`"
         :schema-property="schemaDefinitions.nonEmptyString" />
     </LabeledInput>
@@ -17,7 +15,6 @@
       label="Color hex code(s)">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         property-name="colorsHexString"
         hint="comma-separated list of #rrggbb hex codes" />
     </LabeledInput>
@@ -25,7 +22,6 @@
     <LabeledInput
       v-if="colorPreview !== null"
       key="color-preview"
-      :formstate="formstate"
       :name="`capability${capability.uuid}-colorsHexString`"
       label="Color preview">
       <OflSvg
@@ -38,7 +34,6 @@
     <LabeledInput
       v-if="colorPreviewStart !== null || colorPreviewEnd !== null"
       key="color-preview-start-end"
-      :formstate="formstate"
       :name="`capability${capability.uuid}-colorsHexString`"
       label="Color preview">
       <OflSvg
@@ -55,13 +50,11 @@
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-colorTemperature`"
       label="Color temperature">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         property-name="colorTemperature" />
     </LabeledInput>
 
@@ -84,7 +77,6 @@ export default {
   },
   props: {
     capability: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

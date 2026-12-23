@@ -4,7 +4,6 @@
 
     <div class="wheel-slot-content">
       <LabeledInput
-        :formstate="formstate"
         :custom-validators="{
           'animation-gobo-end-without-start': animationGoboEndAfterStart,
           'must-be-animation-gobo-end': animationGoboEndValid,
@@ -34,7 +33,7 @@
         v-if="slot.type !== ``"
         ref="typeData"
         :wheel-slot="slot"
-        :formstate="formstate" />
+ />
     </div>
   </ConditionalDetails>
 </template>
@@ -78,7 +77,6 @@ export default {
   props: {
     channel: objectProp().required,
     slotNumber: integerProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

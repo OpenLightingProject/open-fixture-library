@@ -1,7 +1,6 @@
 <template>
   <div class="editor-capability-type-data">
     <LabeledInput
-      :formstate="formstate"
       :name="`capability${capability.uuid}-type`"
       :hint="capabilityTypeHint"
       label="Capability type">
@@ -27,7 +26,7 @@
       ref="capabilityTypeData"
       :capability="capability"
       :channel="channel"
-      :formstate="formstate" />
+ />
   </div>
 </template>
 
@@ -129,7 +128,6 @@ export default {
   props: {
     capability: objectProp().required,
     channel: objectProp().required,
-    formstate: objectProp().optional,
     required: booleanProp().withDefault(false),
   },
   data() {

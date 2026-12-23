@@ -2,19 +2,16 @@
   <div class="wheel-slot-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       :name="`wheel-slot${wheelSlot.uuid}-name`"
       label="Color name">
       <PropertyInputText
         v-model="wheelSlot.typeData.name"
-        :formstate="formstate"
         :name="`wheel-slot${wheelSlot.uuid}-name`"
         :schema-property="schemaDefinitions.nonEmptyString" />
     </LabeledInput>
 
     <LabeledInput
       label="Color hex code(s)"
-      :formstate="formstate"
       :name="`wheel-slot${wheelSlot.uuid}-colorsHexString`">
       <PropertyInputText
         v-model="wheelSlot.typeData.colorsHexString"
@@ -35,13 +32,11 @@
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`wheel-slot${wheelSlot.uuid}-colorTemperature`"
       label="Color temperature">
       <PropertyInputEntity
         v-model="wheelSlot.typeData.colorTemperature"
-        :formstate="formstate"
         :name="`wheel-slot${wheelSlot.uuid}-colorTemperature`"
         :schema-property="entitiesSchema.colorTemperature" />
     </LabeledInput>
@@ -65,7 +60,6 @@ export default {
   },
   props: {
     wheelSlot: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

@@ -2,7 +2,6 @@
   <div class="capability-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-slotNumber`"
       label="Slot number"
@@ -10,44 +9,37 @@
       style="display: inline-block; margin-bottom: 12px;">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         property-name="slotNumber" />
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-shakeSpeed`"
       label="Shake speed">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         property-name="shakeSpeed" />
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-shakeAngle`"
       label="Shake angle">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         property-name="shakeAngle" />
     </LabeledInput>
 
     <EditorWheelSlots
       :channel="channel"
       :capability="capability"
-      :formstate="formstate" />
+ />
 
     <LabeledInput
-      :formstate="formstate"
       :name="`capability${capability.uuid}-comment`"
       label="Comment">
       <PropertyInputText
         v-model="capability.typeData.comment"
-        :formstate="formstate"
         :name="`capability${capability.uuid}-comment`"
         :schema-property="schemaDefinitions.nonEmptyString" />
     </LabeledInput>
@@ -73,7 +65,6 @@ export default {
   props: {
     capability: objectProp().required,
     channel: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

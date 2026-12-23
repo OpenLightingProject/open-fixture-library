@@ -1,8 +1,9 @@
 <template>
-  <component
-    :is="validationWrapper"
-    v-if="editorForm || formstate"
-    v-bind="validationWrapperProps"
+  <EditorField
+    :name="name"
+    :value="fieldValue"
+    :rules="fieldRules"
+    :custom="customValidators"
     :tag="multipleInputs ? 'div' : 'label'">
 
     <LabeledValue :name="name">
@@ -54,19 +55,8 @@
 
     </LabeledValue>
 
-  </component>
+  </EditorField>
 
-  <label v-else>
-    <LabeledValue>
-      <template #label>
-        <template v-if="label">{{ label }}</template>
-        <slot name="label" />
-      </template>
-
-      <slot />
-      <div v-if="hint" class="hint">{{ hint }}</div>
-    </LabeledValue>
-  </label>
 </template>
 
 <script>
@@ -90,8 +80,6 @@ export default {
     label: stringProp().optional,
     /** Helper text displayed below the input. */
     hint: stringProp().optional,
-    /** The validation state object from the parent form. */
-    formstate: objectProp().optional, // TODO: make this required
     /** Object containing custom validation functions. */
     customValidators: objectProp().optional,
     /**
@@ -105,83 +93,36 @@ export default {
     fieldRules: arrayProp().withDefault(() => []),
   },
   computed: {
-    validationWrapper() {
-      return this.editorForm ? 'EditorField' : 'Validate';
-    },
-    validationWrapperProps() {
-      if (this.editorForm) {
-        return {
-          name: this.name,
-          value: this.fieldValue,
-          rules: this.fieldRules,
-          custom: this.customValidators,
-        };
+    /**
+     * Retrieves the state of this field from the editor form.
+     * @returns {object} The field state.
+     */
+    fieldState() {
+      const state = this.editorForm?.state;
+      let errorFieldName = this.name;
+      let error = state?.errors[errorFieldName];
+      let isTouched = Boolean(state?.touched[errorFieldName]);
+
+      if (!error && this.name && state) {
+        const subField = state.fields.find((field) => field.name !== this.name
+          && field.name.startsWith(this.name)
+          && state.errors[field.name]
+          && (state.touched[field.name] || state.submitted));
+
+        if (subField) {
+          errorFieldName = subField.name;
+          error = state.errors[errorFieldName];
+          isTouched = Boolean(state.touched[errorFieldName]);
+        }
       }
 
       return {
-        state: this.formstate,
-        custom: this.customValidators,
+        $attrs: state?.ruleAttributes[errorFieldName] ?? {},
+        $error: error ? { [error]: true } : {},
+        $submitted: Boolean(state?.submitted),
+        $touched: isTouched,
+        $valid: !error,
       };
-    },
-    /**
-     * Retrieves the specific state object for this field from the global formstate.
-     * Handles nested fields and prevents access errors if formstate is not yet initialized.
-     * @returns {object|null} The field's state object or null if not found.
-     */
-    fieldState() {
-      if (this.editorForm) {
-        const state = this.editorForm.state;
-        let errorFieldName = this.name;
-        let error = state.errors[errorFieldName];
-        let isTouched = Boolean(state.touched[errorFieldName]);
-
-        if (!error && this.name) {
-          const subField = state.fields.find((field) => field.name !== this.name
-            && field.name.startsWith(this.name)
-            && state.errors[field.name]
-            && (state.touched[field.name] || state.submitted));
-
-          if (subField) {
-            errorFieldName = subField.name;
-            error = state.errors[errorFieldName];
-            isTouched = Boolean(state.touched[errorFieldName]);
-          }
-        }
-
-        return {
-          $attrs: state.ruleAttributes[errorFieldName] ?? {},
-          $error: error ? { [error]: true } : {},
-          $submitted: state.submitted,
-          $touched: isTouched,
-          $valid: !error,
-        };
-      }
-
-      if (!this.formstate) {
-        return null;
-      }
-
-      if (this.formstate.$error[this.name]) {
-        return this.formstate[this.name];
-      }
-
-      const subFieldNames = Object.keys(this.formstate).filter(
-        (subFieldName) => subFieldName.startsWith(this.name),
-      );
-
-      for (const subFieldName of subFieldNames) {
-        if (!this.formstate.$error[subFieldName]) {
-          continue;
-        }
-
-        const fieldState = this.formstate[subFieldName];
-
-        if (fieldState.$touched || fieldState.$submitted) {
-          return fieldState;
-        }
-      }
-
-      return {};
     },
     fieldErrors() {
       return !('$valid' in this.fieldState) || this.fieldState.$valid ? {} : this.fieldState.$error;

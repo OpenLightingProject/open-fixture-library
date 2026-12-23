@@ -3,36 +3,30 @@
   <div class="capability-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-horizontalAngle`"
       label="Horizontal angle">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         :required="isPropertyEmpty(`verticalAngle`)"
         property-name="horizontalAngle" />
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-verticalAngle`"
       label="Vertical angle">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         :required="isPropertyEmpty(`horizontalAngle`)"
         property-name="verticalAngle" />
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       :name="`capability${capability.uuid}-comment`"
       label="Comment">
       <PropertyInputText
         v-model="capability.typeData.comment"
-        :formstate="formstate"
         :name="`capability${capability.uuid}-comment`"
         :schema-property="schemaDefinitions.nonEmptyString" />
     </LabeledInput>
@@ -55,7 +49,6 @@ export default {
   },
   props: {
     capability: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {
