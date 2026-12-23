@@ -15,7 +15,7 @@ const CHECK_RESULTS_PATH = path.join(TMP_DIR, 'external-links-check-results.json
 
 const urlsFile = await readFile(URLS_PATH, 'utf-8');
 const externalUrls = urlsFile.split('\n').filter((line) => line !== '');
-const results = await fetchExternalUrls([...externalUrls]);
+const results = await fetchExternalUrls(externalUrls);
 
 await mkdir(path.dirname(CHECK_RESULTS_PATH), { recursive: true });
 await writeFile(CHECK_RESULTS_PATH, `${JSON.stringify({
