@@ -35,6 +35,7 @@
     "test": "npm run lint && npm run test:fixtures-valid",
     "test:browser": "node tests/with-server.js \"playwright test\"",
     "test:types": "tsc --noEmit",
+    "test:unit": "vitest run tests/dmx-value-scaling.test.js tests/editor-form.test.js",
     "test:dmx-value-scaling": "vitest run tests/dmx-value-scaling.test.js",
     "test:fixtures-valid": "node tests/fixtures-valid.js -a",
     "test:http-status": "node tests/with-server.js \"vitest run tests/http-status.test.js\"",

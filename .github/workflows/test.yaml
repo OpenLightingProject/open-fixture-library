@@ -35,8 +35,8 @@ jobs:
             run: npm run lint:stylelint -- --formatter compact
           - name: Run type check
             run: npm run test:types
-          - name: Run dmx-value-scaling test
-            run: npm run test:dmx-value-scaling
+          - name: Run unit tests
+            run: npm run test:unit
           - name: Run fixtures-valid test
             run: npm run test:fixtures-valid
           - name: Run http-status test
