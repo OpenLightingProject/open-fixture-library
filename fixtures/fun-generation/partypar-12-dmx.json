@@ -1,11 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
   "name": "PartyPar 12 DMX",
-  "categories": ["Color Changer"],
+  "categories": ["Color Changer", "Strobe"],
   "meta": {
     "authors": ["Cinezaster"],
     "createDate": "2026-12-20",
-    "lastModifyDate": "2026-12-21"
+    "lastModifyDate": "2026-12-24"
   },
   "links": {
     "manual": [
@@ -92,13 +92,12 @@
     "Effects": {
       "capabilities": [
         {
-          "dmxRange": [0, 9],
+          "dmxRange": [0, 10],
           "type": "NoFunction",
-          "comment": "Constant colour, set by Red/Green/Blue/Dimmer",
-          "helpWanted": "The manual lists 1-10 for constant colour and 10-13 for colour macro 1. Which one is active at DMX value 10, and what does value 0 do?"
+          "comment": "Constant colour, set by Red/Green/Blue/Dimmer"
         },
         {
-          "dmxRange": [10, 13],
+          "dmxRange": [11, 13],
           "type": "ColorPreset",
           "comment": "Colour macro 1",
           "helpWanted": "Which colour is this?"
