@@ -1,10 +1,14 @@
 <template>
-  <component :is="tag">
+  <component
+    :is="tag"
+    :class="{ 'field-invalid': isInvalid }"
+    @focusout="markTouched()">
     <slot />
   </component>
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useEditorFormField } from '../../utils/editor-form.js';
 
 const properties = defineProps({
@@ -30,10 +34,12 @@ const properties = defineProps({
   },
 });
 
-useEditorFormField({
+const { form, markTouched } = useEditorFormField({
   name: properties.name,
   getValue: () => properties.value,
   getRules: () => properties.rules,
   getEntityData: () => properties.entityData,
 });
+
+const isInvalid = computed(() => Boolean(form?.state.errors[properties.name]));
 </script>

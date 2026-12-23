@@ -1,5 +1,5 @@
 <template>
-  <form novalidate v-bind="$attrs" @submit.prevent="$emit('submit', $event)">
+  <form novalidate v-bind="$attrs" @submit.prevent="onSubmit()">
     <slot />
   </form>
 </template>
@@ -8,7 +8,17 @@
 import { provide } from 'vue';
 import { createEditorForm, EDITOR_FORM_KEY } from '../../utils/editor-form.js';
 
-defineEmits(['submit']);
+const emit = defineEmits(['submit']);
 
-provide(EDITOR_FORM_KEY, createEditorForm());
+const editorForm = createEditorForm();
+provide(EDITOR_FORM_KEY, editorForm);
+
+/** Validates the form and forwards the result. */
+function onSubmit() {
+  emit('submit', editorForm.validateAll());
+}
+
+defineExpose({
+  reset: () => editorForm.reset(),
+});
 </script>
