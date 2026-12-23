@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEditorForm, evaluateField, validateStandardSchema } from '../ui/utils/editor-form.js';
+import { createEditorForm, evaluateField } from '../ui/utils/editor-form.js';
 
 /**
  * Builds a field definition for the evaluator.
@@ -70,27 +70,5 @@ describe('createEditorForm', () => {
     form.markTouched('author');
 
     expect(form.state.touched).toStrictEqual({ author: true });
-  });
-});
-
-describe('validateStandardSchema', () => {
-  const schema = {
-    '~standard': {
-      version: 1,
-      vendor: 'test',
-      validate: (value) => (value === 'ok'
-        ? { value }
-        : { issues: [{ path: ['foo', { key: 0 }], message: 'Bad value' }] }),
-    },
-  };
-
-  it('returns no issues for valid values', async () => {
-    expect(await validateStandardSchema(schema, 'ok')).toStrictEqual([]);
-  });
-
-  it('maps issues to paths and messages', async () => {
-    expect(await validateStandardSchema(schema, 'nope')).toStrictEqual([
-      { path: ['foo', 0], message: 'Bad value' },
-    ]);
   });
 });

@@ -58,25 +58,6 @@ export function evaluateField(field) {
 }
 
 /**
- * Validates a value against a Standard Schema (https://standardschema.dev).
- * @param {object} schema - A schema implementing the `~standard` interface.
- * @param {unknown} value - The value to validate.
- * @returns {Promise<{ path: (string | number)[], message: string }[]>} The issues, empty when valid.
- */
-export async function validateStandardSchema(schema, value) {
-  const result = await schema['~standard'].validate(value);
-
-  if (result.issues) {
-    return result.issues.map((issue) => ({
-      path: issue.path?.map((segment) => (typeof segment === 'object' ? segment.key : segment)) ?? [],
-      message: issue.message,
-    }));
-  }
-
-  return [];
-}
-
-/**
  * Creates the reactive state for one editor form.
  * Fields register themselves; the form validates and tracks errors by field name.
  * @returns {object} The form API.
