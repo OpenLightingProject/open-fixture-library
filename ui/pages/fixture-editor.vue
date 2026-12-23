@@ -13,11 +13,11 @@
 
     <ClientOnly placeholder="Fixture editor is loading...">
 
-      <VueForm
-        :state="formstate"
+      <EditorForm
+        ref="editorForm"
         action="#"
         class="only-js"
-        @submit.prevent="onSubmit()">
+        @submit="onSubmit($event)">
 
         <EditorManufacturer
           :fixture="fixture"
@@ -86,7 +86,7 @@
           <button type="submit" class="save-fixture primary">Create fixture</button>
         </div>
 
-      </VueForm>
+      </EditorForm>
 
       <EditorChannelDialog
         :channel="channel"
@@ -129,11 +129,11 @@ import {
   constants,
   getEmptyChannel,
   getEmptyFixture,
-  getEmptyFormState,
   getEmptyMode,
   scrollToFirstInvalidField,
 } from '../assets/scripts/editor-utilities.js';
 import EditorChannelDialog from '../components/editor/EditorChannelDialog.vue';
+import EditorForm from '../components/editor/EditorForm.vue';
 import EditorChooseChannelEditModeDialog from '../components/editor/EditorChooseChannelEditModeDialog.vue';
 import EditorFixtureInformation from '../components/editor/EditorFixtureInformation.vue';
 import EditorManufacturer from '../components/editor/EditorManufacturer.vue';
@@ -147,6 +147,7 @@ import PropertyInputText from '../components/PropertyInputText.vue';
 
 export default {
   components: {
+    EditorForm,
     EditorChannelDialog,
     EditorChooseChannelEditModeDialog,
     EditorFixtureInformation,
@@ -172,7 +173,6 @@ export default {
   },
   data() {
     return {
-      formstate: getEmptyFormState(),
       readyToAutoSave: false,
       restoredData: undefined,
       fixture: getEmptyFixture(),
@@ -386,9 +386,9 @@ export default {
       localStorage.setItem('prefillGithubUsername', this.githubUsername);
     },
 
-    onSubmit() {
-      if (this.formstate.$invalid) {
-        scrollToFirstInvalidField();
+    onSubmit(valid) {
+      if (!valid) {
+        this.$nextTick(() => scrollToFirstInvalidField());
         return;
       }
 
@@ -418,7 +418,7 @@ export default {
 
       await this.$nextTick();
 
-      this.formstate._reset();
+      this.$refs.editorForm.reset();
       this.$refs.existingManufacturerSelect.focus();
       window.scrollTo(0, 0);
     },

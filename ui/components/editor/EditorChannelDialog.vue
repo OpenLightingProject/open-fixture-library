@@ -8,10 +8,10 @@
     @show="onChannelDialogOpen()"
     @hide="onChannelDialogClose()">
 
-    <VueForm
-      :state="formstate"
+    <EditorForm
+      ref="editorForm"
       action="#"
-      @submit.prevent="onSubmit()">
+      @submit="onSubmit()">
 
       <div v-if="channel.editMode === `add-existing`" class="existing-channel-input-container">
         <LabeledInput
@@ -228,7 +228,7 @@
         <button :disabled="channel.wizard.show" type="submit" class="primary">{{ submitButtonTitle }}</button>
       </div>
 
-    </VueForm>
+    </EditorForm>
 
   </A11yDialog>
 </template>
@@ -315,7 +315,6 @@ import {
   constants,
   getEmptyCapability,
   getEmptyFineChannel,
-  getEmptyFormState,
   getSanitizedChannel,
   isCapabilityChanged,
   isChannelChanged,
@@ -328,10 +327,12 @@ import PropertyInputEntity from '../PropertyInputEntity.vue';
 import PropertyInputSelect from '../PropertyInputSelect.vue';
 import PropertyInputText from '../PropertyInputText.vue';
 import EditorCapability from './EditorCapability.vue';
+import EditorForm from './EditorForm.vue';
 import EditorCapabilityWizard from './EditorCapabilityWizard.vue';
 
 export default {
   components: {
+    EditorForm,
     A11yDialog,
     EditorCapability,
     EditorCapabilityWizard,
@@ -352,7 +353,6 @@ export default {
   },
   data() {
     return {
-      formstate: getEmptyFormState(),
       restored: false,
       channelChanged: false,
       channelProperties,
@@ -685,8 +685,8 @@ export default {
         return;
       }
 
-      if (this.formstate.$invalid) {
-        scrollToFirstInvalidField(this.$el);
+      if (!this.$refs.editorForm.validateAll()) {
+        this.$nextTick(() => scrollToFirstInvalidField(this.$el));
         return;
       }
 
@@ -791,7 +791,7 @@ export default {
       this.$emit('reset-channel');
 
       await this.$nextTick();
-      this.formstate._reset(); // resets validation status
+      this.$refs.editorForm.reset();
     },
 
     /**

@@ -20,5 +20,6 @@ function onSubmit() {
 
 defineExpose({
   reset: () => editorForm.reset(),
+  validateAll: () => editorForm.validateAll(),
 });
 </script>
