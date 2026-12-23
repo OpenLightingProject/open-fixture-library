@@ -4,14 +4,11 @@
   </form>
 </template>
 
-<script>
+<script setup>
 import { provide } from 'vue';
 import { createEditorForm, EDITOR_FORM_KEY } from '../../utils/editor-form.js';
 
-export default {
-  emits: ['submit'],
-  setup() {
-    provide(EDITOR_FORM_KEY, createEditorForm());
-  },
-};
+defineEmits(['submit']);
+
+provide(EDITOR_FORM_KEY, createEditorForm());
 </script>
