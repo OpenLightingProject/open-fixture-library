@@ -94,7 +94,7 @@ const fieldState = computed(() => {
   let error = state?.errors[errorFieldName];
   let isTouched = Boolean(state?.touched[errorFieldName]);
 
-  if (!error && properties.name && state) {
+  if (state && !error && properties.name) {
     const subField = state.fields.find((field) => field.name !== properties.name
       && field.name.startsWith(properties.name)
       && state.errors[field.name]
