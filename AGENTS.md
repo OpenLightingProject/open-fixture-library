@@ -41,11 +41,11 @@ Reusable agent skills live in `.agents/skills/`.
 
 - Split PRs into focused commits: tests first, then the code change, so the progress and diff are easy to follow.
 - Commit documentation changes separately from code changes.
-- Multiple commits per PR are fine - pull requests are squash merged into `master`.
 
 ## Pull requests
 
 - Add the `ai-assisted` label when opening a PR (if you have permission).
+- Multiple commits per PR are fine - pull requests are squash merged into `master`.
 
 ## Common commands
 
