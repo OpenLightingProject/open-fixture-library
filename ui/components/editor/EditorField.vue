@@ -1,7 +1,7 @@
 <template>
   <component
     :is="tag"
-    ref="root"
+    ref="rootElement"
     :class="{ 'field-invalid': isInvalid }"
     @focusout="onFocusOut($event)">
     <slot />
@@ -40,14 +40,14 @@ const properties = defineProps({
   },
 });
 
-const root = ref(null);
+const rootElement = ref(null);
 
 /**
  * Returns the first form control inside the field.
  * @returns {Element | null} The first form control.
  */
 function getControl() {
-  return root.value?.querySelector('input, select, textarea') ?? null;
+  return rootElement.value?.querySelector('input, select, textarea') ?? null;
 }
 
 /**
@@ -125,7 +125,7 @@ function getControlRules() {
  * @returns {object[]} The custom rules from the field's attributes.
  */
 function getAttributeRules() {
-  const elements = [root.value, ...(root.value?.querySelectorAll('*') ?? [])].filter(Boolean);
+  const elements = [rootElement.value, ...(rootElement.value?.querySelectorAll('*') ?? [])].filter(Boolean);
   const names = new Set();
   const rules = [];
 
@@ -209,7 +209,7 @@ watch(
  * @param {FocusEvent} event - The focusout event.
  */
 function onFocusOut(event) {
-  if (event.relatedTarget && root.value?.contains(event.relatedTarget)) {
+  if (event.relatedTarget && rootElement.value?.contains(event.relatedTarget)) {
     return;
   }
 
