@@ -44,8 +44,7 @@
 
     <EditorWheelSlots
       :channel="channel"
-      :capability="capability"
- />
+      :capability="capability" />
 
     <LabeledInput
       :name="`capability${capability.uuid}-comment`"

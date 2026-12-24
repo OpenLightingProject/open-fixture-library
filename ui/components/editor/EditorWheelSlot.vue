@@ -32,8 +32,7 @@
         :is="`WheelSlot${slot.type}`"
         v-if="slot.type !== ``"
         ref="typeData"
-        :wheel-slot="slot"
- />
+        :wheel-slot="slot" />
     </div>
   </ConditionalDetails>
 </template>

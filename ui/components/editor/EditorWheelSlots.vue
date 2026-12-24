@@ -4,8 +4,7 @@
       v-for="slotNumber of slotDetailNumbers"
       :key="slotNumber"
       :channel="channel"
-      :slot-number="slotNumber"
- />
+      :slot-number="slotNumber" />
   </div>
 </template>
 

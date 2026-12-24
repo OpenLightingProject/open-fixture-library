@@ -25,8 +25,7 @@
       v-if="capability.type !== ``"
       ref="capabilityTypeData"
       :capability="capability"
-      :channel="channel"
- />
+      :channel="channel" />
   </div>
 </template>
 
