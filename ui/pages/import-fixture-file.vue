@@ -113,39 +113,123 @@
   </div>
 </template>
 
-<script>
+<script setup>
+import { computed, getCurrentInstance, nextTick, onMounted, ref } from 'vue';
 import { scrollToFirstInvalidField } from '../assets/scripts/editor-utilities.js';
 import EditorFileUpload from '../components/editor/EditorFileUpload.vue';
 import EditorForm from '../components/editor/EditorForm.vue';
 import EditorSubmitDialog from '../components/editor/EditorSubmitDialog.vue';
 import LabeledInput from '../components/LabeledInput.vue';
 
+const instance = getCurrentInstance();
+const plugins = computed(() => instance?.proxy?.plugins ?? { data: {}, importPlugins: [] });
+
+const plugin = ref('');
+const file = ref(undefined);
+const githubComment = ref('');
+const author = ref('');
+const githubUsername = ref('');
+const honeypot = ref('');
+
+const editorForm = ref(null);
+const submitDialog = ref(null);
+
+/**
+ * @param {File} fileObject - A File object from an HTML5 file input.
+ * @returns {Promise<string>} Resolves with the file contents as dataURL string.
+ */
+function getFileDataUrl(fileObject) {
+  return new Promise((resolve, reject) => {
+    const fileReader = new FileReader();
+
+    fileReader.addEventListener('load', () => {
+      resolve(fileReader.result);
+    });
+    fileReader.addEventListener('error', reject);
+    fileReader.addEventListener('abort', reject);
+
+    fileReader.readAsDataURL(fileObject);
+  });
+}
+
+/**
+ * @param {boolean} isValid - Whether the editor form is valid.
+ */
+async function onSubmit(isValid) {
+  if (!isValid) {
+    await nextTick();
+    scrollToFirstInvalidField();
+    return;
+  }
+
+  if (honeypot.value !== '') {
+    alert('Do not fill the "Ignore" fields!');
+    return;
+  }
+
+  try {
+    const fileDataUrl = await getFileDataUrl(file.value);
+    const [, fileContentBase64] = fileDataUrl.match(/base64,(.+)$/);
+
+    submitDialog.value.validate({
+      plugin: plugin.value,
+      fileName: file.value.name,
+      fileContentBase64,
+      author: author.value,
+    });
+  }
+  catch (fileReaderError) {
+    alert('Could not read the file.');
+    console.error('Could not read the file.', fileReaderError);
+  }
+}
+
+/** Resets the import form. */
+async function reset() {
+  file.value = undefined;
+  githubComment.value = '';
+
+  await nextTick();
+  editorForm.value.reset();
+}
+
+/** Applies stored author prefill data. */
+function applyStoredPrefillData() {
+  if (!localStorage) {
+    return;
+  }
+
+  if (author.value === '') {
+    author.value = localStorage.getItem('prefillAuthor') || '';
+  }
+
+  if (githubUsername.value === '') {
+    githubUsername.value = localStorage.getItem('prefillGithubUsername') || '';
+  }
+}
+
+/** Stores author prefill data. */
+function storePrefillData() {
+  localStorage.setItem('prefillAuthor', author.value);
+  localStorage.setItem('prefillGithubUsername', githubUsername.value);
+}
+
+onMounted(() => {
+  applyStoredPrefillData();
+});
+</script>
+
+<script>
 export default {
-  components: {
-    EditorFileUpload,
-    EditorForm,
-    EditorSubmitDialog,
-    LabeledInput,
-  },
   async asyncData({ $axios, error }) {
-    let plugins;
+    let loadedPlugins;
     try {
-      plugins = await $axios.$get('/api/v1/plugins');
+      loadedPlugins = await $axios.$get('/api/v1/plugins');
     }
     catch (requestError) {
       return error(requestError);
     }
-    return { plugins };
-  },
-  data() {
-    return {
-      plugin: '',
-      file: undefined,
-      githubComment: '',
-      author: '',
-      githubUsername: '',
-      honeypot: '',
-    };
+    return { plugins: loadedPlugins };
   },
   head() {
     const title = 'Import fixture';
@@ -159,80 +243,6 @@ export default {
         },
       ],
     };
-  },
-  mounted() {
-    this.applyStoredPrefillData();
-  },
-  methods: {
-    async onSubmit(valid) {
-      if (!valid) {
-        scrollToFirstInvalidField();
-        return;
-      }
-
-      if (this.honeypot !== '') {
-        alert('Do not fill the "Ignore" fields!');
-        return;
-      }
-
-      try {
-        const fileDataUrl = await getFileDataUrl(this.file);
-        const [, fileContentBase64] = fileDataUrl.match(/base64,(.+)$/);
-
-        this.$refs.submitDialog.validate({
-          plugin: this.plugin,
-          fileName: this.file.name,
-          fileContentBase64,
-          author: this.author,
-        });
-      }
-      catch (fileReaderError) {
-        alert('Could not read the file.');
-        console.error('Could not read the file.', fileReaderError);
-      }
-
-      /**
-       * @param {File} file - A File object from an HTML5 file input.
-       * @returns {Promise<string>} Resolves with the file contents as dataURL string.
-       */
-      function getFileDataUrl(file) {
-        return new Promise((resolve, reject) => {
-          const fileReader = new FileReader();
-
-          fileReader.addEventListener('load', () => {
-            resolve(fileReader.result);
-          });
-          fileReader.addEventListener('error', reject);
-          fileReader.addEventListener('abort', reject);
-
-          fileReader.readAsDataURL(file);
-        });
-      }
-    },
-    async reset() {
-      this.file = undefined;
-      this.githubComment = '';
-
-      await this.$nextTick();
-      this.$refs.editorForm.reset();
-    },
-    applyStoredPrefillData() {
-      if (!localStorage) {
-        return;
-      }
-
-      if (this.author === '') {
-        this.author = localStorage.getItem('prefillAuthor') || '';
-      }
-
-      if (this.githubUsername === '') {
-        this.githubUsername = localStorage.getItem('prefillGithubUsername') || '';
-      }
-    },
-    storePrefillData() {
-      localStorage.setItem('prefillAuthor', this.author);
-      localStorage.setItem('prefillGithubUsername', this.githubUsername);
-    },
   },
 };
 </script>
