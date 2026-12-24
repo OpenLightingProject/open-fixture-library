@@ -192,7 +192,7 @@ test('custom validation errors clear when the custom validator becomes valid', a
 
   const nameMessage = page.locator('section.fixture-name .error-message');
   await expect(nameMessage).toBeVisible();
-  await expect(nameMessage).toContainText("Don't include the manufacturer name.");
+  await expect(nameMessage).toContainText('Don\'t include the manufacturer name.');
 
   await name.fill('Other Light');
   await expect(nameMessage).toBeHidden();
