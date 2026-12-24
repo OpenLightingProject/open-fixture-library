@@ -129,17 +129,29 @@ export default {
      */
     fieldState() {
       if (this.editorForm) {
-        const error = this.editorForm.state.errors[this.name];
-        const registeredField = this.editorForm.state.fields.find((field) => field.name === this.name);
-        const ruleAttributes = Object.fromEntries(
-          (registeredField?.getRules() ?? []).map((rule) => [rule.name, rule.params]),
-        );
+        const state = this.editorForm.state;
+        let errorFieldName = this.name;
+        let error = state.errors[errorFieldName];
+        let touched = Boolean(state.touched[errorFieldName]);
+
+        if (!error && this.name) {
+          const subField = state.fields.find((field) => field.name !== this.name
+            && field.name.startsWith(this.name)
+            && state.errors[field.name]
+            && (state.touched[field.name] || state.submitted));
+
+          if (subField) {
+            errorFieldName = subField.name;
+            error = state.errors[errorFieldName];
+            touched = Boolean(state.touched[errorFieldName]);
+          }
+        }
 
         return {
-          $attrs: ruleAttributes,
+          $attrs: state.ruleAttributes[errorFieldName] ?? {},
           $error: error ? { [error]: true } : {},
-          $submitted: this.editorForm.state.submitted,
-          $touched: Boolean(this.editorForm.state.touched[this.name]),
+          $submitted: state.submitted,
+          $touched: touched,
           $valid: !error,
         };
       }
