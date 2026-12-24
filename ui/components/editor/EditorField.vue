@@ -155,7 +155,11 @@ function getRules() {
       : validator),
   }));
 
-  return [...properties.rules, ...getControlRules(), ...getAttributeRules(), ...customRules];
+  const elementRules = Array.isArray(properties.value)
+    ? []
+    : [...getControlRules(), ...getAttributeRules()];
+
+  return [...properties.rules, ...elementRules, ...customRules];
 }
 
 const { form, markTouched } = useEditorFormField({

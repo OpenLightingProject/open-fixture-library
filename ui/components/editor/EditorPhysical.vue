@@ -5,7 +5,9 @@
       :formstate="formstate"
       multiple-inputs
       :name="`${namePrefix}-physical-dimensions`"
-      label="Dimensions">
+      label="Dimensions"
+      :field-value="localPhysical.dimensions"
+      :field-rules="[{ name: 'complete-dimensions' }]">
       <PropertyInputDimensions
         ref="firstInput"
         v-model="localPhysical.dimensions"
