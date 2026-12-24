@@ -60,10 +60,48 @@ describe('evaluateField', () => {
     expect(evaluateField(field('range', [20, 10], [{ name: 'valid-range' }]))).toBe('valid-range');
     expect(evaluateField(field('range', [10, 20], [{ name: 'valid-range' }]))).toBe(true);
     expect(evaluateField(field('range', [10, null], [{ name: 'valid-range' }]))).toBe(true);
+    expect(evaluateField(field('range', ['invalid', 10], [{ name: 'valid-range' }]))).toBe(true);
 
     expect(evaluateField(field('dimensions', null, [{ name: 'complete-dimensions' }]))).toBe(true);
     expect(evaluateField(field('dimensions', [1, null, 3], [{ name: 'complete-dimensions' }]))).toBe('complete-dimensions');
     expect(evaluateField(field('dimensions', [1, 2, 3], [{ name: 'complete-dimensions' }]))).toBe(true);
+  });
+
+  it('validates built-in constraints', () => {
+    expect(evaluateField(field('items', [], [{ name: 'required' }]))).toBe('required');
+    expect(evaluateField(field('items', [1], [{ name: 'required' }]))).toBe(true);
+
+    expect(evaluateField(field('name', 'ab', [{ name: 'minlength', params: 3 }]))).toBe('minlength');
+    expect(evaluateField(field('name', 'abc', [{ name: 'minlength', params: 3 }]))).toBe(true);
+    expect(evaluateField(field('name', 'abcd', [{ name: 'maxlength', params: 3 }]))).toBe('maxlength');
+    expect(evaluateField(field('name', 'abc', [{ name: 'maxlength', params: 3 }]))).toBe(true);
+
+    const fileRule = [{ name: 'max-file-size', params: '50k' }];
+    expect(evaluateField(field('file', { size: 40_000 }, fileRule))).toBe(true);
+    expect(evaluateField(field('file', { size: 60_000 }, fileRule))).toBe('max-file-size');
+  });
+
+  it('validates URLs and email addresses', () => {
+    const urlRules = [{ name: 'url' }];
+    expect(evaluateField(field('url', 'https://example.org', urlRules))).toBe(true);
+    // eslint-disable-next-line sonarjs/no-clear-text-protocols -- HTTP links are valid fixture definitions
+    expect(evaluateField(field('url', 'http://a.bc', urlRules))).toBe(true);
+    expect(evaluateField(field('url', 'ftp://example.org', urlRules))).toBe('url');
+    expect(evaluateField(field('url', 'https://', urlRules))).toBe('url');
+    expect(evaluateField(field('url', '', urlRules))).toBe(true);
+
+    const emailRules = [{ name: 'email' }];
+    expect(evaluateField(field('email', 'user@example.org', emailRules))).toBe(true);
+    expect(evaluateField(field('email', 'not-an-email', emailRules))).toBe('email');
+    expect(evaluateField(field('email', '', emailRules))).toBe(true);
+  });
+
+  it('throws on unknown validation rules', () => {
+    const unknownRule = [{ name: 'unknown-rule' }];
+    expect(() => evaluateField(field('field', 'value', unknownRule))).toThrow('Unknown validation rule "unknown-rule" on field "field"');
+    expect(() => evaluateField(field('empty', '', unknownRule))).toThrow('Unknown validation rule "unknown-rule" on field "empty"');
+
+    expect(evaluateField(field('custom', 'value', [{ name: 'unknown-inline-rule', run: () => false }]))).toBe('unknown-inline-rule');
   });
 });
 
@@ -114,5 +152,63 @@ describe('createEditorForm', () => {
     form.markTouched('author');
 
     expect(form.state.touched).toStrictEqual({ author: true });
+  });
+
+  it('revalidates duplicate fields when one is unregistered', () => {
+    const form = createEditorForm();
+    const unregisterInvalid = form.registerField(field('author', '', [{ name: 'required' }]));
+    const unregisterValid = form.registerField(field('author', 'Tester', [{ name: 'required' }]));
+
+    expect(form.validateField('author')).toBe('required');
+
+    unregisterInvalid();
+
+    expect(form.state.errors).toStrictEqual({});
+    expect(form.state.fields).toHaveLength(1);
+
+    unregisterValid();
+    expect(form.state.fields).toHaveLength(0);
+  });
+
+  it('stores rule attributes for validation messages', () => {
+    const form = createEditorForm();
+    const unregister = form.registerField(field('number', '5', [{ name: 'min', params: '10' }]));
+
+    expect(form.validateField('number')).toBe('min');
+    expect(form.state.ruleAttributes).toStrictEqual({ number: { min: '10' } });
+
+    unregister();
+    expect(form.state.ruleAttributes).toStrictEqual({});
+
+    const resetUnregister = form.registerField(field('number', '5', [{ name: 'min', params: '10' }]));
+    form.validateField('number');
+    form.reset();
+    expect(form.state.ruleAttributes).toStrictEqual({});
+    resetUnregister();
+  });
+
+  it('moves validation state when a field is renamed', () => {
+    const form = createEditorForm();
+    let fieldName = 'old-name';
+    form.registerField({
+      get name() {
+        return fieldName;
+      },
+      getValue: () => '',
+      getRules: () => [{ name: 'required' }],
+    });
+
+    form.validateField(fieldName);
+    form.markTouched(fieldName);
+    expect(form.state.errors).toStrictEqual({ 'old-name': 'required' });
+    expect(form.state.touched).toStrictEqual({ 'old-name': true });
+
+    fieldName = 'new-name';
+    form.renameField('old-name', 'new-name');
+
+    expect(form.state.errors).toStrictEqual({ 'new-name': 'required' });
+    expect(form.state.touched).toStrictEqual({ 'new-name': true });
+    expect(form.state.ruleAttributes['old-name']).toBeUndefined();
+    expect(form.state.ruleAttributes['new-name']).toStrictEqual({ required: undefined });
   });
 });
