@@ -41,7 +41,7 @@ const urlRegExp = /^(http:\/\/|https:\/\/)(.{4,})$/;
 /**
  * Validation rules for the fixture editor forms.
  * Each rule gets the field value and the matching attribute value.
- * @type {Record<string, ValidationRule | undefined>}
+ * @satisfies {Record<string, ValidationRule>}
  */
 export const validationRules = {
   'step'(value, stepValue) {
@@ -130,7 +130,7 @@ function getLength(value) {
 
 /**
  * Validators for the constraints that come from the fixture schema.
- * @type {Record<string, ValidationRule | undefined>}
+ * @satisfies {Record<string, ValidationRule>}
  */
 export const builtInRules = {
   required: (value) => !isEmptyValue(value) && (!Array.isArray(value) || value.length > 0),
@@ -143,3 +143,38 @@ export const builtInRules = {
   min: (value, minimum) => Number(value) >= Number(minimum),
   max: (value, maximum) => Number(value) <= Number(maximum),
 };
+
+/**
+ * Checks whether a rule name refers to a built-in rule.
+ * @param {string} name - The rule name.
+ * @returns {name is keyof typeof builtInRules} Whether the name is a built-in rule.
+ */
+function isBuiltInRuleName(name) {
+  return Object.hasOwn(builtInRules, name);
+}
+
+/**
+ * Checks whether a rule name refers to a custom validation rule.
+ * @param {string} name - The rule name.
+ * @returns {name is keyof typeof validationRules} Whether the name is a custom rule.
+ */
+function isValidationRuleName(name) {
+  return Object.hasOwn(validationRules, name);
+}
+
+/**
+ * Looks up a registered validation rule.
+ * @param {string} name - The rule name.
+ * @returns {ValidationRule | undefined} The rule, if registered.
+ */
+export function getRule(name) {
+  if (isBuiltInRuleName(name)) {
+    return builtInRules[name];
+  }
+
+  if (isValidationRuleName(name)) {
+    return validationRules[name];
+  }
+
+  return undefined;
+}

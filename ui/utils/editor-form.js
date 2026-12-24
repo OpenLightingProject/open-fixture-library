@@ -1,6 +1,6 @@
 // @ts-check
 import { inject, onBeforeUnmount, onMounted, reactive, watch } from 'vue';
-import { builtInRules, isEmptyValue, validationRules } from './validation-rules.js';
+import { getRule, isEmptyValue } from './validation-rules.js';
 
 /** Injection key for the form API provided by EditorForm. */
 export const EDITOR_FORM_KEY = Symbol('editor-form');
@@ -67,7 +67,7 @@ export function evaluateField(field, rules) {
       continue;
     }
 
-    const validator = builtInRules[rule.name] ?? validationRules[rule.name];
+    const validator = getRule(rule.name);
     if (!validator) {
       throw new Error(`Unknown validation rule "${rule.name}" on field "${field.name}"`);
     }
