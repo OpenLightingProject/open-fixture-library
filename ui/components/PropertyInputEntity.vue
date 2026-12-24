@@ -23,6 +23,7 @@
     <select
       ref="select"
       v-model="selectedUnit"
+      :name="`${name}-unit`"
       :required="required"
       :class="{ empty: selectedUnit === `` }"
       @input="unitSelected()"

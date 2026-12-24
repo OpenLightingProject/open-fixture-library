@@ -24,6 +24,8 @@ const properties = defineProps({
 const form = inject(EDITOR_FORM_KEY, null);
 const error = computed(() => form?.state.errors[properties.name]);
 const isShown = computed(() => {
-  return Boolean(error.value) && (properties.show !== '$submitted' || Boolean(form?.state.submitted));
+  return Boolean(error.value)
+    && (Boolean(form?.state.touched[properties.name]) || Boolean(form?.state.submitted))
+    && (properties.show !== '$submitted' || Boolean(form?.state.submitted));
 });
 </script>
