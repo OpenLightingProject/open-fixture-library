@@ -50,19 +50,6 @@ test('selected categories can be reordered by dragging', async ({ page }) => {
   await expect(selectedBadges).toHaveText(['Color Changer', 'Dimmer']);
 });
 
-test('channels can be reordered with the keyboard on the drag handle', async ({ page }) => {
-  await openEditor(page);
-  await fillFixtureBasics(page, 'Drag Fixture');
-  await createIntensityChannel(page);
-  await createIntensityChannel(page);
-
-  const [firstUuid, secondUuid] = await channelOrder(page);
-  await page.locator('ol.mode-channels li').nth(1).locator('.drag-handle').focus();
-  await page.keyboard.press('ArrowUp');
-
-  expect(await channelOrder(page)).toStrictEqual([secondUuid, firstUuid]);
-});
-
 test('reordering channels with the keyboard keeps the focus and scroll position', async ({ page }) => {
   await openEditor(page);
   await fillFixtureBasics(page, 'Drag Fixture');
