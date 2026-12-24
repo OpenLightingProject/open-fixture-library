@@ -58,7 +58,6 @@ export default {
     unit: stringProp().optional,
     required: booleanProp().withDefault(false),
     name: stringProp().required,
-    formstate: objectProp().required,
   },
   emits: {
     'update:model-value': (dimensions) => true,

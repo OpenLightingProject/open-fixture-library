@@ -56,7 +56,6 @@ export default {
     schemaProperty: objectProp().required,
     unit: stringProp().optional,
     required: booleanProp().withDefault(false),
-    formstate: objectProp().required,
   },
   emits: {
     'update:model-value': (range) => true,

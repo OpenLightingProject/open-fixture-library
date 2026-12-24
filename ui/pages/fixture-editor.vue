@@ -21,19 +21,16 @@
 
         <EditorManufacturer
           :fixture="fixture"
-          :formstate="formstate"
           :manufacturers="manufacturers" />
 
         <EditorFixtureInformation
           :fixture="fixture"
-          :formstate="formstate"
           :manufacturers="manufacturers" />
 
         <section class="physical card">
           <h2>Physical data</h2>
           <EditorPhysical
             v-model="fixture.physical"
-            :formstate="formstate"
             name-prefix="fixture" />
         </section>
 
@@ -44,7 +41,6 @@
             :mode="fixture.modes[index]"
             :index="index"
             :fixture="fixture"
-            :formstate="formstate"
             @open-channel-editor="openChannelEditor($event)"
             @remove="fixture.modes.splice(index, 1)" />
 
@@ -56,7 +52,7 @@
         <section class="user card">
           <h2>Author data</h2>
 
-          <LabeledInput :formstate="formstate" name="author" label="Your name">
+          <LabeledInput name="author" label="Your name">
             <PropertyInputText
               v-model="fixture.metaAuthor"
               :schema-property="schemaDefinitions.nonEmptyString"
@@ -66,7 +62,6 @@
           </LabeledInput>
 
           <LabeledInput
-            :formstate="formstate"
             name="github-username"
             label="GitHub username"
             hint="If you want to be mentioned in the pull request.">
@@ -133,9 +128,9 @@ import {
   scrollToFirstInvalidField,
 } from '../assets/scripts/editor-utilities.js';
 import EditorChannelDialog from '../components/editor/EditorChannelDialog.vue';
-import EditorForm from '../components/editor/EditorForm.vue';
 import EditorChooseChannelEditModeDialog from '../components/editor/EditorChooseChannelEditModeDialog.vue';
 import EditorFixtureInformation from '../components/editor/EditorFixtureInformation.vue';
+import EditorForm from '../components/editor/EditorForm.vue';
 import EditorManufacturer from '../components/editor/EditorManufacturer.vue';
 import EditorMode from '../components/editor/EditorMode.vue';
 import EditorPhysical from '../components/editor/EditorPhysical.vue';
@@ -386,9 +381,10 @@ export default {
       localStorage.setItem('prefillGithubUsername', this.githubUsername);
     },
 
-    onSubmit(valid) {
+    async onSubmit(valid) {
       if (!valid) {
-        this.$nextTick(() => scrollToFirstInvalidField());
+        await this.$nextTick();
+        scrollToFirstInvalidField();
         return;
       }
 

@@ -71,7 +71,6 @@ export default {
   props: {
     link: objectProp().required,
     canRemove: booleanProp().required,
-    formstate: objectProp().required,
   },
   emits: {
     'set-type': (type) => true,
