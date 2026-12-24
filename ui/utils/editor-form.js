@@ -1,5 +1,5 @@
 // @ts-check
-import { inject, onBeforeUnmount, onMounted, reactive } from 'vue';
+import { inject, onBeforeUnmount, onMounted, reactive, watch } from 'vue';
 import { builtInRules, isEmptyValue, validationRules } from './validation-rules.js';
 
 /** Injection key for the form API provided by EditorForm. */
@@ -29,6 +29,7 @@ export const EDITOR_FORM_KEY = Symbol('editor-form');
  * @property {EditorField[]} fields - The registered fields.
  * @property {Record<string, string>} errors - The failing rule per field name.
  * @property {Record<string, boolean>} touched - Which fields have been touched.
+ * @property {Record<string, Record<string, unknown>>} ruleAttributes - The rule attributes per field name.
  * @property {boolean} submitted - Whether the form has been submitted.
  */
 
@@ -40,23 +41,26 @@ export const EDITOR_FORM_KEY = Symbol('editor-form');
  * @property {function(): boolean} validateAll - Validates all fields.
  * @property {function(): void} reset - Resets the form state.
  * @property {function(string): void} markTouched - Marks a field as touched.
+ * @property {function(string, string): void} renameField - Moves the state of a field to a new name.
  */
 
 /**
  * Runs a field's validators and returns the first failing rule name.
  * @param {EditorField} field - The registered field.
+ * @param {EditorFieldRule[]} [rules] - The field rules to evaluate instead of fetching them.
  * @returns {string | true} True when valid, otherwise the failing rule name.
  */
-export function evaluateField(field) {
+export function evaluateField(field, rules) {
   const value = field.getValue();
   const entity = field.getEntityData?.();
+  const fieldRules = rules ?? field.getRules();
 
-  for (const rule of field.getRules()) {
-    if (!rule.allowEmpty && rule.name !== 'required' && isEmptyValue(value)) {
-      continue;
-    }
-
+  for (const rule of fieldRules) {
     if (rule.run) {
+      if (!rule.allowEmpty && rule.name !== 'required' && isEmptyValue(value)) {
+        continue;
+      }
+
       if (!rule.run()) {
         return rule.name;
       }
@@ -65,6 +69,10 @@ export function evaluateField(field) {
 
     const validator = builtInRules[rule.name] ?? validationRules[rule.name];
     if (!validator) {
+      throw new Error(`Unknown validation rule "${rule.name}" on field "${field.name}"`);
+    }
+
+    if (!rule.allowEmpty && rule.name !== 'required' && isEmptyValue(value)) {
       continue;
     }
 
@@ -87,6 +95,7 @@ export function createEditorForm() {
     fields: [],
     errors: {},
     touched: {},
+    ruleAttributes: {},
     submitted: false,
   });
 
@@ -101,7 +110,8 @@ export function createEditorForm() {
       return true;
     }
 
-    const result = evaluateField(field);
+    const rules = field.getRules();
+    const result = evaluateField(field, rules);
     const errors = { ...form.errors };
 
     if (result === true) {
@@ -112,6 +122,10 @@ export function createEditorForm() {
     }
 
     form.errors = errors;
+    form.ruleAttributes = {
+      ...form.ruleAttributes,
+      [name]: Object.fromEntries(rules.map((rule) => [rule.name, rule.params])),
+    };
     return result;
   }
 
@@ -144,6 +158,10 @@ export function createEditorForm() {
         const touched = { ...form.touched };
         delete touched[field.name];
         form.touched = touched;
+
+        const ruleAttributes = { ...form.ruleAttributes };
+        delete ruleAttributes[field.name];
+        form.ruleAttributes = ruleAttributes;
       };
     },
 
@@ -163,6 +181,7 @@ export function createEditorForm() {
     reset() {
       form.errors = {};
       form.touched = {};
+      form.ruleAttributes = {};
       form.submitted = false;
     },
 
@@ -172,6 +191,38 @@ export function createEditorForm() {
      */
     markTouched(name) {
       form.touched = { ...form.touched, [name]: true };
+    },
+
+    /**
+     * Moves the state of a field when its name changes.
+     * @param {string} oldName - The previous field name.
+     * @param {string} newName - The new field name.
+     */
+    renameField(oldName, newName) {
+      if (oldName === newName) {
+        return;
+      }
+
+      const errors = { ...form.errors };
+      const hasError = oldName in errors;
+      delete errors[oldName];
+      form.errors = errors;
+
+      const touched = { ...form.touched };
+      const wasTouched = oldName in touched;
+      delete touched[oldName];
+      if (wasTouched && newName) {
+        touched[newName] = true;
+      }
+      form.touched = touched;
+
+      const ruleAttributes = { ...form.ruleAttributes };
+      delete ruleAttributes[oldName];
+      form.ruleAttributes = ruleAttributes;
+
+      if (newName && (hasError || wasTouched || form.submitted)) {
+        validateField(newName);
+      }
     },
   };
 }
@@ -184,10 +235,51 @@ export function useEditorFormField(field) {
   const editorForm = /** @type {EditorFormApi | null} */ (inject(EDITOR_FORM_KEY, null));
   /** @type {(() => void) | undefined} */
   let unregister;
+  let isMounted = false;
+
+  const unregisterField = () => {
+    unregister?.();
+    unregister = undefined;
+  };
 
   // TODO: simplify with VueUse's tryOnMounted/tryOnScopeDispose once on Vue 3.
   onMounted(() => {
-    unregister = editorForm?.registerField(field);
+    isMounted = true;
+    if (editorForm && field.name) {
+      unregister = editorForm.registerField(field);
+    }
+    else if (editorForm) {
+      console.warn('Editor form field is missing a name; it will not be validated.');
+    }
   });
-  onBeforeUnmount(() => unregister?.());
+  onBeforeUnmount(() => {
+    isMounted = false;
+    unregisterField();
+  });
+
+  if (editorForm) {
+    watch(
+      () => field.name,
+      (newName, oldName) => {
+        if (oldName === newName) {
+          return;
+        }
+
+        if (oldName) {
+          editorForm.renameField(oldName, newName);
+        }
+
+        if (!isMounted) {
+          return;
+        }
+
+        if (!newName && unregister) {
+          unregisterField();
+        }
+        else if (newName && !unregister) {
+          unregister = editorForm.registerField(field);
+        }
+      },
+    );
+  }
 }
