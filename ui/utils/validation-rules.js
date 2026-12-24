@@ -1,7 +1,32 @@
+// @ts-check
 /**
  * A validation rule: gets the field value, the rule parameter and extra context.
  * @typedef {function(unknown, unknown, unknown): boolean} ValidationRule
  */
+
+/**
+ * A validation rule component instance.
+ * @typedef {object} EntityComponent
+ * @property {boolean} [hasNumber] - Whether the entity has a numeric input.
+ * @property {string | number | null} [selectedNumber] - The current numeric input value.
+ * @property {boolean} [hasSameUnit] - Whether both entities use the same unit.
+ */
+
+/**
+ * Returns the validated component instance from a validation context.
+ * @param {unknown} context - The validation context.
+ * @returns {EntityComponent} The component instance, if any.
+ */
+function getComponentInstance(context) {
+  if (typeof context !== 'object' || context === null || !('componentInstance' in context)) {
+    return {};
+  }
+
+  const { componentInstance } = context;
+  return typeof componentInstance === 'object' && componentInstance !== null
+    ? /** @type {EntityComponent} */ (componentInstance)
+    : {};
+}
 
 /**
  * Validation rules for the fixture editor forms.
@@ -19,44 +44,46 @@ export const validationRules = {
     return Number(value) < Number(exclusiveMaximum);
   },
   'complete-range'(range) {
-    return range === null || (range[0] !== null && range[1] !== null);
+    return range === null || (Array.isArray(range) && range[0] !== null && range[1] !== null);
   },
   'valid-range'(range) {
-    return (
-      range === null // allowed range
-      || range[0] === null || range[1] === null // let complete-range validator handle this
-      || Number.isNaN(range[0]) || Number.isNaN(range[1]) // let number validator handle this
-      || range[0] <= range[1]
-    );
+    if (!Array.isArray(range) || range[0] === null || range[1] === null) {
+      return true;
+    }
+
+    const start = Number(range[0]);
+    const end = Number(range[1]);
+
+    return Number.isNaN(start) || Number.isNaN(end) || start <= end;
   },
   'categories-not-empty'(categories) {
-    return categories.length > 0;
+    return Array.isArray(categories) && categories.length > 0;
   },
   'complete-dimensions'(dimensions) {
-    return dimensions === null || (dimensions[0] !== null && dimensions[1] !== null && dimensions[2] !== null);
+    return dimensions === null || (Array.isArray(dimensions) && dimensions[0] !== null && dimensions[1] !== null && dimensions[2] !== null);
   },
   'start-with-uppercase-or-number'(value) {
-    return /^[\dA-Z]/.test(value);
+    return typeof value === 'string' && /^[\dA-Z]/.test(value);
   },
   'no-mode-name'(value) {
-    return !/\bmode\b/i.test(value);
+    return typeof value === 'string' && !/\bmode\b/i.test(value);
   },
   'no-fine-channel-name'(value) {
-    return !/\bfine\b|\d+[\s_-]*bit/i.test(value) && !/\bLSB\b|\bMSB\b/.test(value);
+    return typeof value === 'string' && !/\bfine\b|\d+[\s_-]*bit/i.test(value) && !/\bLSB\b|\bMSB\b/.test(value);
   },
-  'entity-complete'(value, attributeValue, vnode) {
-    const component = vnode.componentInstance;
+  'entity-complete'(value, attributeValue, context) {
+    const component = getComponentInstance(context);
 
     return !component.hasNumber || (component.selectedNumber !== '' && component.selectedNumber !== null);
   },
-  'entities-have-same-units'(value, attributeValue, vnode) {
-    return vnode.componentInstance.hasSameUnit;
+  'entities-have-same-units'(value, attributeValue, context) {
+    return getComponentInstance(context).hasSameUnit === true;
   },
   'valid-color-hex-list'(value) {
-    return /^\s*#[\da-f]{6}(?:\s*,\s*#[\da-f]{6})*\s*$/i.test(value);
+    return typeof value === 'string' && /^\s*#[\da-f]{6}(?:\s*,\s*#[\da-f]{6})*\s*$/i.test(value);
   },
   'max-file-size'(file, attributeValue) {
-    if (typeof file === 'object') {
+    if (typeof attributeValue === 'string' && typeof file === 'object' && file !== null && 'size' in file && typeof file.size === 'number') {
       let maxSize = Number.parseInt(attributeValue, 10);
 
       if (attributeValue.includes('M')) {
@@ -79,7 +106,16 @@ export const validationRules = {
  * @returns {boolean} Whether the value is empty.
  */
 export function isEmptyValue(value) {
-  return ['', null, undefined].includes(value);
+  return /** @type {unknown[]} */ (['', null, undefined]).includes(value);
+}
+
+/**
+ * Returns the length of a string or array value for length validators.
+ * @param {unknown} value - The value to check.
+ * @returns {number} The value length or NaN for unsupported values.
+ */
+function getLength(value) {
+  return typeof value === 'string' || Array.isArray(value) ? value.length : NaN;
 }
 
 /**
@@ -89,9 +125,9 @@ export function isEmptyValue(value) {
 export const builtInRules = {
   required: (value) => !isEmptyValue(value) && (!Array.isArray(value) || value.length > 0),
   number: (value) => !Number.isNaN(Number(value)),
-  pattern: (value, pattern) => new RegExp(`^(?:${pattern})$`).test(value),
-  minlength: (value, minimum) => value.length >= Number(minimum),
-  maxlength: (value, maximum) => value.length <= Number(maximum),
+  pattern: (value, pattern) => new RegExp(`^(?:${String(pattern)})$`).test(String(value)),
+  minlength: (value, minimum) => getLength(value) >= Number(minimum),
+  maxlength: (value, maximum) => getLength(value) <= Number(maximum),
   min: (value, minimum) => Number(value) >= Number(minimum),
   max: (value, maximum) => Number(value) <= Number(maximum),
 };
