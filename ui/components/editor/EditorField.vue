@@ -3,13 +3,13 @@
     :is="tag"
     ref="root"
     :class="{ 'field-invalid': isInvalid }"
-    @focusout="onFocusOut()">
+    @focusout="onFocusOut($event)">
     <slot />
   </component>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useEditorFormField } from '../../utils/editor-form.js';
 import { validationRules } from '../../utils/validation-rules.js';
 
@@ -171,10 +171,48 @@ const { form, markTouched } = useEditorFormField({
   getEntityData: () => properties.entityData,
 });
 
+/**
+ * Returns whether the custom validator maps differ.
+ * @param {Record<string, unknown>} current - The current custom validators.
+ * @param {Record<string, unknown>} [previous] - The previous custom validators.
+ * @returns {boolean} Whether the validators changed.
+ */
+function hasCustomValidatorsChanged(current, previous = {}) {
+  const currentKeys = Object.keys(current);
+  const previousKeys = Object.keys(previous);
+
+  return currentKeys.length !== previousKeys.length
+    || currentKeys.some((key) => current[key] !== previous[key]);
+}
+
 const isInvalid = computed(() => Boolean(form?.state.errors[getName()]));
 
-/** Marks the field as touched and validates it when it loses focus. */
-function onFocusOut() {
+watch(
+  () => properties.custom,
+  (newCustom, oldCustom) => {
+    if (!form || !hasCustomValidatorsChanged(newCustom, oldCustom)) {
+      return;
+    }
+
+    const name = getName();
+    if (!form.state.touched[name] && !form.state.submitted && !form.state.errors[name]) {
+      return;
+    }
+
+    form.validateField(name);
+  },
+  { deep: true },
+);
+
+/**
+ * Marks the field as touched and validates it when focus leaves it.
+ * @param {FocusEvent} event - The focusout event.
+ */
+function onFocusOut(event) {
+  if (event.relatedTarget && root.value?.contains(event.relatedTarget)) {
+    return;
+  }
+
   markTouched();
   form?.validateField(getName());
 }
