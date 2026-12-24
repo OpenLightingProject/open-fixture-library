@@ -1,4 +1,4 @@
-import { createIntensityChannel, fillFixtureBasics, openEditor } from '../helpers/editor';
+import { createIntensityChannel, fillFixtureBasics, openEditor, openNewChannel } from '../helpers/editor';
 import { expect, test } from '../helpers/fixtures';
 
 const VALIDATION_TIMEOUT = 20_000;
@@ -57,6 +57,49 @@ test('an incomplete compound field shows its message on blur, before submit', as
   await expect(rangeMessage).toBeVisible();
   await expect(rangeMessage).toContainText('Please fill out both start and end of the range.');
   await expect(page.locator('#submit-dialog')).toBeHidden();
+});
+
+test('an incomplete dimensions field shows its message on blur, before submit', async ({ page }) => {
+  await openEditor(page);
+
+  const width = page.locator('input[name="fixture-physical-dimensions-x"]');
+  await width.scrollIntoViewIfNeeded();
+  await width.fill('10');
+  await page.locator('input[name="fixture-name"]').click();
+
+  const dimensionsMessage = page.locator('section.fixture-physical-dimensions .error-message');
+  await expect(dimensionsMessage).toBeVisible();
+  await expect(dimensionsMessage).toContainText('Please fill out all dimensions.');
+
+  await page.locator('input[name="fixture-physical-dimensions-y"]').fill('20');
+  await page.locator('input[name="fixture-physical-dimensions-z"]').fill('30');
+  await page.locator('input[name="fixture-name"]').click();
+  await expect(dimensionsMessage).toBeHidden();
+});
+
+test('an incomplete capability DMX range shows its message on blur, before submit', async ({ page }) => {
+  await openEditor(page);
+  await openNewChannel(page);
+
+  await page.locator('#channel-dialog input[name$="-dmxRange-start"]').fill('10');
+  await page.locator('#channel-dialog input[name="name"]').click();
+
+  const rangeMessage = page.locator('#channel-dialog details.capability .error-message')
+    .filter({ hasText: 'Please fill out both start and end of the range.' });
+  await expect(rangeMessage).toBeVisible();
+});
+
+test('a reversed capability DMX range shows its message on blur, before submit', async ({ page }) => {
+  await openEditor(page);
+  await openNewChannel(page);
+
+  await page.locator('#channel-dialog input[name$="-dmxRange-start"]').fill('200');
+  await page.locator('#channel-dialog input[name$="-dmxRange-end"]').fill('100');
+  await page.locator('#channel-dialog input[name="name"]').click();
+
+  const rangeMessage = page.locator('#channel-dialog details.capability .error-message')
+    .filter({ hasText: 'The start value of a range must not be greater than its end.' });
+  await expect(rangeMessage).toBeVisible();
 });
 
 test('an invalid optional numeric input reaches server-side validation', async ({ page }) => {
