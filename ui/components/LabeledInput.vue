@@ -132,7 +132,7 @@ export default {
         const state = this.editorForm.state;
         let errorFieldName = this.name;
         let error = state.errors[errorFieldName];
-        let touched = Boolean(state.touched[errorFieldName]);
+        let isTouched = Boolean(state.touched[errorFieldName]);
 
         if (!error && this.name) {
           const subField = state.fields.find((field) => field.name !== this.name
@@ -143,7 +143,7 @@ export default {
           if (subField) {
             errorFieldName = subField.name;
             error = state.errors[errorFieldName];
-            touched = Boolean(state.touched[errorFieldName]);
+            isTouched = Boolean(state.touched[errorFieldName]);
           }
         }
 
@@ -151,7 +151,7 @@ export default {
           $attrs: state.ruleAttributes[errorFieldName] ?? {},
           $error: error ? { [error]: true } : {},
           $submitted: state.submitted,
-          $touched: touched,
+          $touched: isTouched,
           $valid: !error,
         };
       }
