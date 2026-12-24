@@ -52,6 +52,19 @@ describe('evaluateField', () => {
     expect(evaluateField(field('wheel', 1, rules, { hasNumber: true, selectedNumber: '' }))).toBe('entity-complete');
     expect(evaluateField(field('wheel', 1, rules, { hasNumber: true, selectedNumber: '4' }))).toBe(true);
   });
+
+  it('validates compound ranges and dimensions', () => {
+    expect(evaluateField(field('range', null, [{ name: 'complete-range' }]))).toBe(true);
+    expect(evaluateField(field('range', [10, null], [{ name: 'complete-range' }]))).toBe('complete-range');
+    expect(evaluateField(field('range', [10, 20], [{ name: 'complete-range' }]))).toBe(true);
+    expect(evaluateField(field('range', [20, 10], [{ name: 'valid-range' }]))).toBe('valid-range');
+    expect(evaluateField(field('range', [10, 20], [{ name: 'valid-range' }]))).toBe(true);
+    expect(evaluateField(field('range', [10, null], [{ name: 'valid-range' }]))).toBe(true);
+
+    expect(evaluateField(field('dimensions', null, [{ name: 'complete-dimensions' }]))).toBe(true);
+    expect(evaluateField(field('dimensions', [1, null, 3], [{ name: 'complete-dimensions' }]))).toBe('complete-dimensions');
+    expect(evaluateField(field('dimensions', [1, 2, 3], [{ name: 'complete-dimensions' }]))).toBe(true);
+  });
 });
 
 describe('createEditorForm', () => {
