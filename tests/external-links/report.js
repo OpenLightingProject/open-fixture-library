@@ -15,6 +15,12 @@ const RESULTS_PATH = path.join(TMP_DIR, 'external-links-results.json');
 
 const urlsFile = await readFile(URLS_PATH, 'utf-8');
 const checkedUrls = urlsFile.split('\n').filter((line) => line !== '');
+
+if (checkedUrls.length === 0) {
+  console.error(styleText('red', '[FAIL]'), 'No external URLs were collected, not updating the GitHub issue.');
+  process.exit(1);
+}
+
 const report = JSON.parse(await readFile(LYCHEE_REPORT_PATH, 'utf-8'));
 const results = getUrlResultsFromLycheeReport(report, checkedUrls);
 
@@ -43,7 +49,7 @@ function getUrlResultsFromLycheeReport(lycheeReport, externalUrls) {
     failed: true,
   }]));
 
-  for (const mapName of ['success_map', 'error_map', 'timeout_map', 'excluded_map']) {
+  for (const mapName of ['success_map', 'error_map', 'timeout_map', 'excluded_map', 'unsupported_map']) {
     const entriesBySource = Object.values(lycheeReport[mapName] ?? {});
     for (const entries of entriesBySource) {
       for (const { url, status } of entries) {
