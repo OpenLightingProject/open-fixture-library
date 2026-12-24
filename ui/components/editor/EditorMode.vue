@@ -71,50 +71,56 @@
       tag="div"
       class="mode-channels">
       <input v-model="mode.channels" :name="`mode-${index}-channels`" type="hidden">
-      <Draggable :list="mode.channels" v-bind="dragOptions">
-        <TransitionGroup class="mode-channels" tag="ol">
-          <li
-            v-for="(channelUuid, channelIndex) of mode.channels"
-            :key="channelUuid"
-            :value="channelIndex + 1"
-            :data-channel-uuid="channelUuid">
+      <!-- Vue 2 matches event names case-sensitively; TODO: remove after the Vue 3 upgrade -->
+      <!-- eslint-disable vue/v-on-event-hyphenation -->
+      <VueDraggable
+        :model-value="mode.channels"
+        v-bind="dragOptions"
+        tag="ol"
+        class="mode-channels"
+        @update:modelValue="mode.channels = $event">
+        <li
+          v-for="(channelUuid, channelIndex) of mode.channels"
+          :key="channelUuid"
+          :value="channelIndex + 1"
+          :data-channel-uuid="channelUuid">
 
-            <span class="channel-name">{{ getChannelName(channelUuid) }}</span>
+          <span class="channel-name">{{ getChannelName(channelUuid) }}</span>
 
-            <code v-if="!isChannelNameUnique(channelUuid)" class="channel-uuid"> {{ channelUuid }}</code>
+          <code v-if="!isChannelNameUnique(channelUuid)" class="channel-uuid"> {{ channelUuid }}</code>
 
-            <span class="channel-buttons">
-              <button
-                type="button"
-                title="Drag or press ↓↑ to change channel order"
-                class="drag-handle icon-button"
-                @keyup.up.prevent="moveChannel(channelUuid, -1)"
-                @keyup.down.prevent="moveChannel(channelUuid, 1)"
-                @click.prevent>
-                <OflSvg name="move" />
-              </button>
+          <span class="channel-buttons">
+            <button
+              type="button"
+              title="Drag or press ↓↑ to change channel order"
+              class="drag-handle icon-button"
+              @keyup.up.prevent="moveChannel(channelUuid, -1)"
+              @keyup.down.prevent="moveChannel(channelUuid, 1)"
+              @click.prevent>
+              <OflSvg name="move" />
+            </button>
 
-              <button
-                v-if="!isFineChannel(channelUuid)"
-                type="button"
-                class="icon-button"
-                title="Edit channel"
-                @click.prevent="editChannel(channelUuid)">
-                <OflSvg name="pencil" />
-              </button>
+            <button
+              v-if="!isFineChannel(channelUuid)"
+              type="button"
+              class="icon-button"
+              title="Edit channel"
+              @click.prevent="editChannel(channelUuid)">
+              <OflSvg name="pencil" />
+            </button>
 
-              <button
-                type="button"
-                class="icon-button"
-                title="Remove channel"
-                @click.prevent="removeChannel(channelUuid)">
-                <OflSvg name="close" />
-              </button>
-            </span>
+            <button
+              type="button"
+              class="icon-button"
+              title="Remove channel"
+              @click.prevent="removeChannel(channelUuid)">
+              <OflSvg name="close" />
+            </button>
+          </span>
 
-          </li>
-        </TransitionGroup>
-      </Draggable>
+        </li>
+      </VueDraggable>
+      <!-- eslint-enable vue/v-on-event-hyphenation -->
       <FieldMessages
         :state="formstate"
         :name="`mode-${index}-channels`"
@@ -198,8 +204,8 @@
 </style>
 
 <script>
+import { VueDraggable } from 'vue-draggable-plus';
 import { numberProp, objectProp } from 'vue-ts-types';
-import Draggable from 'vuedraggable';
 import { modeProperties, schemaDefinitions } from '../../../lib/schema-properties.js';
 import { constants } from '../../assets/scripts/editor-utilities.js';
 import LabeledInput from '../LabeledInput.vue';
@@ -209,7 +215,7 @@ import EditorPhysical from './EditorPhysical.vue';
 
 export default {
   components: {
-    Draggable,
+    VueDraggable,
     EditorPhysical,
     LabeledInput,
     PropertyInputNumber,
