@@ -1,0 +1,101 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "150W Ferris Wheel Retro LED Effect Light",
+  "categories": ["Effect"],
+  "meta": {
+    "authors": ["WUYE Team"],
+    "createDate": "2026-12-04",
+    "lastModifyDate": "2026-12-04"
+  },
+  "comment": "10CH fixture profile compiled from the official WUYESTAGE 150W Ferris Wheel Retro LED Effect Light DMX channel chart.",
+  "links": {
+    "productPage": [
+      "https://wuyestage.com/150w-ferris-wheel-retro-led-effect-light/"
+    ]
+  },
+  "physical": {
+    "power": 150
+  },
+  "availableChannels": {
+    "Pan": {
+      "capability": {
+        "type": "Pan",
+        "angleStart": "0%",
+        "angleEnd": "100%"
+      }
+    },
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Shutter": {
+      "capability": {
+        "type": "ShutterStrobe",
+        "shutterEffect": "Strobe"
+      }
+    },
+    "Color FX 1": {
+      "capability": {
+        "type": "Effect",
+        "effectName": "Color FX 1"
+      }
+    },
+    "Color FX 2": {
+      "capability": {
+        "type": "Effect",
+        "effectName": "Color FX 2"
+      }
+    },
+    "Effect Speed": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    },
+    "Strobe Effect": {
+      "capability": {
+        "type": "Effect",
+        "effectName": "Strobe Effect"
+      }
+    },
+    "Strobe Effect Speed": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    },
+    "Retro Strobe": {
+      "capability": {
+        "type": "Effect",
+        "effectName": "Retro Strobe"
+      }
+    },
+    "Macro / Reset": {
+      "capability": {
+        "type": "Effect",
+        "effectName": "Macro / Reset"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "10CH",
+      "shortName": "10ch",
+      "channels": [
+        "Pan",
+        "Dimmer",
+        "Shutter",
+        "Color FX 1",
+        "Color FX 2",
+        "Effect Speed",
+        "Strobe Effect",
+        "Strobe Effect Speed",
+        "Retro Strobe",
+        "Macro / Reset"
+      ]
+    }
+  ]
+}
