@@ -29,9 +29,19 @@ function getComponentInstance(context) {
 }
 
 /**
+ * Email validation regex from Angular, matching vue-form's validator.
+ */
+const emailRegExp = /^[a-z0-9!#$%&'*+/=?^_`{|}~.-]+@[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$/i;
+
+/**
+ * URL validation regex matching vue-form's validator.
+ */
+const urlRegExp = /^(http:\/\/|https:\/\/)(.{4,})$/;
+
+/**
  * Validation rules for the fixture editor forms.
  * Each rule gets the field value and the matching attribute value.
- * @type {Record<string, ValidationRule>}
+ * @type {Record<string, ValidationRule | undefined>}
  */
 export const validationRules = {
   'step'(value, stepValue) {
@@ -120,11 +130,13 @@ function getLength(value) {
 
 /**
  * Validators for the constraints that come from the fixture schema.
- * @type {Record<string, ValidationRule>}
+ * @type {Record<string, ValidationRule | undefined>}
  */
 export const builtInRules = {
   required: (value) => !isEmptyValue(value) && (!Array.isArray(value) || value.length > 0),
   number: (value) => !Number.isNaN(Number(value)),
+  email: (value) => typeof value === 'string' && emailRegExp.test(value),
+  url: (value) => typeof value === 'string' && urlRegExp.test(value),
   pattern: (value, pattern) => new RegExp(`^(?:${String(pattern)})$`).test(String(value)),
   minlength: (value, minimum) => getLength(value) >= Number(minimum),
   maxlength: (value, maximum) => getLength(value) <= Number(maximum),
