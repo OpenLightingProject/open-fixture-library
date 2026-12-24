@@ -283,8 +283,8 @@ export default {
   },
   computed: {
     fixtureEditor() {
-      const vueForm = this.$parent.$parent;
-      return vueForm.$parent;
+      const editorForm = this.$parent.$parent;
+      return editorForm.$parent;
     },
     channelListNotEmpty() {
       return this.mode.channels.length > 0;

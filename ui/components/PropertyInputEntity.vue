@@ -197,7 +197,7 @@ export default {
     },
 
     /**
-     * Used by vue-form's `entities-have-same-units` validation rule.
+     * Used by the `entities-have-same-units` validation rule.
      * @public
      * @returns {boolean} True if this and the associated entity have the same unit.
      */
