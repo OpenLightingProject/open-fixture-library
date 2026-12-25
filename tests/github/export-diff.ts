@@ -2,15 +2,23 @@
 
 import '../../lib/load-env-file.js';
 import diffPluginOutputs from '../../lib/diff-plugin-outputs.js';
+import type { PluginDiffOutput } from '../../lib/diff-plugin-outputs.js';
 import importJson from '../../lib/import-json.js';
 import * as pullRequest from './pull-request.js';
+import type { ChangedComponents } from './pull-request.js';
 
-/**
- * @typedef {object} Task
- * @property {string} manufacturerFixture The combined manufacturer / fixture key.
- * @property {string} currentPluginKey The plugin key in the current repo version.
- * @property {string} comparePluginKey The plugin key that should be compared against.
- */
+interface Task {
+  manufacturerFixture: string;
+  currentPluginKey: string;
+  comparePluginKey: string;
+}
+
+interface ChangeFlags {
+  hasRemoved: boolean;
+  hasAdded: boolean;
+  hasChanged: boolean;
+  nothingChanged: boolean;
+}
 
 /**
  * @returns {Promise<number>} The process exit code.
@@ -66,14 +74,14 @@ async function main() {
 process.exitCode = await main();
 
 /**
- * @param {object} changedComponents - The PR's changed OFL components.
- * @returns {Promise<Task[]>} A Promise that resolves to an array of diff tasks to perform.
+ * @param changedComponents - The PR's changed OFL components.
+ * @returns A Promise that resolves to an array of diff tasks to perform.
  */
-async function getDiffTasks(changedComponents) {
-  const testFixtures = await importJson('../test-fixtures.json', import.meta.url);
+async function getDiffTasks(changedComponents: ChangedComponents): Promise<Task[]> {
+  const testFixtures = await importJson('../test-fixtures.json', import.meta.url) as { man: string; key: string }[];
   const testFixtureKeys = testFixtures.map((fixture) => `${fixture.man}/${fixture.key}`);
 
-  const plugins = await importJson('../../plugins/plugins.json', import.meta.url);
+  const plugins = await importJson('../../plugins/plugins.json', import.meta.url) as { exportPlugins: string[] };
   const usablePlugins = plugins.exportPlugins.filter(
     // don't diff new plugins and the ofl plugin (which essentially exports the source files)
     (pluginKey) => !changedComponents.added.exports.includes(pluginKey) && pluginKey !== 'ofl',
@@ -104,9 +112,9 @@ async function getDiffTasks(changedComponents) {
     });
 
   /**
-   * @returns {Task[]} What export diff tasks have to be done due to changes in the model. May be empty.
+   * @returns What export diff tasks have to be done due to changes in the model. May be empty.
    */
-  function getTasksForModel() {
+  function getTasksForModel(): Task[] {
     const tasks = [];
 
     if (
@@ -127,9 +135,9 @@ async function getDiffTasks(changedComponents) {
   }
 
   /**
-   * @returns {Promise<Task[]>} A Promise that resolves to what export diff tasks have to be done due to changes in plugins. May be empty.
+   * @returns A Promise that resolves to what export diff tasks have to be done due to changes in plugins. May be empty.
    */
-  async function getTasksForPlugins() {
+  async function getTasksForPlugins(): Promise<Task[]> {
     const tasks = [];
 
     const changedPlugins = changedComponents.modified.exports;
@@ -144,7 +152,7 @@ async function getDiffTasks(changedComponents) {
     const addedPlugins = changedComponents.added.exports;
     const removedPlugins = changedComponents.removed.exports;
     for (const addedPlugin of addedPlugins) {
-      const pluginData = await importJson(`../../plugins/${addedPlugin}/plugin.json`, import.meta.url);
+      const pluginData = await importJson(`../../plugins/${addedPlugin}/plugin.json`, import.meta.url) as { previousVersions?: Record<string, string> };
 
       if (!pluginData.previousVersions) {
         continue;
@@ -152,6 +160,9 @@ async function getDiffTasks(changedComponents) {
 
       const previousVersions = Object.keys(pluginData.previousVersions);
       const lastVersion = previousVersions.at(-1);
+      if (lastVersion === undefined) {
+        continue;
+      }
 
       if (removedPlugins.includes(lastVersion) || (plugins.exportPlugins.includes(lastVersion) && !addedPlugins.includes(lastVersion))) {
         tasks.push(...usableTestFixtures.map((manufacturerFixture) => ({
@@ -166,9 +177,9 @@ async function getDiffTasks(changedComponents) {
   }
 
   /**
-   * @returns {Task[]} What export diff tasks have to be done due to changes in fixtures. May be empty.
+   * @returns What export diff tasks have to be done due to changes in fixtures. May be empty.
    */
-  function getTasksForFixtures() {
+  function getTasksForFixtures(): Task[] {
     const tasks = [];
 
     for (const [manufacturerKey, fixtureKey] of changedComponents.modified.fixtures) {
@@ -184,11 +195,11 @@ async function getDiffTasks(changedComponents) {
 }
 
 /**
- * @param {Task} task - The export diff task to fulfill.
- * @returns {Promise<string[]>} An array of message lines.
+ * @param task - The export diff task to fulfill.
+ * @returns An array of message lines.
  */
-async function performTask(task) {
-  const output = await diffPluginOutputs(task.currentPluginKey, task.comparePluginKey, process.env.GITHUB_PR_BASE_REF, [task.manufacturerFixture]);
+async function performTask(task: Task): Promise<string[]> {
+  const output = await diffPluginOutputs(task.currentPluginKey, task.comparePluginKey, process.env.GITHUB_PR_BASE_REF ?? '', [task.manufacturerFixture]);
   const changeFlags = getChangeFlags(output);
   const emoji = getEmoji(changeFlags);
 
@@ -223,7 +234,7 @@ async function performTask(task) {
       );
     }
 
-    for (const [file, value] of Object.entries(output.changedFiles)) {
+    for (const [file, value] of Object.entries(output.changedFiles as Record<string, string>)) {
       lines.push(
         '<details>',
         `<summary><strong>Changed outputted file <code>${file}</code></strong></summary>`,
@@ -244,18 +255,10 @@ async function performTask(task) {
 }
 
 /**
- * @typedef {object} ChangeFlags
- * @property {boolean} hasRemoved Whether any files were removed.
- * @property {boolean} hasAdded Whether any files were added.
- * @property {boolean} hasChanged Whether any files were changed.
- * @property {boolean} nothingChanged Whether changed at all.
+ * @param diffOutput - Output object from {@link diffPluginOutputs}.
+ * @returns Object with change flags.
  */
-
-/**
- * @param {object} diffOutput - Output object from {@link diffPluginOutputs}.
- * @returns {ChangeFlags} Object with change flags.
- */
-function getChangeFlags(diffOutput) {
+function getChangeFlags(diffOutput: PluginDiffOutput): ChangeFlags {
   const hasRemoved = diffOutput.removedFiles.length > 0;
   const hasAdded = diffOutput.addedFiles.length > 0;
   const hasChanged = Object.keys(diffOutput.changedFiles).length > 0;
@@ -269,10 +272,10 @@ function getChangeFlags(diffOutput) {
 }
 
 /**
- * @param {ChangeFlags} changeFlags - Object with flags that tell what changed.
- * @returns {string} String containing a GitHub emoji depicting the changes.
+ * @param changeFlags - Object with flags that tell what changed.
+ * @returns String containing a GitHub emoji depicting the changes.
  */
-function getEmoji(changeFlags) {
+function getEmoji(changeFlags: ChangeFlags): string {
   if (changeFlags.nothingChanged) {
     return '💤';
   }

@@ -103,7 +103,7 @@ jobs:
         run: npm run build
       - parallel:
           - name: Run export-diff test
-            run: node tests/github/export-diff.js
+            run: node tests/github/export-diff.ts
           - name: Run exports-valid test
             run: node tests/github/exports-valid.ts
           - name: Run schema-version-reminder
