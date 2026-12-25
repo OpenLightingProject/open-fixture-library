@@ -10,42 +10,42 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { styleText } from 'util';
 import importJson from '../lib/import-json.js';
+import type Fixture from '../lib/model/Fixture.js';
 import { fixtureFromRepository } from '../lib/model.js';
+
+interface FixtureFeature {
+  id: string;
+  name: string;
+  description?: string;
+  hasFeature: (fixture: Fixture) => boolean | Promise<boolean>;
+}
+
+interface FixtureFeatureResult {
+  man: string;
+  key: string;
+  name: string;
+  features: string[];
+}
 
 const fixtureFeaturesDirectoryUrl = new URL('../lib/fixture-features/', import.meta.url);
 const jsonPath = fileURLToPath(new URL('../tests/test-fixtures.json', import.meta.url));
 const markdownPath = fileURLToPath(new URL('../tests/test-fixtures.md', import.meta.url));
 
-/**
- * @typedef {object} FixtureFeature
- * @property {string | undefined} id The fixture feature's ID
- * @property {string} name A short name of the fixture feature.
- * @property {string} description A longer description of the fixture feature.
- * @property {(fixture: Fixture) => boolean | Promise<boolean>} hasFeature A function that returns whether a given fixture supports this feature.
- */
-
-/**
- * @typedef {object} FixtureFeatureResult
- * @property {string} man The fixture manufacturer's name.
- * @property {string} key The combined manufacturer/fixture key.
- * @property {string} name The fixture name.
- * @property {string[]} features The IDs of all fixture features that the fixture supports.
- */
-
-const register = await importJson('../fixtures/register.json', import.meta.url);
+const register = await importJson('../fixtures/register.json', import.meta.url) as { filesystem: Record<string, unknown> };
 
 const allFixtureFeatures = await getFixtureFeatures();
-const featuresUsed = Object.fromEntries(allFixtureFeatures.map((feature) => [feature.id, 0]));// check which features each fixture supports
+const featuresUsed: Record<string, number> = Object.fromEntries(
+  allFixtureFeatures.map((feature) => [feature.id, 0]),
+);
 
-/** @type {FixtureFeatureResult[]} */
-let fixtureFeatureResults = [];
+let fixtureFeatureResults: FixtureFeatureResult[] = [];
 
 for (const manufacturerFixture of Object.keys(register.filesystem)) {
   const [manufacturerKey, fixtureKey] = manufacturerFixture.split('/', 2);
 
   // pre-process data
   const fixture = await fixtureFromRepository(manufacturerKey, fixtureKey);
-  const fixtureResult = {
+  const fixtureResult: FixtureFeatureResult = {
     man: manufacturerKey,
     key: fixtureKey,
     name: fixture.name,
@@ -60,10 +60,10 @@ for (const manufacturerFixture of Object.keys(register.filesystem)) {
 
 /**
  * Adds the IDs of all fixture features that the given fixture supports to the result.
- * @param {object} fixture - The fixture to check.
- * @param {FixtureFeatureResult} fixtureResult - The result object to add matching feature IDs to.
+ * @param fixture - The fixture to check.
+ * @param fixtureResult - The result object to add matching feature IDs to.
  */
-async function addMatchingFeatures(fixture, fixtureResult) {
+async function addMatchingFeatures(fixture: Fixture, fixtureResult: FixtureFeatureResult): Promise<void> {
   for (const fixtureFeature of allFixtureFeatures) {
     if (!await fixtureFeature.hasFeature(fixture)) {
       continue;
@@ -119,10 +119,10 @@ catch (error) {
 }
 
 /**
- * @returns {Promise<FixtureFeature[]>} A Promise that resolves to an array of all defined fixture features.
+ * @returns A Promise that resolves to an array of all defined fixture features.
  */
-async function getFixtureFeatures() {
-  const fixtureFeatures = [];
+async function getFixtureFeatures(): Promise<FixtureFeature[]> {
+  const fixtureFeatures: FixtureFeature[] = [];
 
   const fixtureFeatureFileNames = await readdir(fixtureFeaturesDirectoryUrl);
   for (const fileName of fixtureFeatureFileNames) {
@@ -132,24 +132,29 @@ async function getFixtureFeatures() {
 
     // module exports array of fix features
     const fixtureFeatureFileUrl = new URL(fileName, fixtureFeaturesDirectoryUrl);
-    const { default: fixtureFeatureFile } = await import(fixtureFeatureFileUrl);
+    const { default: fixtureFeatureFile } = await import(fixtureFeatureFileUrl.href) as {
+      default: (Omit<FixtureFeature, 'id'> & { id?: string })[];
+    };
 
     for (const [index, fixtureFeature] of fixtureFeatureFile.entries()) {
       // default id
-      if (!('id' in fixtureFeature)) {
-        fixtureFeature.id = path.basename(fileName, '.js');
-        if (fixtureFeatureFile.length > 1) {
-          fixtureFeature.id += `-${index}`;
-        }
+      let defaultId = path.basename(fileName, '.js');
+      if (fixtureFeatureFile.length > 1) {
+        defaultId += `-${index}`;
       }
+
+      const feature: FixtureFeature = {
+        ...fixtureFeature,
+        id: fixtureFeature.id ?? defaultId,
+      };
 
       // check uniqueness of id
-      const isDuplicateFeatureId = fixtureFeatures.some((feature) => feature.id === fixtureFeature.id);
+      const isDuplicateFeatureId = fixtureFeatures.some((existingFeature) => existingFeature.id === feature.id);
       if (isDuplicateFeatureId) {
-        throw new Error(`Fixture feature id '${fixtureFeature.id}' is used multiple times.`);
+        throw new Error(`Fixture feature id '${feature.id}' is used multiple times.`);
       }
 
-      fixtureFeatures.push(fixtureFeature);
+      fixtureFeatures.push(feature);
     }
   }
 
@@ -158,18 +163,18 @@ async function getFixtureFeatures() {
 
 /**
  * Generates a markdown table presenting the test fixtures and all fix features.
- * @param {FixtureFeatureResult[]} fixtures - The fixture feature results.
- * @param {FixtureFeature[]} fixtureFeatures - All fixture features.
- * @returns {Promise<string>} A Promise that resolves to the markdown code to be used in a markdown file.
+ * @param fixtures - The fixture feature results.
+ * @param fixtureFeatures - All fixture features.
+ * @returns A Promise that resolves to the markdown code to be used in a markdown file.
  */
-async function getMarkdownCode(fixtures, fixtureFeatures) {
-  const manufacturers = await importJson('../fixtures/manufacturers.json', import.meta.url);
+async function getMarkdownCode(fixtures: FixtureFeatureResult[], fixtureFeatures: FixtureFeature[]): Promise<string> {
+  const manufacturers = await importJson('../fixtures/manufacturers.json', import.meta.url) as Record<string, { name: string }>;
 
   const mdLines = [
     '# Test fixtures',
     '',
     'See the [fixture feature documentation](../docs/fixture-features.md). This file is automatically',
-    'generated by [`cli/build-test-fixtures.js`](../cli/build-test-fixtures.js).',
+    'generated by [`cli/build-test-fixtures.ts`](../cli/build-test-fixtures.ts).',
     '',
     ...fixtures.map(
       (fixture, index) => `${index + 1}. [*${manufacturers[fixture.man].name}* ${fixture.name}](../fixtures/${fixture.man}/${fixture.key}.json)`,
