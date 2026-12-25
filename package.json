@@ -42,7 +42,7 @@
     "test:external-links:collect": "node tests/with-server.js \"node tests/external-links/collect.js\"",
     "test:external-links:check": "node --tls-min-v1.0 tests/external-links/check.js",
     "test:external-links:report": "node tests/external-links/report.js",
-    "test:built-files-committed": "node tests/built-files-committed.js"
+    "test:built-files-committed": "node tests/built-files-committed.ts"
   },
   "dependencies": {
     "@embetty/server": "^4.1.0",
