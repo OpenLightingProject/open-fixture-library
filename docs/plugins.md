@@ -10,8 +10,8 @@ You can try plugins from the command line:
 
 ```bash
 # Import
-node cli/import-fixture.js -p <plugin> <filename>
-node cli/import-fixture.js -h # Help message
+node cli/import-fixture.ts -p <plugin> <filename>
+node cli/import-fixture.ts -h # Help message
 
 # Export
 node cli/export-fixture.ts -p <plugin> <fixture> [<more fixtures>]

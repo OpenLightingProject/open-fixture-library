@@ -5,37 +5,52 @@ import minimist from 'minimist';
 import createPullRequest from '../lib/create-github-pr.js';
 import fixtureJsonStringify from '../lib/fixture-json-stringify.js';
 import importJson from '../lib/import-json.js';
+import type { FixtureCreateResult } from '../lib/types.js';
 import { checkFixture } from '../tests/fixture-valid.js';
-/** @import { FixtureCreateResult } from '../lib/types.js' */
 
-const cliArguments = minimist(process.argv.slice(2), {
+interface ImportPlugin {
+  importFixtures: (buffer: Buffer, filename: string, authorName: string) => Promise<{
+    manufacturers: FixtureCreateResult['manufacturers'];
+    fixtures: FixtureCreateResult['fixtures'];
+    warnings: FixtureCreateResult['warnings'];
+  }>;
+}
+
+const rawArguments = minimist(process.argv.slice(2), {
   string: ['p', 'a'],
-  boolean: 'c',
+  boolean: ['c'],
   alias: {
     a: 'author-name',
     p: 'plugin',
     c: 'create-pull-request',
   },
 });
+const cliArguments = {
+  plugin: rawArguments.plugin as string | undefined,
+  authorName: rawArguments['author-name'] as string | undefined,
+  createPullRequest: rawArguments['create-pull-request'] as boolean | undefined,
+  filenames: rawArguments._,
+};
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns The process exit code.
  */
-async function main() {
+async function main(): Promise<number> {
   if (!await checkCliArguments()) {
     return 1;
   }
 
-  const filename = cliArguments._[0];
+  const filename = cliArguments.filenames[0];
+  const pluginKey = cliArguments.plugin ?? '';
+  const authorName = cliArguments.authorName ?? '';
 
   try {
     const buffer = await readFile(filename);
 
-    const plugin = await import(`../plugins/${cliArguments.plugin}/import.js`);
-    const { manufacturers, fixtures, warnings } = await plugin.importFixtures(buffer, filename, cliArguments['author-name']);
+    const plugin = await import(`../plugins/${pluginKey}/import.js`) as ImportPlugin;
+    const { manufacturers, fixtures, warnings } = await plugin.importFixtures(buffer, filename, authorName);
 
-    /** @type {FixtureCreateResult} */
-    const result = {
+    const result: FixtureCreateResult = {
       manufacturers,
       fixtures,
       warnings,
@@ -51,14 +66,14 @@ async function main() {
       result.errors[key] = checkResult.errors;
     }
 
-    if (cliArguments['create-pull-request']) {
+    if (cliArguments.createPullRequest) {
       try {
         const pullRequestUrl = await createPullRequest(result);
         console.log(`URL: ${pullRequestUrl}`);
       }
       catch (error) {
         console.log(fixtureJsonStringify(result));
-        console.error(`Error creating pull request: ${error.message}`);
+        console.error(`Error creating pull request: ${error instanceof Error ? error.message : String(error)}`);
       }
     }
     else {
@@ -78,12 +93,17 @@ process.exitCode = await main();
 
 /**
  * Checks the command line interface arguments parsed by minimist.
- * @returns {Promise<boolean>} Whether the arguments are valid.
+ * @returns Whether the arguments are valid.
  */
-async function checkCliArguments() {
-  const plugins = await importJson('../plugins/plugins.json', import.meta.url);
+async function checkCliArguments(): Promise<boolean> {
+  const plugins = await importJson('../plugins/plugins.json', import.meta.url) as { importPlugins: string[] };
 
-  if (cliArguments._.length === 1 && plugins.importPlugins.includes(cliArguments.plugin) && cliArguments['author-name']) {
+  if (
+    cliArguments.filenames.length === 1
+    && cliArguments.plugin !== undefined
+    && plugins.importPlugins.includes(cliArguments.plugin)
+    && cliArguments.authorName
+  ) {
     return true;
   }
 
