@@ -12,49 +12,58 @@ import * as pullRequest from './pull-request.js';
  * @property {string} comparePluginKey The plugin key that should be compared against.
  */
 
-// generate diff tasks describing the diffed plugins, fixtures and the reason for diffing (which component has changed)
-try {
-  await pullRequest.checkEnv();
-  await pullRequest.init();
-  const changedComponents = await pullRequest.fetchChangedComponents();
+/**
+ * @returns {Promise<number>} The process exit code.
+ */
+async function main() {
+  // generate diff tasks describing the diffed plugins, fixtures and the reason for diffing (which component has changed)
+  try {
+    await pullRequest.checkEnv();
+    await pullRequest.init();
+    const changedComponents = await pullRequest.fetchChangedComponents();
 
-  const tasks = await getDiffTasks(changedComponents);
+    const tasks = await getDiffTasks(changedComponents);
 
-  if (tasks.length === 0) {
+    if (tasks.length === 0) {
+      await pullRequest.updateComment({
+        fileUrl: new URL(import.meta.url),
+        name: 'Plugin export diff',
+        lines: [],
+      });
+      return 0;
+    }
+
+    const lines = [
+      'You can view your uncommitted changes in plugin exports manually by executing:',
+      '`$ node cli/diff-plugin-outputs.js -p <plugin-key> [-c <compare-plugin-key>] <fixtures>`',
+      '',
+    ];
+
+    const tooLongMessage = '⚠️ The output of the script is too long to fit in this comment, please run it yourself locally!';
+
+    for (const task of tasks) {
+      const taskResultLines = await performTask(task);
+
+      if (pullRequest.appendOrTruncate(lines, taskResultLines, tooLongMessage)) {
+        break;
+      }
+    }
+
     await pullRequest.updateComment({
       fileUrl: new URL(import.meta.url),
       name: 'Plugin export diff',
-      lines: [],
+      lines,
     });
-    process.exit(0);
+
+    return 0;
   }
-
-  const lines = [
-    'You can view your uncommitted changes in plugin exports manually by executing:',
-    '`$ node cli/diff-plugin-outputs.js -p <plugin-key> [-c <compare-plugin-key>] <fixtures>`',
-    '',
-  ];
-
-  const tooLongMessage = '⚠️ The output of the script is too long to fit in this comment, please run it yourself locally!';
-
-  for (const task of tasks) {
-    const taskResultLines = await performTask(task);
-
-    if (pullRequest.appendOrTruncate(lines, taskResultLines, tooLongMessage)) {
-      break;
-    }
+  catch (error) {
+    console.error(error);
+    return 1;
   }
+}
 
-  await pullRequest.updateComment({
-    fileUrl: new URL(import.meta.url),
-    name: 'Plugin export diff',
-    lines,
-  });
-}
-catch (error) {
-  console.error(error);
-  process.exit(1);
-}
+process.exitCode = await main();
 
 /**
  * @param {object} changedComponents - The PR's changed OFL components.
