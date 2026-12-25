@@ -19,97 +19,105 @@ let isTestErrored = false;
  * @property {string} testKey The key of the export test that should be executed.
  */
 
-try {
-  await pullRequest.checkEnv();
-  await pullRequest.init();
-  const changedComponents = await pullRequest.fetchChangedComponents();
+/**
+ * @returns {Promise<number>} The process exit code.
+ */
+async function main() {
+  try {
+    await pullRequest.checkEnv();
+    await pullRequest.init();
+    const changedComponents = await pullRequest.fetchChangedComponents();
 
-  plugins = await importJson('../../plugins/plugins.json', import.meta.url);
+    plugins = await importJson('../../plugins/plugins.json', import.meta.url);
 
-  exportTests = [];
-  for (const exportPluginKey of plugins.exportPlugins) {
-    const plugin = plugins.data[exportPluginKey];
+    exportTests = [];
+    for (const exportPluginKey of plugins.exportPlugins) {
+      const plugin = plugins.data[exportPluginKey];
 
-    exportTests.push(...plugin.exportTests.map(
-      (testKey) => [exportPluginKey, testKey],
-    ));
-  }
+      exportTests.push(...plugin.exportTests.map(
+        (testKey) => [exportPluginKey, testKey],
+      ));
+    }
 
-  const testFixtures = await importJson('../test-fixtures.json', import.meta.url);
-  testFixtureKeys = testFixtures.map((fixture) => [fixture.man, fixture.key]);
+    const testFixtures = await importJson('../test-fixtures.json', import.meta.url);
+    testFixtureKeys = testFixtures.map((fixture) => [fixture.man, fixture.key]);
 
-  const tasks = [
-    ...getTasksForModel(changedComponents),
-    ...getTasksForPlugins(changedComponents),
-    ...getTasksForExportTests(changedComponents),
-    ...getTasksForFixtures(changedComponents),
-  ]
-    .filter((task, index, array) => {
-      const firstEqualTask = array.find((otherTask) =>
-        task.manufacturerKey === otherTask.manufacturerKey
-        && task.fixtureKey === otherTask.fixtureKey
-        && task.pluginKey === otherTask.pluginKey
-        && task.testKey === otherTask.testKey,
-      );
+    const tasks = [
+      ...getTasksForModel(changedComponents),
+      ...getTasksForPlugins(changedComponents),
+      ...getTasksForExportTests(changedComponents),
+      ...getTasksForFixtures(changedComponents),
+    ]
+      .filter((task, index, array) => {
+        const firstEqualTask = array.find((otherTask) =>
+          task.manufacturerKey === otherTask.manufacturerKey
+          && task.fixtureKey === otherTask.fixtureKey
+          && task.pluginKey === otherTask.pluginKey
+          && task.testKey === otherTask.testKey,
+        );
 
-      // remove duplicates
-      return task === firstEqualTask;
-    })
-    .toSorted((a, b) => {
-      const manufacturerCompare = a.manufacturerKey.localeCompare(b.manufacturerKey);
-      if (manufacturerCompare !== 0) {
-        return manufacturerCompare;
+        // remove duplicates
+        return task === firstEqualTask;
+      })
+      .toSorted((a, b) => {
+        const manufacturerCompare = a.manufacturerKey.localeCompare(b.manufacturerKey);
+        if (manufacturerCompare !== 0) {
+          return manufacturerCompare;
+        }
+
+        const fixtureCompare = a.fixtureKey.localeCompare(b.fixtureKey);
+        if (fixtureCompare !== 0) {
+          return fixtureCompare;
+        }
+
+        const pluginCompare = a.pluginKey.localeCompare(b.pluginKey);
+        return pluginCompare === 0 ? a.testKey.localeCompare(b.testKey) : pluginCompare;
+      });
+
+    if (tasks.length === 0) {
+      await pullRequest.updateComment({
+        fileUrl: new URL(import.meta.url),
+        name: 'Export files validity',
+        lines: [],
+      });
+      return 0;
+    }
+
+    const lines = [
+      'Test the exported files of selected fixtures against the plugins\' export tests.',
+      'You can run a plugin\'s export tests by executing:',
+      '`$ node cli/run-export-test.js -p <plugin name> <fixtures>`',
+      '',
+    ];
+
+    const tooLongMessage = '⚠️ The output of the script is too long to fit in this comment, please run it yourself locally!';
+
+    for (const task of tasks) {
+      const taskResultLines = await getTaskPromise(task);
+
+      if (pullRequest.appendOrTruncate(lines, taskResultLines, tooLongMessage)) {
+        break;
       }
+    }
 
-      const fixtureCompare = a.fixtureKey.localeCompare(b.fixtureKey);
-      if (fixtureCompare !== 0) {
-        return fixtureCompare;
-      }
-
-      const pluginCompare = a.pluginKey.localeCompare(b.pluginKey);
-      return pluginCompare === 0 ? a.testKey.localeCompare(b.testKey) : pluginCompare;
-    });
-
-  if (tasks.length === 0) {
     await pullRequest.updateComment({
       fileUrl: new URL(import.meta.url),
       name: 'Export files validity',
-      lines: [],
+      lines,
     });
-    process.exit(0);
-  }
 
-  const lines = [
-    'Test the exported files of selected fixtures against the plugins\' export tests.',
-    'You can run a plugin\'s export tests by executing:',
-    '`$ node cli/run-export-test.js -p <plugin name> <fixtures>`',
-    '',
-  ];
-
-  const tooLongMessage = '⚠️ The output of the script is too long to fit in this comment, please run it yourself locally!';
-
-  for (const task of tasks) {
-    const taskResultLines = await getTaskPromise(task);
-
-    if (pullRequest.appendOrTruncate(lines, taskResultLines, tooLongMessage)) {
-      break;
+    if (isTestErrored) {
+      throw new Error('Unable to export some fixtures.');
     }
+    return 0;
   }
-
-  await pullRequest.updateComment({
-    fileUrl: new URL(import.meta.url),
-    name: 'Export files validity',
-    lines,
-  });
-
-  if (isTestErrored) {
-    throw new Error('Unable to export some fixtures.');
+  catch (error) {
+    console.error(error);
+    return 1;
   }
 }
-catch (error) {
-  console.error(error);
-  process.exit(1);
-}
+
+process.exitCode = await main();
 
 /**
  * @param {[pluginKey: string, testKey: string][]} tests - An array of export tests.
