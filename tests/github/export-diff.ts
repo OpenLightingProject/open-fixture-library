@@ -43,7 +43,7 @@ async function main() {
 
     const lines = [
       'You can view your uncommitted changes in plugin exports manually by executing:',
-      '`$ node cli/diff-plugin-outputs.js -p <plugin-key> [-c <compare-plugin-key>] <fixtures>`',
+      '`$ node cli/diff-plugin-outputs.ts -p <plugin-key> [-c <compare-plugin-key>] <fixtures>`',
       '',
     ];
 

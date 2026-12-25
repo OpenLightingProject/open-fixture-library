@@ -6,22 +6,27 @@ import diffPluginOutputs from '../lib/diff-plugin-outputs.ts';
 import importJson from '../lib/import-json.js';
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns The process exit code.
  */
-async function main() {
-  const plugins = await importJson('../plugins/plugins.json', import.meta.url);
-  const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url);
+async function main(): Promise<number> {
+  const plugins = await importJson('../plugins/plugins.json', import.meta.url) as { exportPlugins: string[] };
+  const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url) as { man: string; key: string }[];
   const testFixtureKeys = testFixtures.map((fixture) => `${fixture.man}/${fixture.key}`);
 
-  const cliArguments = minimist(process.argv.slice(2), {
+  const rawArguments = minimist(process.argv.slice(2), {
     string: ['p', 'c', 'r'],
     boolean: ['t', 'h'],
     alias: { p: 'plugin', c: 'compare-plugin', r: 'ref', t: 'test-fix', h: 'help' },
     default: { r: 'HEAD' },
   });
-  cliArguments.comparePlugin = cliArguments['compare-plugin'];
-  cliArguments.testFix = cliArguments['test-fix'];
-  cliArguments.fixtures = cliArguments._;
+  const cliArguments = {
+    plugin: rawArguments.plugin as string | undefined,
+    comparePlugin: rawArguments['compare-plugin'] as string | undefined,
+    ref: rawArguments.ref as string,
+    testFix: rawArguments['test-fix'] as boolean | undefined,
+    help: rawArguments.help as boolean | undefined,
+    fixtures: rawArguments._,
+  };
 
   const scriptName = import.meta.url.split('/').slice(-2).join('/');
   const exportPlugins = plugins.exportPlugins.join(', ');
@@ -53,10 +58,7 @@ async function main() {
     return 1;
   }
 
-  if (!cliArguments.comparePlugin) {
-    cliArguments.comparePlugin = cliArguments.plugin;
-    cliArguments.c = cliArguments.p;
-  }
+  cliArguments.comparePlugin ??= cliArguments.plugin;
 
   if (cliArguments.fixtures.length === 0 && !cliArguments.testFix) {
     console.log(styleText('yellow', '[Warning]'), 'No fixtures specified. See --help for usage.');
@@ -66,7 +68,7 @@ async function main() {
     await diffPluginOutputs(cliArguments.plugin, cliArguments.comparePlugin, cliArguments.ref, cliArguments.testFix ? testFixtureKeys : cliArguments.fixtures);
   }
   catch (error) {
-    console.error(styleText('red', '[Error]'), error.message);
+    console.error(styleText('red', '[Error]'), error instanceof Error ? error.message : String(error));
     return 1;
   }
 
