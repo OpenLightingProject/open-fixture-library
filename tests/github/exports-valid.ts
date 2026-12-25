@@ -100,7 +100,7 @@ async function main() {
     const lines = [
       'Test the exported files of selected fixtures against the plugins\' export tests.',
       'You can run a plugin\'s export tests by executing:',
-      '`$ node cli/run-export-test.js -p <plugin name> <fixtures>`',
+      '`$ node cli/run-export-test.ts -p <plugin name> <fixtures>`',
       '',
     ];
 

@@ -174,8 +174,8 @@ export default async function testValueCorrectness(exportFile) {
 You can execute an export test from the command line:
 
 ```bash
-node cli/run-export-test.js -p <plugin> [ <fixtures> ]
-node cli/run-export-test.js -h # Help message
+node cli/run-export-test.ts -p <plugin> [ <fixtures> ]
+node cli/run-export-test.ts -h # Help message
 ```
 
 Export tests are automatically run in pull requests, where they add a comment with the changes introduced by the pull request.
