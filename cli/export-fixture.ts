@@ -6,22 +6,14 @@ import { styleText } from 'util';
 import minimist from 'minimist';
 import importJson from '../lib/import-json.js';
 import { fixtureFromRepository } from '../lib/model.js';
+import type { ExportPlugin, PluginsJson } from '../types/plugins.ts';
 
 interface CliArguments {
-  plugin?: string;
-  help?: boolean;
-  allFixtures?: boolean;
-  outputDir?: string;
-  fixtures: string[];
-}
-
-interface ExportFile {
-  name: string;
-  content: string;
-}
-
-interface ExportPlugin {
-  exportFixtures: (fixtures: unknown[], options: { baseDirectory: string; date: Date }) => Promise<ExportFile[]>;
+  readonly plugin?: string;
+  readonly help?: boolean;
+  readonly allFixtures?: boolean;
+  readonly outputDir?: string;
+  readonly fixtures: readonly string[];
 }
 
 /**
@@ -47,10 +39,10 @@ async function main(): Promise<number> {
       return argumentCheckExitCode;
     }
 
-    let fixtures: [string, string][];
+    let fixtures: readonly [string, string][];
     if (cliArguments.allFixtures) {
       const register = await importJson('../fixtures/register.json', import.meta.url) as {
-        filesystem: Record<string, { redirectTo?: string; reason?: string }>;
+        readonly filesystem: Readonly<Record<string, { readonly redirectTo?: string; readonly reason?: string }>>;
       };
       fixtures = Object.keys(register.filesystem).filter(
         (fixtureKey) => !('redirectTo' in register.filesystem[fixtureKey]) || register.filesystem[fixtureKey].reason === 'SameAsDifferentBrand',
@@ -109,7 +101,7 @@ process.exitCode = await main();
  * @param cliArguments - Command line interface arguments parsed by minimist.
  * @returns The exit code if the script should stop, or null to continue.
  */
-async function checkCliArguments(cliArguments: CliArguments): Promise<number | null> {
+async function checkCliArguments(cliArguments: Readonly<CliArguments>): Promise<number | null> {
   const helpMessage = [
     `Usage: ${process.argv[1]} -p <plugin name> [ -a | <fixture> [<more fixtures>] ]`,
     'Options:',
@@ -136,7 +128,7 @@ async function checkCliArguments(cliArguments: CliArguments): Promise<number | n
     return 1;
   }
 
-  const plugins = await importJson('../plugins/plugins.json', import.meta.url) as { exportPlugins: string[] };
+  const plugins = await importJson('../plugins/plugins.json', import.meta.url) as PluginsJson;
 
   if (plugins.exportPlugins.includes(cliArguments.plugin)) {
     return null;

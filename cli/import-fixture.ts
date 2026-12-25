@@ -5,15 +5,23 @@ import minimist from 'minimist';
 import createPullRequest from '../lib/create-github-pr.js';
 import fixtureJsonStringify from '../lib/fixture-json-stringify.js';
 import importJson from '../lib/import-json.js';
-import type { FixtureCreateResult } from '../lib/types.js';
 import { checkFixture } from '../tests/fixture-valid.js';
+import type { FixtureCreateResult } from '../types/fixtures.ts';
+import type { PluginsJson } from '../types/plugins.ts';
 
 interface ImportPlugin {
-  importFixtures: (buffer: Buffer, filename: string, authorName: string) => Promise<{
-    manufacturers: FixtureCreateResult['manufacturers'];
-    fixtures: FixtureCreateResult['fixtures'];
-    warnings: FixtureCreateResult['warnings'];
+  readonly importFixtures: (buffer: Buffer, filename: string, authorName: string) => Promise<{
+    readonly manufacturers: FixtureCreateResult['manufacturers'];
+    readonly fixtures: FixtureCreateResult['fixtures'];
+    readonly warnings: FixtureCreateResult['warnings'];
   }>;
+}
+
+interface CliArguments {
+  readonly plugin?: string;
+  readonly authorName?: string;
+  readonly createPullRequest?: boolean;
+  readonly filenames: readonly string[];
 }
 
 const rawArguments = minimist(process.argv.slice(2), {
@@ -25,7 +33,7 @@ const rawArguments = minimist(process.argv.slice(2), {
     c: 'create-pull-request',
   },
 });
-const cliArguments = {
+const cliArguments: CliArguments = {
   plugin: rawArguments.plugin as string | undefined,
   authorName: rawArguments['author-name'] as string | undefined,
   createPullRequest: rawArguments['create-pull-request'] as boolean | undefined,
@@ -96,7 +104,7 @@ process.exitCode = await main();
  * @returns Whether the arguments are valid.
  */
 async function checkCliArguments(): Promise<boolean> {
-  const plugins = await importJson('../plugins/plugins.json', import.meta.url) as { importPlugins: string[] };
+  const plugins = await importJson('../plugins/plugins.json', import.meta.url) as PluginsJson;
 
   if (
     cliArguments.filenames.length === 1

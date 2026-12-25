@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import { styleText } from 'util';
 import importJson from '../lib/import-json.js';
 import { Register } from '../lib/register.js';
+import type { JsonObject } from '../types/json.ts';
 
 const fixturesPath = fileURLToPath(new URL('../fixtures/', import.meta.url));
 
@@ -16,7 +17,7 @@ async function main(): Promise<number> {
   let register: Register;
 
   try {
-    const manufacturers = await importJson('../fixtures/manufacturers.json', import.meta.url) as Record<string, object>;
+    const manufacturers = await importJson('../fixtures/manufacturers.json', import.meta.url) as Readonly<Record<string, JsonObject>>;
     register = new Register(manufacturers, null);
 
     await addFixturesToRegister(register, manufacturers);
@@ -47,7 +48,10 @@ process.exitCode = await main();
  * @param register - The register to add the fixtures to.
  * @param manufacturers - The manufacturer data by manufacturer key.
  */
-async function addFixturesToRegister(register: Register, manufacturers: Record<string, object>): Promise<void> {
+async function addFixturesToRegister(
+  register: Register,
+  manufacturers: Readonly<Record<string, JsonObject>>,
+): Promise<void> {
   const directoryEntries = await readdir(fixturesPath, { withFileTypes: true });
   const manufacturerKeys = directoryEntries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
 
@@ -59,10 +63,15 @@ async function addFixturesToRegister(register: Register, manufacturers: Record<s
     const fixtureFiles = manufacturerDirectoryFiles.filter((filename) => path.extname(filename) === '.json');
     for (const filename of fixtureFiles) {
       const fixtureKey = path.basename(filename, '.json');
-      const fixtureData = await importJson(`${manufacturerKey}/${filename}`, fixturesPath) as { $schema: string; redirectTo: string };
+      const fixtureData = await importJson(`${manufacturerKey}/${filename}`, fixturesPath) as JsonObject & {
+        readonly $schema: string;
+        readonly redirectTo: string;
+      };
 
       if (fixtureData.$schema.endsWith('/fixture-redirect.json')) {
-        const redirectToData = await importJson(`${fixtureData.redirectTo}.json`, fixturesPath) as object;
+        const redirectToData = await importJson(`${fixtureData.redirectTo}.json`, fixturesPath) as JsonObject & {
+          readonly categories: readonly string[];
+        };
 
         register.addFixtureRedirect(manufacturerKey, fixtureKey, fixtureData, redirectToData);
       }

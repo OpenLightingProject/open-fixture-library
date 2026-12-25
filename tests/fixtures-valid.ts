@@ -7,6 +7,7 @@ import minimist from 'minimist';
 import getAjvValidator from '../lib/ajv-validator.js';
 import getAjvErrorMessages from '../lib/get-ajv-error-messages.js';
 import importJson from '../lib/import-json.js';
+import type { JsonObject } from '../types/json.ts';
 import { checkFixture, checkUniqueness } from './fixture-valid.js';
 
 const cliArguments = minimist(process.argv.slice(2), {
@@ -32,18 +33,18 @@ const helpMessage = [
 let fixturePaths: string[] = cliArguments._;
 
 interface UniqueValues {
-  manNames: Set<string>;
-  manRdmIds: Set<string>;
-  fixKeysInMan: Record<string, Set<string>>;
-  fixNamesInMan: Record<string, Set<string>>;
-  fixRdmIdsInMan: Record<string, Set<string>>;
-  fixShortNames: Set<string>;
+  readonly manNames: Set<string>;
+  readonly manRdmIds: Set<string>;
+  readonly fixKeysInMan: Record<string, Set<string>>;
+  readonly fixNamesInMan: Record<string, Set<string>>;
+  readonly fixRdmIdsInMan: Record<string, Set<string>>;
+  readonly fixShortNames: Set<string>;
 }
 
 interface FixtureResult {
-  name: string;
-  errors: unknown[];
-  warnings: string[];
+  readonly name: string;
+  readonly errors: unknown[];
+  readonly warnings: string[];
 }
 
 const uniqueValues: UniqueValues = {
@@ -163,7 +164,7 @@ async function checkFixtureFile(manufacturerKey: string, fixtureKey: string): Pr
   };
 
   try {
-    const fixtureJson = await importJson(filename, fixtureDirectoryUrl) as object;
+    const fixtureJson = await importJson(filename, fixtureDirectoryUrl) as JsonObject;
     Object.assign(result, await checkFixture(manufacturerKey, fixtureKey, fixtureJson, uniqueValues));
   }
   catch (error) {
@@ -184,7 +185,7 @@ async function checkManufacturers(): Promise<FixtureResult> {
   };
 
   try {
-    const manufacturers = await importJson(result.name, fixtureDirectoryUrl) as Record<string, { name: string; rdmId?: unknown }>;
+    const manufacturers = await importJson(result.name, fixtureDirectoryUrl) as Readonly<Record<string, { readonly name: string; readonly rdmId?: unknown }>>;
     const validate = await getAjvValidator('manufacturers');
     const valid = validate(manufacturers);
     if (!valid) {
@@ -233,7 +234,7 @@ async function checkManufacturers(): Promise<FixtureResult> {
 /**
  * @param result - The result object for a single file.
  */
-function printFileResult(result: FixtureResult): void {
+function printFileResult(result: Readonly<FixtureResult>): void {
   const isFailed = result.errors.length > 0;
 
   console.log(

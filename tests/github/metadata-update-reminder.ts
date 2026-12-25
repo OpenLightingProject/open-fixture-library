@@ -2,8 +2,8 @@
 
 import '../../lib/load-env-file.js';
 import { styleText } from 'util';
+import type { ReviewComment } from '../../types/github.ts';
 import * as pullRequest from './pull-request.js';
-import type { ReviewComment } from './pull-request.js';
 
 /**
  * @returns {Promise<number>} The process exit code.
@@ -106,7 +106,7 @@ function isLineInDiffHunk(patch: string, lineNumber: number): boolean {
  * @param fixtures - Fixtures to sort. Not mutated.
  * @returns A new sorted array.
  */
-function sortByManufacturerAndFixture(fixtures: [string, string][]): [string, string][] {
+function sortByManufacturerAndFixture(fixtures: readonly [string, string][]): readonly [string, string][] {
   return fixtures.toSorted(([manufacturerA, fixtureA], [manufacturerB, fixtureB]) => {
     const manufacturerCompare = manufacturerA.localeCompare(manufacturerB);
     return manufacturerCompare === 0 ? fixtureA.localeCompare(fixtureB) : manufacturerCompare;
@@ -123,10 +123,10 @@ function sortByManufacturerAndFixture(fixtures: [string, string][]): [string, st
  * @returns Date update comments for all fixtures.
  */
 async function collectFixtureReviewComments(
-  fixtures: [string, string][],
+  fixtures: readonly [string, string][],
   headSha: string,
   today: string,
-  fields: string[],
+  fields: readonly string[],
   requiresDiffHunk = false,
 ): Promise<ReviewComment[]> {
   const fixtureComments = await Promise.all(sortByManufacturerAndFixture(fixtures).map(
@@ -158,7 +158,7 @@ async function buildFixtureReviewComments(
   fixtureKey: string,
   headSha: string,
   today: string,
-  fields: string[],
+  fields: readonly string[],
   isModifiedFile = false,
 ): Promise<ReviewComment[]> {
   const filePath = `fixtures/${manufacturerKey}/${fixtureKey}.json`;
@@ -221,7 +221,7 @@ async function buildFixtureReviewComments(
  * @param comments - Comments that cannot be posted inline.
  * @returns The markdown block.
  */
-function buildBodyOnlySummary(comments: ReviewComment[]): string {
+function buildBodyOnlySummary(comments: readonly ReviewComment[]): string {
   const lines = [
     '**Modified fixtures** (suggestion not possible — update `lastModifyDate` manually):',
     ...comments.map((comment) => `- \`${comment.path.replaceAll(/^fixtures\/|\.json$/g, '')}\``),

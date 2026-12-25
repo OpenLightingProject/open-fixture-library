@@ -5,14 +5,13 @@ import { styleText } from 'util';
 import minimist from 'minimist';
 import importJson from '../lib/import-json.js';
 import { fixtureFromFile, fixtureFromRepository } from '../lib/model.js';
+import type { TestFixtureJson } from '../types/fixtures.ts';
+import type { ExportFile, ExportPlugin, PluginsJson } from '../types/plugins.ts';
 
-interface ExportFile {
-  name: string;
-  content: string;
-}
-
-interface ExportPlugin {
-  exportFixtures: (fixtures: unknown[], options: { baseDirectory: string; date: Date }) => Promise<ExportFile[]>;
+interface CliArguments {
+  readonly plugin?: string;
+  readonly help?: boolean;
+  readonly fixtures: readonly string[];
 }
 
 const failLabel = styleText('red', '[FAIL]');
@@ -23,18 +22,15 @@ const passLabel = styleText('green', '[PASS]');
  */
 async function main(): Promise<number> {
   try {
-    const plugins = await importJson('../plugins/plugins.json', import.meta.url) as {
-      exportPlugins: string[];
-      data: Record<string, { exportTests: string[] }>;
-    };
-    const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url) as { man: string; key: string }[];
+    const plugins = await importJson('../plugins/plugins.json', import.meta.url) as PluginsJson;
+    const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url) as readonly TestFixtureJson[];
 
     const rawArguments = minimist(process.argv.slice(2), {
       string: ['p'],
       boolean: ['h'],
       alias: { p: 'plugin', h: 'help' },
     });
-    const cliArguments = {
+    const cliArguments: CliArguments = {
       plugin: rawArguments.p as string | undefined,
       help: rawArguments.help as boolean | undefined,
       fixtures: rawArguments._,
@@ -68,7 +64,8 @@ async function main(): Promise<number> {
     }
 
     const pluginData = plugins.data[cliArguments.plugin];
-    if (pluginData.exportTests.length === 0) {
+    const pluginExportTests = pluginData.exportTests ?? [];
+    if (pluginExportTests.length === 0) {
       console.log(styleText('green', '[PASS]'), `Plugin '${cliArguments.plugin}' has no export tests.`);
       return 0;
     }
@@ -87,9 +84,9 @@ async function main(): Promise<number> {
       },
     );
 
-    await Promise.all(pluginData.exportTests.map(async (testKey) => {
+    await Promise.all(pluginExportTests.map(async (testKey) => {
       const { default: exportTest } = await import(`../plugins/${cliArguments.plugin}/exportTests/${testKey}.js`) as {
-        default: (file: ExportFile, files: ExportFile[]) => unknown;
+        default: (file: ExportFile, files: readonly ExportFile[]) => unknown;
       };
 
       const outputPerFile = await Promise.all(files.map(async (file) => {

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 import { styleText } from 'util';
 import importJson from '../lib/import-json.js';
 
-interface PluginData {
+interface MutablePluginData {
   name?: string;
   importPluginVersion?: string;
   exportPluginVersion?: string;
@@ -14,19 +14,19 @@ interface PluginData {
   newPlugin?: string;
 }
 
-interface Plugins {
+interface MutablePlugins {
   importPlugins: string[];
   exportPlugins: string[];
-  data: Record<string, PluginData>;
+  data: Record<string, MutablePluginData>;
 }
 
 interface PreviousVersion {
-  name: string;
-  outdated: boolean;
-  newPlugin: string;
+  readonly name: string;
+  readonly outdated: boolean;
+  readonly newPlugin: string;
 }
 
-const plugins: Plugins = {
+const plugins: MutablePlugins = {
   importPlugins: [],
   exportPlugins: [],
   data: {},

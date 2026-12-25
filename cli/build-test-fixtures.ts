@@ -12,26 +12,29 @@ import { styleText } from 'util';
 import importJson from '../lib/import-json.js';
 import type Fixture from '../lib/model/Fixture.js';
 import { fixtureFromRepository } from '../lib/model.js';
+import type { JsonObject } from '../types/json.ts';
 
 interface FixtureFeature {
-  id: string;
-  name: string;
-  description?: string;
-  hasFeature: (fixture: Fixture) => boolean | Promise<boolean>;
+  readonly id: string;
+  readonly name: string;
+  readonly description?: string;
+  readonly hasFeature: (fixture: Fixture) => boolean | Promise<boolean>;
 }
 
 interface FixtureFeatureResult {
-  man: string;
-  key: string;
-  name: string;
-  features: string[];
+  readonly man: string;
+  readonly key: string;
+  readonly name: string;
+  readonly features: string[];
 }
 
 const fixtureFeaturesDirectoryUrl = new URL('../lib/fixture-features/', import.meta.url);
 const jsonPath = fileURLToPath(new URL('../tests/test-fixtures.json', import.meta.url));
 const markdownPath = fileURLToPath(new URL('../tests/test-fixtures.md', import.meta.url));
 
-const register = await importJson('../fixtures/register.json', import.meta.url) as { filesystem: Record<string, unknown> };
+const register = await importJson('../fixtures/register.json', import.meta.url) as {
+  readonly filesystem: Readonly<Record<string, JsonObject>>;
+};
 
 const allFixtureFeatures = await getFixtureFeatures();
 const featuresUsed: Record<string, number> = Object.fromEntries(
@@ -133,7 +136,7 @@ async function getFixtureFeatures(): Promise<FixtureFeature[]> {
     // module exports array of fix features
     const fixtureFeatureFileUrl = new URL(fileName, fixtureFeaturesDirectoryUrl);
     const { default: fixtureFeatureFile } = await import(fixtureFeatureFileUrl.href) as {
-      default: (Omit<FixtureFeature, 'id'> & { id?: string })[];
+      readonly default: readonly (Omit<FixtureFeature, 'id'> & { readonly id?: string })[];
     };
 
     for (const [index, fixtureFeature] of fixtureFeatureFile.entries()) {
@@ -167,8 +170,11 @@ async function getFixtureFeatures(): Promise<FixtureFeature[]> {
  * @param fixtureFeatures - All fixture features.
  * @returns A Promise that resolves to the markdown code to be used in a markdown file.
  */
-async function getMarkdownCode(fixtures: FixtureFeatureResult[], fixtureFeatures: FixtureFeature[]): Promise<string> {
-  const manufacturers = await importJson('../fixtures/manufacturers.json', import.meta.url) as Record<string, { name: string }>;
+async function getMarkdownCode(
+  fixtures: readonly FixtureFeatureResult[],
+  fixtureFeatures: readonly FixtureFeature[],
+): Promise<string> {
+  const manufacturers = await importJson('../fixtures/manufacturers.json', import.meta.url) as Readonly<Record<string, { readonly name: string }>>;
 
   const mdLines = [
     '# Test fixtures',

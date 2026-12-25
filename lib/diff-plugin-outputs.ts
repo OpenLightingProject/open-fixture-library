@@ -7,30 +7,12 @@ import directoryCompare from 'dir-compare';
 import type { Difference } from 'dir-compare';
 import disparity from 'disparity';
 import JSZip from 'jszip';
+import type { ExportPluginModule, PluginDiffOutput } from '../types/plugins.ts';
 
-export interface PluginDiffOutput {
+interface MutablePluginDiffOutput {
   removedFiles: string[];
   addedFiles: string[];
   changedFiles: Record<string, string>;
-}
-
-interface ExportFile {
-  name: string;
-  content: string | Uint8Array;
-}
-
-type ExportPluginFunction = (
-  fixtures: unknown[],
-  options: {
-    baseDirectory: URL;
-    date: Date;
-    displayedPluginVersion: string;
-  },
-) => Promise<ExportFile[]>;
-
-interface ExportPluginModule {
-  exportFixtures?: ExportPluginFunction;
-  export?: ExportPluginFunction;
 }
 
 /**
@@ -46,7 +28,7 @@ export default async function diffPluginOutputs(
   currentPluginKey: string,
   comparePluginKey: string,
   ref: string,
-  fixtures: string[],
+  fixtures: readonly string[],
 ): Promise<PluginDiffOutput> {
   const date = new Date();
 
@@ -195,7 +177,7 @@ async function findDifferences(currentOut: string, compareOut: string): Promise<
     compareContent: true,
   });
 
-  const outputData: PluginDiffOutput = {
+  const outputData: MutablePluginDiffOutput = {
     removedFiles: [],
     addedFiles: [],
     changedFiles: {},
@@ -213,7 +195,7 @@ async function findDifferences(currentOut: string, compareOut: string): Promise<
  * @param outputData - The diff output data to add the difference to.
  * @param difference - A single entry from the directory comparison's diff set.
  */
-async function addDifference(outputData: PluginDiffOutput, difference: Difference): Promise<void> {
+async function addDifference(outputData: MutablePluginDiffOutput, difference: Readonly<Difference>): Promise<void> {
   switch (difference.state) {
     case 'left': {
       const name = getRelativePath(difference.relativePath, difference.name1, difference.type1);

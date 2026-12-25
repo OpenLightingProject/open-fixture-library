@@ -3,31 +3,19 @@
 import { fileURLToPath } from 'url';
 import importJson from '../../lib/import-json.js';
 import { fixtureFromRepository } from '../../lib/model.js';
+import type { TestFixtureJson } from '../../types/fixtures.ts';
+import type { ChangedComponents } from '../../types/github.ts';
+import type { ExportFile, ExportPlugin, PluginsJson } from '../../types/plugins.ts';
 import * as pullRequest from './pull-request.js';
-import type { ChangedComponents } from './pull-request.js';
-
-interface PluginsData {
-  exportPlugins: string[];
-  data: Record<string, { exportTests: string[] }>;
-}
 
 interface Task {
-  manufacturerKey: string;
-  fixtureKey: string;
-  pluginKey: string;
-  testKey: string;
+  readonly manufacturerKey: string;
+  readonly fixtureKey: string;
+  readonly pluginKey: string;
+  readonly testKey: string;
 }
 
-interface ExportFile {
-  name: string;
-  content: string;
-}
-
-interface ExportPlugin {
-  exportFixtures: (fixtures: unknown[], options: { baseDirectory: string; date: Date }) => Promise<ExportFile[]>;
-}
-
-let plugins: PluginsData;
+let plugins: PluginsJson;
 let exportTests: [string, string][];
 let testFixtureKeys: [string, string][];
 
@@ -42,18 +30,18 @@ async function main() {
     await pullRequest.init();
     const changedComponents = await pullRequest.fetchChangedComponents();
 
-    plugins = await importJson('../../plugins/plugins.json', import.meta.url) as PluginsData;
+    plugins = await importJson('../../plugins/plugins.json', import.meta.url) as PluginsJson;
 
     exportTests = [];
     for (const exportPluginKey of plugins.exportPlugins) {
       const plugin = plugins.data[exportPluginKey];
 
-      exportTests.push(...plugin.exportTests.map(
+      exportTests.push(...(plugin.exportTests ?? []).map(
         (testKey): [string, string] => [exportPluginKey, testKey],
       ));
     }
 
-    const testFixtures = await importJson('../test-fixtures.json', import.meta.url) as { man: string; key: string }[];
+    const testFixtures = await importJson('../test-fixtures.json', import.meta.url) as readonly TestFixtureJson[];
     testFixtureKeys = testFixtures.map((fixture): [string, string] => [fixture.man, fixture.key]);
 
     const tasks = [
@@ -139,7 +127,7 @@ process.exitCode = await main();
  * @param fixtureKey - The key of the fixture that should be tested.
  * @returns An array of export valid tasks.
  */
-function mapExportTestsToTasks(tests: [string, string][], manufacturerKey: string, fixtureKey: string): Task[] {
+function mapExportTestsToTasks(tests: readonly [string, string][], manufacturerKey: string, fixtureKey: string): Task[] {
   return tests.map(([pluginKey, testKey]) => ({
     manufacturerKey,
     fixtureKey,
@@ -178,7 +166,7 @@ function getTasksForPlugins(changedComponents: ChangedComponents): Task[] {
   const changedPlugins = [...changedComponents.added.exports, ...changedComponents.modified.exports];
 
   for (const changedPlugin of changedPlugins) {
-    const pluginExportTests = plugins.data[changedPlugin].exportTests;
+    const pluginExportTests = plugins.data[changedPlugin].exportTests ?? [];
 
     for (const [manufacturerKey, fixtureKey] of testFixtureKeys) {
       tasks.push(...pluginExportTests.map((testKey) => ({
@@ -232,7 +220,7 @@ function getTasksForFixtures(changedComponents: ChangedComponents): Task[] {
 async function getTaskPromise(task: Task): Promise<string[]> {
   const plugin = await import(`../../plugins/${task.pluginKey}/export.js`) as ExportPlugin;
   const { default: test } = await import(`../../plugins/${task.pluginKey}/exportTests/${task.testKey}.js`) as {
-    default: (file: ExportFile, files: ExportFile[]) => void | Promise<void>;
+    default: (file: ExportFile, files: readonly ExportFile[]) => void | Promise<void>;
   };
 
   let emoji = '✔️';

@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["playwright.config.ts", "cli/**/*.ts", "lib/**/*.ts", "tests/**/*.ts"]
+  "include": ["playwright.config.ts", "cli/**/*.ts", "lib/**/*.ts", "tests/**/*.ts", "types/**/*.ts"]
 }

@@ -4,13 +4,24 @@ import { styleText } from 'util';
 import minimist from 'minimist';
 import diffPluginOutputs from '../lib/diff-plugin-outputs.ts';
 import importJson from '../lib/import-json.js';
+import type { TestFixtureJson } from '../types/fixtures.ts';
+import type { PluginsJson } from '../types/plugins.ts';
+
+interface CliArguments {
+  readonly plugin?: string;
+  readonly comparePlugin?: string;
+  readonly ref: string;
+  readonly testFix?: boolean;
+  readonly help?: boolean;
+  readonly fixtures: readonly string[];
+}
 
 /**
  * @returns The process exit code.
  */
 async function main(): Promise<number> {
-  const plugins = await importJson('../plugins/plugins.json', import.meta.url) as { exportPlugins: string[] };
-  const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url) as { man: string; key: string }[];
+  const plugins = await importJson('../plugins/plugins.json', import.meta.url) as PluginsJson;
+  const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url) as readonly TestFixtureJson[];
   const testFixtureKeys = testFixtures.map((fixture) => `${fixture.man}/${fixture.key}`);
 
   const rawArguments = minimist(process.argv.slice(2), {
@@ -19,7 +30,7 @@ async function main(): Promise<number> {
     alias: { p: 'plugin', c: 'compare-plugin', r: 'ref', t: 'test-fix', h: 'help' },
     default: { r: 'HEAD' },
   });
-  const cliArguments = {
+  const cliArguments: CliArguments = {
     plugin: rawArguments.plugin as string | undefined,
     comparePlugin: rawArguments['compare-plugin'] as string | undefined,
     ref: rawArguments.ref as string,
@@ -58,14 +69,14 @@ async function main(): Promise<number> {
     return 1;
   }
 
-  cliArguments.comparePlugin ??= cliArguments.plugin;
+  const comparePlugin = cliArguments.comparePlugin ?? cliArguments.plugin;
 
   if (cliArguments.fixtures.length === 0 && !cliArguments.testFix) {
     console.log(styleText('yellow', '[Warning]'), 'No fixtures specified. See --help for usage.');
   }
 
   try {
-    await diffPluginOutputs(cliArguments.plugin, cliArguments.comparePlugin, cliArguments.ref, cliArguments.testFix ? testFixtureKeys : cliArguments.fixtures);
+    await diffPluginOutputs(cliArguments.plugin, comparePlugin, cliArguments.ref, cliArguments.testFix ? testFixtureKeys : cliArguments.fixtures);
   }
   catch (error) {
     console.error(styleText('red', '[Error]'), error instanceof Error ? error.message : String(error));

@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { styleText } from 'util';
 import { Octokit } from '@octokit/rest';
+/** @import { ChangedComponents, ReviewComment } from '../../types/github.js' */
 
 const requiredEnvironmentVariables = [
   'GITHUB_USER_TOKEN',
@@ -20,32 +21,6 @@ let githubClient;
 let repositoryOwner;
 let repositoryName;
 let prData;
-
-/**
- * @typedef {object} ReviewComment
- * @property {string} path - File path (relative to the repo root) the comment is anchored to.
- * @property {number} line - 1-indexed line number in the new version of the file.
- * @property {'LEFT' | 'RIGHT'} [side] - Diff side. Defaults to 'RIGHT' if omitted.
- * @property {string} body - The comment body. May contain a `suggestion` code block.
- * @property {boolean} isIncludedInDiffHunk - Whether the comment's line is in a diff hunk.
- */
-
-/**
- * @typedef {object} ComponentChanges
- * @property {boolean} schema Whether the schema was changed.
- * @property {boolean} model Whether the model was changed.
- * @property {string[]} imports Changed import plugin keys.
- * @property {string[]} exports Changed export plugin keys.
- * @property {[string, string][]} exportTests Changed `[pluginKey, testKey]` pairs.
- * @property {[string, string][]} fixtures Changed `[manufacturerKey, fixtureKey]` pairs.
- */
-
-/**
- * @typedef {object} ChangedComponents
- * @property {ComponentChanges} added Added components.
- * @property {ComponentChanges} modified Modified components.
- * @property {ComponentChanges} removed Removed components.
- */
 
 /**
  * Checks if the environment variables for GitHub operations are correct.
