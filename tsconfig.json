@@ -3,10 +3,11 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["playwright.config.ts", "tests/built-files-committed.ts", "tests/e2e/**/*.ts"]
+  "include": ["playwright.config.ts", "cli/**/*.ts", "lib/**/*.ts", "tests/**/*.ts"]
 }
