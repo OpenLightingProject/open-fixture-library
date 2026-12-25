@@ -3,8 +3,7 @@
 import '../../lib/load-env-file.js';
 import { styleText } from 'util';
 import * as pullRequest from './pull-request.js';
-
-/** @import { ReviewComment } from './pull-request.js' */
+import type { ReviewComment } from './pull-request.js';
 
 /**
  * @returns {Promise<number>} The process exit code.
@@ -83,11 +82,11 @@ process.exitCode = await main();
 
 /**
  * Check if a line number in the new file is within any diff hunk.
- * @param {string} patch - The unified diff patch.
- * @param {number} lineNumber - The 1-indexed line number in the new file.
- * @returns {boolean} True if the line is within a hunk.
+ * @param patch - The unified diff patch.
+ * @param lineNumber - The 1-indexed line number in the new file.
+ * @returns True if the line is within a hunk.
  */
-function isLineInDiffHunk(patch, lineNumber) {
+function isLineInDiffHunk(patch: string, lineNumber: number): boolean {
   const hunkHeaderRegex = /^@@\s+-\d+(?:,\d+)?\s+\+(\d+)(?:,(\d+))?\s+@@/gm;
   let match = hunkHeaderRegex.exec(patch);
   while (match !== null) {
@@ -104,10 +103,10 @@ function isLineInDiffHunk(patch, lineNumber) {
 
 /**
  * Sort an array of `[manufacturerKey, fixtureKey]` tuples by manufacturer then fixture.
- * @param {[string, string][]} fixtures - Fixtures to sort. Not mutated.
- * @returns {[string, string][]} A new sorted array.
+ * @param fixtures - Fixtures to sort. Not mutated.
+ * @returns A new sorted array.
  */
-function sortByManufacturerAndFixture(fixtures) {
+function sortByManufacturerAndFixture(fixtures: [string, string][]): [string, string][] {
   return fixtures.toSorted(([manufacturerA, fixtureA], [manufacturerB, fixtureB]) => {
     const manufacturerCompare = manufacturerA.localeCompare(manufacturerB);
     return manufacturerCompare === 0 ? fixtureA.localeCompare(fixtureB) : manufacturerCompare;
@@ -116,14 +115,20 @@ function sortByManufacturerAndFixture(fixtures) {
 
 /**
  * Sort fixtures and build their date update comments.
- * @param {[string, string][]} fixtures - Fixtures to check.
- * @param {string} headSha - The PR head commit SHA used to fetch file content.
- * @param {string} today - Today's date as an ISO `YYYY-MM-DD` string.
- * @param {string[]} fields - The fixture metadata date fields to update.
- * @param {boolean} [requiresDiffHunk=false] - Whether suggestions must be inside a diff hunk.
- * @returns {Promise<ReviewComment[]>} Date update comments for all fixtures.
+ * @param fixtures - Fixtures to check.
+ * @param headSha - The PR head commit SHA used to fetch file content.
+ * @param today - Today's date as an ISO `YYYY-MM-DD` string.
+ * @param fields - The fixture metadata date fields to update.
+ * @param requiresDiffHunk - Whether suggestions must be inside a diff hunk.
+ * @returns Date update comments for all fixtures.
  */
-async function collectFixtureReviewComments(fixtures, headSha, today, fields, requiresDiffHunk = false) {
+async function collectFixtureReviewComments(
+  fixtures: [string, string][],
+  headSha: string,
+  today: string,
+  fields: string[],
+  requiresDiffHunk = false,
+): Promise<ReviewComment[]> {
   const fixtureComments = await Promise.all(sortByManufacturerAndFixture(fixtures).map(
     ([manufacturerKey, fixtureKey]) => buildFixtureReviewComments(
       manufacturerKey,
@@ -140,30 +145,37 @@ async function collectFixtureReviewComments(fixtures, headSha, today, fields, re
 /**
  * Build date-field update review comments for a fixture. Comments for modified fixtures
  * are marked as not included in a diff hunk when their date line is outside one.
- * @param {string} manufacturerKey - The manufacturer key.
- * @param {string} fixtureKey - The fixture key.
- * @param {string} headSha - The PR head commit SHA used to fetch the file content.
- * @param {string} today - Today's date as an ISO `YYYY-MM-DD` string.
- * @param {string[]} fields - The fixture metadata date fields to update.
- * @param {boolean} [isModifiedFile=false] - Whether the fixture file existed in the target branch before this PR.
- * @returns {Promise<ReviewComment[]>} Date update comments.
+ * @param manufacturerKey - The manufacturer key.
+ * @param fixtureKey - The fixture key.
+ * @param headSha - The PR head commit SHA used to fetch the file content.
+ * @param today - Today's date as an ISO `YYYY-MM-DD` string.
+ * @param fields - The fixture metadata date fields to update.
+ * @param isModifiedFile - Whether the fixture file existed in the target branch before this PR.
+ * @returns Date update comments.
  */
-async function buildFixtureReviewComments(manufacturerKey, fixtureKey, headSha, today, fields, isModifiedFile = false) {
+async function buildFixtureReviewComments(
+  manufacturerKey: string,
+  fixtureKey: string,
+  headSha: string,
+  today: string,
+  fields: string[],
+  isModifiedFile = false,
+): Promise<ReviewComment[]> {
   const filePath = `fixtures/${manufacturerKey}/${fixtureKey}.json`;
 
-  let fileContent;
+  let fileContent: string;
   try {
     fileContent = await pullRequest.getFileContent(filePath, headSha);
   }
   catch (error) {
-    console.warn(styleText('yellow', 'Warning:'), `Could not fetch ${filePath} at ${headSha}:`, error.message);
+    console.warn(styleText('yellow', 'Warning:'), `Could not fetch ${filePath} at ${headSha}:`, error instanceof Error ? error.message : String(error));
     return [];
   }
 
   const fileLines = fileContent.split('\n');
   const patch = isModifiedFile ? await pullRequest.getFilePatch(filePath) : undefined;
 
-  return fields.flatMap((field) => {
+  return fields.flatMap((field): ReviewComment[] => {
     const lineIndex = fileLines.findIndex((line) => line.includes(`"${field}"`));
     if (lineIndex === -1) {
       console.warn(styleText('yellow', 'Warning:'), `No "${field}" line found in ${filePath}; skipping review comment.`);
@@ -172,7 +184,7 @@ async function buildFixtureReviewComments(manufacturerKey, fixtureKey, headSha, 
 
     const oldLine = fileLines[lineIndex];
     const currentDateMatch = new RegExp(String.raw`"${field}"\s*:\s*"([^"]*)"`).exec(oldLine);
-    if (currentDateMatch && currentDateMatch[1] === today) {
+    if (currentDateMatch?.[1] === today) {
       console.warn(styleText('yellow', 'Warning:'), `"${field}" is already today in ${filePath}; skipping review comment.`);
       return [];
     }
@@ -193,23 +205,23 @@ async function buildFixtureReviewComments(manufacturerKey, fixtureKey, headSha, 
       '```',
     ].join('\n');
 
-    return {
+    return [{
       path: filePath,
       line: lineNumber,
       side: 'RIGHT',
       body,
       isIncludedInDiffHunk,
-    };
+    }];
   });
 }
 
 /**
  * Build the review-body section listing modified fixtures whose `lastModifyDate`
  * line is outside any diff hunk (so no inline suggestion is possible).
- * @param {ReviewComment[]} comments - Comments that cannot be posted inline.
- * @returns {string} The markdown block.
+ * @param comments - Comments that cannot be posted inline.
+ * @returns The markdown block.
  */
-function buildBodyOnlySummary(comments) {
+function buildBodyOnlySummary(comments: ReviewComment[]): string {
   const lines = [
     '**Modified fixtures** (suggestion not possible — update `lastModifyDate` manually):',
     ...comments.map((comment) => `- \`${comment.path.replaceAll(/^fixtures\/|\.json$/g, '')}\``),

@@ -110,7 +110,7 @@ jobs:
             run: node tests/github/schema-version-reminder.ts
           - name: Run metadata-update-reminder
             if: ${{ github.event.pull_request.state == 'open' && !github.event.pull_request.draft }}
-            run: node tests/github/metadata-update-reminder.js
+            run: node tests/github/metadata-update-reminder.ts
   markdown-link-check:
     name: Markdown Links
     runs-on: ubuntu-latest
