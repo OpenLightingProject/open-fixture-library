@@ -6,20 +6,40 @@ import { fileURLToPath } from 'url';
 import { styleText } from 'util';
 import importJson from '../lib/import-json.js';
 
-const plugins = {
+interface PluginData {
+  name?: string;
+  importPluginVersion?: string;
+  exportPluginVersion?: string;
+  exportTests?: string[];
+  newPlugin?: string;
+}
+
+interface Plugins {
+  importPlugins: string[];
+  exportPlugins: string[];
+  data: Record<string, PluginData>;
+}
+
+interface PreviousVersion {
+  name: string;
+  outdated: boolean;
+  newPlugin: string;
+}
+
+const plugins: Plugins = {
   importPlugins: [],
   exportPlugins: [],
   data: {},
 };
 
-const allPreviousVersions = {};
+const allPreviousVersions: Record<string, PreviousVersion> = {};
 
 const pluginDirectoryUrl = new URL('../plugins/', import.meta.url);
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns The process exit code.
  */
-async function main() {
+async function main(): Promise<number> {
   const directoryEntries = await readdir(pluginDirectoryUrl, { withFileTypes: true });
   const pluginKeys = directoryEntries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
 
@@ -67,12 +87,15 @@ process.exitCode = await main();
 
 /**
  * Reads information from the plugin's `plugin.json` file into `plugins` and `allPreviousVersions`.
- * @param {string} pluginKey - The plugin key.
- * @returns {Promise<boolean>} Whether the file was read successfully.
+ * @param pluginKey - The plugin key.
+ * @returns Whether the file was read successfully.
  */
-async function readPluginJson(pluginKey) {
+async function readPluginJson(pluginKey: string): Promise<boolean> {
   try {
-    const pluginJson = await importJson(`${pluginKey}/plugin.json`, pluginDirectoryUrl);
+    const pluginJson = await importJson(`${pluginKey}/plugin.json`, pluginDirectoryUrl) as {
+      name: string;
+      previousVersions?: Record<string, string>;
+    };
     plugins.data[pluginKey].name = pluginJson.name;
 
     if (pluginJson.previousVersions) {
@@ -95,72 +118,91 @@ async function readPluginJson(pluginKey) {
 
 /**
  * Reads information from the plugin's `import.js` file (if it exists) into `plugins`.
- * @param {string} pluginKey - The plugin key.
- * @returns {Promise<boolean>} Whether the plugin was processed successfully.
+ * @param pluginKey - The plugin key.
+ * @returns Whether the plugin was processed successfully.
  */
-async function readPluginImport(pluginKey) {
+async function readPluginImport(pluginKey: string): Promise<boolean> {
   try {
-    const importPlugin = await import(new URL(`${pluginKey}/import.js`, pluginDirectoryUrl));
+    const importPlugin = await import(new URL(`${pluginKey}/import.js`, pluginDirectoryUrl).href) as { version: string };
     plugins.importPlugins.push(pluginKey);
     plugins.data[pluginKey].importPluginVersion = importPlugin.version;
     return true;
   }
   catch (error) {
-    if (error.code === 'ERR_MODULE_NOT_FOUND') {
+    if (getErrorCode(error) === 'ERR_MODULE_NOT_FOUND') {
       // ignore non-existing file
       return true;
     }
 
-    console.error(`Import plugin ${pluginKey} could not be parsed:`, error.message);
+    console.error(`Import plugin ${pluginKey} could not be parsed:`, getErrorMessage(error));
     return false;
   }
 }
 
 /**
  * Reads information from the plugin's `export.js` file (if it exists) into `plugins`.
- * @param {string} pluginKey - The plugin key.
- * @returns {Promise<boolean>} Whether the plugin was processed successfully.
+ * @param pluginKey - The plugin key.
+ * @returns Whether the plugin was processed successfully.
  */
-async function readPluginExport(pluginKey) {
+async function readPluginExport(pluginKey: string): Promise<boolean> {
   try {
-    const exportPlugin = await import(new URL(`${pluginKey}/export.js`, pluginDirectoryUrl));
+    const exportPlugin = await import(new URL(`${pluginKey}/export.js`, pluginDirectoryUrl).href) as { version: string };
     plugins.exportPlugins.push(pluginKey);
     plugins.data[pluginKey].exportPluginVersion = exportPlugin.version;
     plugins.data[pluginKey].exportTests = [];
     return true;
   }
   catch (error) {
-    if (error.code === 'ERR_MODULE_NOT_FOUND') {
+    if (getErrorCode(error) === 'ERR_MODULE_NOT_FOUND') {
       // ignore non-existing file
       return true;
     }
 
-    console.error(`Export plugin ${pluginKey} could not be parsed:`, error.message);
+    console.error(`Export plugin ${pluginKey} could not be parsed:`, getErrorMessage(error));
     return false;
   }
 }
 
 /**
  * Adds the plugin's export tests (if any) to `plugins`.
- * @param {string} pluginKey - The plugin key.
- * @returns {Promise<boolean>} Whether the export tests were read successfully.
+ * @param pluginKey - The plugin key.
+ * @returns Whether the export tests were read successfully.
  */
-async function readPluginExportTests(pluginKey) {
+async function readPluginExportTests(pluginKey: string): Promise<boolean> {
   try {
     const exportTestFiles = await readdir(new URL(`${pluginKey}/exportTests/`, pluginDirectoryUrl));
     for (const test of exportTestFiles) {
       const testKey = path.basename(test, path.extname(test));
-      plugins.data[pluginKey].exportTests.push(testKey);
+      plugins.data[pluginKey].exportTests?.push(testKey);
     }
     return true;
   }
   catch (error) {
-    if (error.code === 'ENOENT') {
+    if (getErrorCode(error) === 'ENOENT') {
       // ignore non-existing directory
       return true;
     }
 
-    console.error(`Export tests for plugin ${pluginKey} could not be read:`, error.message);
+    console.error(`Export tests for plugin ${pluginKey} could not be read:`, getErrorMessage(error));
     return false;
   }
+}
+
+/**
+ * @param error - The thrown error.
+ * @returns The error code if present.
+ */
+function getErrorCode(error: unknown): string | undefined {
+  if (typeof error === 'object' && error !== null && 'code' in error && typeof error.code === 'string') {
+    return error.code;
+  }
+  return undefined;
+}
+
+/**
+ * @param error - The thrown error.
+ * @returns The error message.
+ */
+function getErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
 }
