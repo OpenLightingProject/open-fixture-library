@@ -1,0 +1,15 @@
+# lychee configuration for the external links checker, used by
+# `npm run test:external-links:check` and the External Links Checker workflow.
+# See https://lychee.cli.rs/guides/config/
+
+verbose = "info"
+cache = true
+max_cache_age = "1d"
+max_retries = 3
+timeout = 30
+host_concurrency = 2
+host_request_interval = "1s"
+min_tls = "TLSv1_0"
+user_agent = "Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0"
+format = "json"
+output = "tmp/lychee-report.json"
