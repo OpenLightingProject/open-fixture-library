@@ -8,12 +8,11 @@ import type { Difference } from 'dir-compare';
 import disparity from 'disparity';
 import JSZip from 'jszip';
 import type { ExportPluginModule, PluginDiffOutput } from '../types/plugins.ts';
+import type { Mutable } from '../types/utility.ts';
 
-interface MutablePluginDiffOutput {
-  removedFiles: string[];
-  addedFiles: string[];
+type MutablePluginDiffOutput = Omit<Mutable<PluginDiffOutput>, 'changedFiles'> & {
   changedFiles: Record<string, string>;
-}
+};
 
 /**
  * Exports the given fixtures with the current version of the given currentPlugin and diffs the results

@@ -5,20 +5,13 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { styleText } from 'util';
 import importJson from '../lib/import-json.js';
+import type { PluginData, PluginsJson } from '../types/plugins.ts';
+import type { Mutable } from '../types/utility.ts';
 
-interface MutablePluginData {
-  name?: string;
-  importPluginVersion?: string;
-  exportPluginVersion?: string;
-  exportTests?: string[];
-  newPlugin?: string;
-}
-
-interface MutablePlugins {
-  importPlugins: string[];
-  exportPlugins: string[];
+type MutablePluginData = Mutable<PluginData>;
+type MutablePlugins = Omit<Mutable<PluginsJson>, 'data'> & {
   data: Record<string, MutablePluginData>;
-}
+};
 
 interface PreviousVersion {
   readonly name: string;
