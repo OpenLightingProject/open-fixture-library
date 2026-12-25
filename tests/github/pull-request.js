@@ -31,6 +31,23 @@ let prData;
  */
 
 /**
+ * @typedef {object} ComponentChanges
+ * @property {boolean} schema Whether the schema was changed.
+ * @property {boolean} model Whether the model was changed.
+ * @property {string[]} imports Changed import plugin keys.
+ * @property {string[]} exports Changed export plugin keys.
+ * @property {[string, string][]} exportTests Changed `[pluginKey, testKey]` pairs.
+ * @property {[string, string][]} fixtures Changed `[manufacturerKey, fixtureKey]` pairs.
+ */
+
+/**
+ * @typedef {object} ChangedComponents
+ * @property {ComponentChanges} added Added components.
+ * @property {ComponentChanges} modified Modified components.
+ * @property {ComponentChanges} removed Removed components.
+ */
+
+/**
  * Checks if the environment variables for GitHub operations are correct.
  * @returns {Promise} Rejects an error message if the environment is not correct.
  */
@@ -75,7 +92,7 @@ export async function init() {
 }
 
 /**
- * @returns {Promise} A Promise that resolves to an object which describes the OFL components changed in this pull request.
+ * @returns {Promise<ChangedComponents>} A Promise that resolves to an object which describes the OFL components changed in this pull request.
  */
 export async function fetchChangedComponents() {
   // fetch all changed files
