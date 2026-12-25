@@ -99,7 +99,7 @@ From the master worktree, after overlaying the fixture:
 
 ```sh
 npm run build:register
-node tests/fixtures-valid.js fixtures/<manufacturer>/<fixture>.json
+node tests/fixtures-valid.ts fixtures/<manufacturer>/<fixture>.json
 ```
 
 Run `npm test` too if the PR changes resources, scripts, or other non-fixture files.

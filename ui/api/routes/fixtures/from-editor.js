@@ -12,7 +12,7 @@ import {
 import { checkFixture } from '../../../../tests/fixture-valid.js';
 /** @import { Context as OpenApiBackendContext } from 'openapi-backend' */
 /** @import { ApiResponse } from '../../index.js' */
-/** @import { FixtureCreateResult } from '../../../../lib/types.js' */
+/** @import { FixtureCreateResult } from '../../../../types/fixtures.js' */
 
 /**
  * Converts the given editor fixture data into OFL fixtures and responds with a FixtureCreateResult.

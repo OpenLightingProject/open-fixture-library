@@ -5,25 +5,38 @@ import { styleText } from 'util';
 import minimist from 'minimist';
 import importJson from '../lib/import-json.js';
 import { fixtureFromFile, fixtureFromRepository } from '../lib/model.js';
+import type { TestFixtureJson } from '../types/fixtures.ts';
+import type { ExportFile, ExportPlugin, PluginsJson } from '../types/plugins.ts';
+
+interface CliArguments {
+  readonly plugin?: string;
+  readonly help?: boolean;
+  readonly fixtures: readonly string[];
+}
 
 const failLabel = styleText('red', '[FAIL]');
 const passLabel = styleText('green', '[PASS]');
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns The process exit code.
  */
-async function main() {
+async function main(): Promise<number> {
   try {
-    const plugins = await importJson('../plugins/plugins.json', import.meta.url);
-    const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url);
+    const plugins = await importJson('../plugins/plugins.json', import.meta.url) as PluginsJson;
+    const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url) as readonly TestFixtureJson[];
 
-    const cliArguments = minimist(process.argv.slice(2), {
+    const rawArguments = minimist(process.argv.slice(2), {
       string: ['p'],
       boolean: ['h'],
       alias: { p: 'plugin', h: 'help' },
     });
+    const cliArguments: CliArguments = {
+      plugin: rawArguments.p as string | undefined,
+      help: rawArguments.help as boolean | undefined,
+      fixtures: rawArguments._,
+    };
 
-    const scriptName = import.meta.url.split('/').pop();
+    const scriptName = import.meta.url.split('/').pop() ?? '';
 
     const helpMessage = [
       'Run the plugin\'s export tests against the specified fixtures',
@@ -51,16 +64,17 @@ async function main() {
     }
 
     const pluginData = plugins.data[cliArguments.plugin];
-    if (pluginData.exportTests.length === 0) {
+    const pluginExportTests = pluginData.exportTests ?? [];
+    if (pluginExportTests.length === 0) {
       console.log(styleText('green', '[PASS]'), `Plugin '${cliArguments.plugin}' has no export tests.`);
       return 0;
     }
 
-    const fixtures = cliArguments._.length === 0
+    const fixtures = cliArguments.fixtures.length === 0
       ? testFixtures.map((fixture) => fixtureFromRepository(fixture.man, fixture.key))
-      : cliArguments._.map((relativePath) => fixtureFromFile(path.join(process.cwd(), relativePath)));
+      : cliArguments.fixtures.map((relativePath) => fixtureFromFile(path.join(process.cwd(), relativePath)));
 
-    const exportPlugin = await import(`../plugins/${cliArguments.plugin}/export.js`);
+    const exportPlugin = await import(`../plugins/${cliArguments.plugin}/export.js`) as ExportPlugin;
 
     const files = await exportPlugin.exportFixtures(
       await Promise.all(fixtures),
@@ -70,8 +84,10 @@ async function main() {
       },
     );
 
-    await Promise.all(pluginData.exportTests.map(async (testKey) => {
-      const { default: exportTest } = await import(`../plugins/${cliArguments.plugin}/exportTests/${testKey}.js`);
+    await Promise.all(pluginExportTests.map(async (testKey) => {
+      const { default: exportTest } = await import(`../plugins/${cliArguments.plugin}/exportTests/${testKey}.js`) as {
+        default: (file: ExportFile, files: readonly ExportFile[]) => unknown;
+      };
 
       const outputPerFile = await Promise.all(files.map(async (file) => {
         try {
@@ -83,7 +99,7 @@ async function main() {
 
           return [
             `${failLabel} ${file.name}`,
-            ...errors.map((error) => `- ${error}`),
+            ...errors.map((error) => `- ${String(error)}`),
           ].join('\n');
         }
       }));

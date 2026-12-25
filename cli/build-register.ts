@@ -6,21 +6,21 @@ import { fileURLToPath } from 'url';
 import { styleText } from 'util';
 import importJson from '../lib/import-json.js';
 import { Register } from '../lib/register.js';
-
-let register;
-let manufacturers;
+import type { JsonObject } from '../types/json.ts';
 
 const fixturesPath = fileURLToPath(new URL('../fixtures/', import.meta.url));
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns The process exit code.
  */
-async function main() {
-  try {
-    manufacturers = await importJson('../fixtures/manufacturers.json', import.meta.url);
-    register = new Register(manufacturers);
+async function main(): Promise<number> {
+  let register: Register;
 
-    await addFixturesToRegister();
+  try {
+    const manufacturers = await importJson('../fixtures/manufacturers.json', import.meta.url) as Readonly<Record<string, JsonObject>>;
+    register = new Register(manufacturers, null);
+
+    await addFixturesToRegister(register, manufacturers);
   }
   catch (readError) {
     console.error('Read error:', readError);
@@ -45,8 +45,13 @@ process.exitCode = await main();
 
 /**
  * Loop through all manufacturer directories and fixture files and add them to the register.
+ * @param register - The register to add the fixtures to.
+ * @param manufacturers - The manufacturer data by manufacturer key.
  */
-async function addFixturesToRegister() {
+async function addFixturesToRegister(
+  register: Register,
+  manufacturers: Readonly<Record<string, JsonObject>>,
+): Promise<void> {
   const directoryEntries = await readdir(fixturesPath, { withFileTypes: true });
   const manufacturerKeys = directoryEntries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
 
@@ -58,10 +63,19 @@ async function addFixturesToRegister() {
     const fixtureFiles = manufacturerDirectoryFiles.filter((filename) => path.extname(filename) === '.json');
     for (const filename of fixtureFiles) {
       const fixtureKey = path.basename(filename, '.json');
-      const fixtureData = await importJson(`${manufacturerKey}/${filename}`, fixturesPath);
+      const fixtureData = await importJson(`${manufacturerKey}/${filename}`, fixturesPath) as JsonObject & {
+        readonly $schema: string;
+        readonly redirectTo?: string;
+      };
 
       if (fixtureData.$schema.endsWith('/fixture-redirect.json')) {
-        const redirectToData = await importJson(`${fixtureData.redirectTo}.json`, fixturesPath);
+        if (fixtureData.redirectTo === undefined) {
+          throw new Error(`Fixture ${manufacturerKey}/${filename} is missing 'redirectTo'.`);
+        }
+
+        const redirectToData = await importJson(`${fixtureData.redirectTo}.json`, fixturesPath) as JsonObject & {
+          readonly categories: readonly string[];
+        };
 
         register.addFixtureRedirect(manufacturerKey, fixtureKey, fixtureData, redirectToData);
       }

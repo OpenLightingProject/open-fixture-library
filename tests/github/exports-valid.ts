@@ -3,44 +3,46 @@
 import { fileURLToPath } from 'url';
 import importJson from '../../lib/import-json.js';
 import { fixtureFromRepository } from '../../lib/model.js';
+import type { TestFixtureJson } from '../../types/fixtures.ts';
+import type { ChangedComponents } from '../../types/github.ts';
+import type { ExportFile, ExportPlugin, PluginsJson } from '../../types/plugins.ts';
 import * as pullRequest from './pull-request.js';
 
-let plugins;
-let exportTests;
-let testFixtureKeys;
+interface Task {
+  readonly manufacturerKey: string;
+  readonly fixtureKey: string;
+  readonly pluginKey: string;
+  readonly testKey: string;
+}
+
+let plugins: PluginsJson;
+let exportTests: [string, string][];
+let testFixtureKeys: [string, string][];
 
 let isTestErrored = false;
 
 /**
- * @typedef {object} Task
- * @property {string} manufacturerKey The manufacturer key of the fixture that should be tested.
- * @property {string} fixtureKey The key of the fixture that should be tested.
- * @property {string} pluginKey The key of the export plugin whose output should be tested.
- * @property {string} testKey The key of the export test that should be executed.
+ * @returns The process exit code.
  */
-
-/**
- * @returns {Promise<number>} The process exit code.
- */
-async function main() {
+async function main(): Promise<number> {
   try {
     await pullRequest.checkEnv();
     await pullRequest.init();
     const changedComponents = await pullRequest.fetchChangedComponents();
 
-    plugins = await importJson('../../plugins/plugins.json', import.meta.url);
+    plugins = await importJson('../../plugins/plugins.json', import.meta.url) as PluginsJson;
 
     exportTests = [];
     for (const exportPluginKey of plugins.exportPlugins) {
       const plugin = plugins.data[exportPluginKey];
 
-      exportTests.push(...plugin.exportTests.map(
-        (testKey) => [exportPluginKey, testKey],
+      exportTests.push(...(plugin.exportTests ?? []).map(
+        (testKey): [string, string] => [exportPluginKey, testKey],
       ));
     }
 
-    const testFixtures = await importJson('../test-fixtures.json', import.meta.url);
-    testFixtureKeys = testFixtures.map((fixture) => [fixture.man, fixture.key]);
+    const testFixtures = await importJson('../test-fixtures.json', import.meta.url) as readonly TestFixtureJson[];
+    testFixtureKeys = testFixtures.map((fixture): [string, string] => [fixture.man, fixture.key]);
 
     const tasks = [
       ...getTasksForModel(changedComponents),
@@ -86,7 +88,7 @@ async function main() {
     const lines = [
       'Test the exported files of selected fixtures against the plugins\' export tests.',
       'You can run a plugin\'s export tests by executing:',
-      '`$ node cli/run-export-test.js -p <plugin name> <fixtures>`',
+      '`$ node cli/run-export-test.ts -p <plugin name> <fixtures>`',
       '',
     ];
 
@@ -120,12 +122,12 @@ async function main() {
 process.exitCode = await main();
 
 /**
- * @param {[pluginKey: string, testKey: string][]} tests - An array of export tests.
- * @param {string} manufacturerKey - The manufacturer key of the fixture that should be tested.
- * @param {string} fixtureKey - The key of the fixture that should be tested.
- * @returns {Task[]} An array of export valid tasks.
+ * @param tests - An array of export tests.
+ * @param manufacturerKey - The manufacturer key of the fixture that should be tested.
+ * @param fixtureKey - The key of the fixture that should be tested.
+ * @returns An array of export valid tasks.
  */
-function mapExportTestsToTasks(tests, manufacturerKey, fixtureKey) {
+function mapExportTestsToTasks(tests: readonly [string, string][], manufacturerKey: string, fixtureKey: string): Task[] {
   return tests.map(([pluginKey, testKey]) => ({
     manufacturerKey,
     fixtureKey,
@@ -135,10 +137,10 @@ function mapExportTestsToTasks(tests, manufacturerKey, fixtureKey) {
 }
 
 /**
- * @param {object} changedComponents - What components have been changed in this PR.
- * @returns {Task[]} What export valid tasks have to be done due to changes in the model. May be empty.
+ * @param changedComponents - What components have been changed in this PR.
+ * @returns What export valid tasks have to be done due to changes in the model. May be empty.
  */
-function getTasksForModel(changedComponents) {
+function getTasksForModel(changedComponents: ChangedComponents): Task[] {
   const tasks = [];
 
   if (
@@ -155,16 +157,16 @@ function getTasksForModel(changedComponents) {
 }
 
 /**
- * @param {object} changedComponents - What components have been changed in this PR.
- * @returns {Task[]} What export valid tasks have to be done due to changes in plugins. May be empty.
+ * @param changedComponents - What components have been changed in this PR.
+ * @returns What export valid tasks have to be done due to changes in plugins. May be empty.
  */
-function getTasksForPlugins(changedComponents) {
+function getTasksForPlugins(changedComponents: ChangedComponents): Task[] {
   const tasks = [];
 
   const changedPlugins = [...changedComponents.added.exports, ...changedComponents.modified.exports];
 
   for (const changedPlugin of changedPlugins) {
-    const pluginExportTests = plugins.data[changedPlugin].exportTests;
+    const pluginExportTests = plugins.data[changedPlugin].exportTests ?? [];
 
     for (const [manufacturerKey, fixtureKey] of testFixtureKeys) {
       tasks.push(...pluginExportTests.map((testKey) => ({
@@ -180,10 +182,10 @@ function getTasksForPlugins(changedComponents) {
 }
 
 /**
- * @param {object} changedComponents - What components have been changed in this PR.
- * @returns {Task[]} What export valid tasks have to be done due to changes in export tests. May be empty.
+ * @param changedComponents - What components have been changed in this PR.
+ * @returns What export valid tasks have to be done due to changes in export tests. May be empty.
  */
-function getTasksForExportTests(changedComponents) {
+function getTasksForExportTests(changedComponents: ChangedComponents): Task[] {
   const tasks = [];
 
   const changedExportTests = [...changedComponents.added.exportTests, ...changedComponents.modified.exportTests];
@@ -196,10 +198,10 @@ function getTasksForExportTests(changedComponents) {
 }
 
 /**
- * @param {object} changedComponents - What components have been changed in this PR.
- * @returns {Task[]} What export valid tasks have to be done due to changes in fixtures. May be empty.
+ * @param changedComponents - What components have been changed in this PR.
+ * @returns What export valid tasks have to be done due to changes in fixtures. May be empty.
  */
-function getTasksForFixtures(changedComponents) {
+function getTasksForFixtures(changedComponents: ChangedComponents): Task[] {
   const tasks = [];
 
   const fixtures = [...changedComponents.added.fixtures, ...changedComponents.modified.fixtures];
@@ -212,15 +214,17 @@ function getTasksForFixtures(changedComponents) {
 }
 
 /**
- * @param {Task} task - The export valid task to fulfill.
- * @returns {Promise} A promise resolving with an array of message lines.
+ * @param task - The export valid task to fulfill.
+ * @returns A promise resolving with an array of message lines.
  */
-async function getTaskPromise(task) {
-  const plugin = await import(`../../plugins/${task.pluginKey}/export.js`);
-  const { default: test } = await import(`../../plugins/${task.pluginKey}/exportTests/${task.testKey}.js`);
+async function getTaskPromise(task: Task): Promise<string[]> {
+  const plugin = await import(`../../plugins/${task.pluginKey}/export.js`) as ExportPlugin;
+  const { default: test } = await import(`../../plugins/${task.pluginKey}/exportTests/${task.testKey}.js`) as {
+    default: (file: ExportFile, files: readonly ExportFile[]) => void | Promise<void>;
+  };
 
   let emoji = '✔️';
-  const detailListItems = [];
+  const detailListItems: string[] = [];
 
   try {
     const files = await plugin.exportFixtures(
@@ -246,7 +250,7 @@ async function getTaskPromise(task) {
   }
   catch (error) {
     emoji = '❗';
-    detailListItems.push(`Unable to export fixture with ${task.pluginKey} plugin: ${error.message}`);
+    detailListItems.push(`Unable to export fixture with ${task.pluginKey} plugin: ${error instanceof Error ? error.message : String(error)}`);
     isTestErrored = true;
   }
 

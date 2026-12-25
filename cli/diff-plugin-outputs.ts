@@ -2,26 +2,42 @@
 
 import { styleText } from 'util';
 import minimist from 'minimist';
-import diffPluginOutputs from '../lib/diff-plugin-outputs.js';
+import diffPluginOutputs from '../lib/diff-plugin-outputs.ts';
 import importJson from '../lib/import-json.js';
+import type { TestFixtureJson } from '../types/fixtures.ts';
+import type { PluginsJson } from '../types/plugins.ts';
+
+interface CliArguments {
+  readonly plugin?: string;
+  readonly comparePlugin?: string;
+  readonly ref: string;
+  readonly testFix?: boolean;
+  readonly help?: boolean;
+  readonly fixtures: readonly string[];
+}
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns The process exit code.
  */
-async function main() {
-  const plugins = await importJson('../plugins/plugins.json', import.meta.url);
-  const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url);
+async function main(): Promise<number> {
+  const plugins = await importJson('../plugins/plugins.json', import.meta.url) as PluginsJson;
+  const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url) as readonly TestFixtureJson[];
   const testFixtureKeys = testFixtures.map((fixture) => `${fixture.man}/${fixture.key}`);
 
-  const cliArguments = minimist(process.argv.slice(2), {
+  const rawArguments = minimist(process.argv.slice(2), {
     string: ['p', 'c', 'r'],
     boolean: ['t', 'h'],
     alias: { p: 'plugin', c: 'compare-plugin', r: 'ref', t: 'test-fix', h: 'help' },
     default: { r: 'HEAD' },
   });
-  cliArguments.comparePlugin = cliArguments['compare-plugin'];
-  cliArguments.testFix = cliArguments['test-fix'];
-  cliArguments.fixtures = cliArguments._;
+  const cliArguments: CliArguments = {
+    plugin: rawArguments.plugin as string | undefined,
+    comparePlugin: rawArguments['compare-plugin'] as string | undefined,
+    ref: rawArguments.ref as string,
+    testFix: rawArguments['test-fix'] as boolean | undefined,
+    help: rawArguments.help as boolean | undefined,
+    fixtures: rawArguments._,
+  };
 
   const scriptName = import.meta.url.split('/').slice(-2).join('/');
   const exportPlugins = plugins.exportPlugins.join(', ');
@@ -53,20 +69,17 @@ async function main() {
     return 1;
   }
 
-  if (!cliArguments.comparePlugin) {
-    cliArguments.comparePlugin = cliArguments.plugin;
-    cliArguments.c = cliArguments.p;
-  }
+  const comparePlugin = cliArguments.comparePlugin ?? cliArguments.plugin;
 
   if (cliArguments.fixtures.length === 0 && !cliArguments.testFix) {
     console.log(styleText('yellow', '[Warning]'), 'No fixtures specified. See --help for usage.');
   }
 
   try {
-    await diffPluginOutputs(cliArguments.plugin, cliArguments.comparePlugin, cliArguments.ref, cliArguments.testFix ? testFixtureKeys : cliArguments.fixtures);
+    await diffPluginOutputs(cliArguments.plugin, comparePlugin, cliArguments.ref, cliArguments.testFix ? testFixtureKeys : cliArguments.fixtures);
   }
   catch (error) {
-    console.error(styleText('red', '[Error]'), error.message);
+    console.error(styleText('red', '[Error]'), error instanceof Error ? error.message : String(error));
     return 1;
   }
 

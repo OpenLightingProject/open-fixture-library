@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { styleText } from 'util';
 import { Octokit } from '@octokit/rest';
+/** @import { ChangedComponents, ReviewComment } from '../../types/github.js' */
 
 const requiredEnvironmentVariables = [
   'GITHUB_USER_TOKEN',
@@ -20,15 +21,6 @@ let githubClient;
 let repositoryOwner;
 let repositoryName;
 let prData;
-
-/**
- * @typedef {object} ReviewComment
- * @property {string} path - File path (relative to the repo root) the comment is anchored to.
- * @property {number} line - 1-indexed line number in the new version of the file.
- * @property {'LEFT' | 'RIGHT'} [side] - Diff side. Defaults to 'RIGHT' if omitted.
- * @property {string} body - The comment body. May contain a `suggestion` code block.
- * @property {boolean} isIncludedInDiffHunk - Whether the comment's line is in a diff hunk.
- */
 
 /**
  * Checks if the environment variables for GitHub operations are correct.
@@ -75,7 +67,7 @@ export async function init() {
 }
 
 /**
- * @returns {Promise} A Promise that resolves to an object which describes the OFL components changed in this pull request.
+ * @returns {Promise<ChangedComponents>} A Promise that resolves to an object which describes the OFL components changed in this pull request.
  */
 export async function fetchChangedComponents() {
   // fetch all changed files

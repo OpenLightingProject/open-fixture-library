@@ -8,9 +8,8 @@ const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
 
 /**
  * Build the project and verify that no uncommitted changes were produced.
- * @returns {number} The process exit code.
  */
-function main() {
+function main(): number {
   try {
     childProcess.execSync('npm run build', {
       cwd: projectDirectory,
