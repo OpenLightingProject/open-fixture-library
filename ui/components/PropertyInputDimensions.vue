@@ -1,6 +1,6 @@
 <template>
   <span class="dimensions">
-    <Validate :state="formstate" tag="span">
+    <EditorField :value="x" tag="span">
       <PropertyInputNumber
         ref="xInput"
         v-model="x"
@@ -10,9 +10,9 @@
         :hint="hints[0]"
         @focus="onFocus()"
         @blur="onBlur($event)" />
-    </Validate>
+    </EditorField>
     &times;
-    <Validate :state="formstate" tag="span">
+    <EditorField :value="y" tag="span">
       <PropertyInputNumber
         v-model="y"
         :name="`${name}-y`"
@@ -21,9 +21,9 @@
         :hint="hints[1]"
         @focus="onFocus()"
         @blur="onBlur($event)" />
-    </Validate>
+    </EditorField>
     &times;
-    <Validate :state="formstate" tag="span">
+    <EditorField :value="z" tag="span">
       <PropertyInputNumber
         v-model="z"
         :name="`${name}-z`"
@@ -32,17 +32,19 @@
         :hint="hints[2]"
         @focus="onFocus()"
         @blur="onBlur($event)" />
-    </Validate>
+    </EditorField>
     {{ unit }}
   </span>
 </template>
 
 <script>
 import { arrayProp, booleanProp, objectProp, stringProp } from 'vue-ts-types';
+import EditorField from './editor/EditorField.vue';
 import PropertyInputNumber from './PropertyInputNumber.vue';
 
 export default {
   components: {
+    EditorField,
     PropertyInputNumber,
   },
   model: {
@@ -56,7 +58,6 @@ export default {
     unit: stringProp().optional,
     required: booleanProp().withDefault(false),
     name: stringProp().required,
-    formstate: objectProp().required,
   },
   emits: {
     'update:model-value': (dimensions) => true,

@@ -9,7 +9,7 @@
 
     <OflSvg :name="linkTypeIconNames[link.type]" />
 
-    <Validate :state="formstate" tag="span">
+    <EditorField :value="url" tag="span">
       <PropertyInputText
         v-model="url"
         :name="`links-${link.uuid}`"
@@ -17,7 +17,7 @@
         type="url"
         :hint="placeholder"
         required />
-    </Validate>
+    </EditorField>
 
     <button
       v-if="canRemove"
@@ -54,6 +54,7 @@ import { booleanProp, objectProp } from 'vue-ts-types';
 import { linksProperties, schemaDefinitions } from '../../../lib/schema-properties.js';
 import fixtureLinkTypes from '../../assets/scripts/fixture-link-types.js';
 import PropertyInputText from '../PropertyInputText.vue';
+import EditorField from './EditorField.vue';
 
 const placeholders = {
   manual: 'e.g. https://example.org/fixture/manual.pdf',
@@ -64,12 +65,12 @@ const placeholders = {
 
 export default {
   components: {
+    EditorField,
     PropertyInputText,
   },
   props: {
     link: objectProp().required,
     canRemove: booleanProp().required,
-    formstate: objectProp().required,
   },
   emits: {
     'set-type': (type) => true,

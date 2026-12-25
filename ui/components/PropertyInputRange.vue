@@ -1,6 +1,6 @@
 <template>
   <span class="range">
-    <Validate :state="formstate" tag="span">
+    <EditorField :value="start" tag="span">
       <PropertyInputNumber
         ref="firstInput"
         v-model="start"
@@ -13,9 +13,9 @@
         lazy
         @focus="onFocus($event)"
         @blur="onBlur($event)" />
-    </Validate>
+    </EditorField>
     …
-    <Validate :state="formstate" tag="span">
+    <EditorField :value="end" tag="span">
       <PropertyInputNumber
         v-model="end"
         :name="`${name}-end`"
@@ -27,17 +27,19 @@
         lazy
         @focus="onFocus($event)"
         @blur="onBlur($event)" />
-    </Validate>
+    </EditorField>
     {{ unit }}
   </span>
 </template>
 
 <script>
 import { arrayProp, booleanProp, numberProp, objectProp, stringProp } from 'vue-ts-types';
+import EditorField from './editor/EditorField.vue';
 import PropertyInputNumber from './PropertyInputNumber.vue';
 
 export default {
   components: {
+    EditorField,
     PropertyInputNumber,
   },
   model: {
@@ -54,7 +56,6 @@ export default {
     schemaProperty: objectProp().required,
     unit: stringProp().optional,
     required: booleanProp().withDefault(false),
-    formstate: objectProp().required,
   },
   emits: {
     'update:model-value': (range) => true,

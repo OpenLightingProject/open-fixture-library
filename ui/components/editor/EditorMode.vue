@@ -65,8 +65,8 @@
 
     <h3>DMX channels</h3>
 
-    <Validate
-      :state="formstate"
+    <EditorField
+      :value="mode.channels"
       :custom="{ 'no-empty-channel-list': channelListNotEmpty }"
       tag="div"
       class="mode-channels">
@@ -121,17 +121,14 @@
         </li>
       </VueDraggable>
       <!-- eslint-enable vue/v-on-event-hyphenation -->
-      <FieldMessages
-        :state="formstate"
+      <EditorFieldMessages
         :name="`mode-${index}-channels`"
-        show="$submitted"
-        tag="div"
-        class="error-message">
+        show="$submitted">
         <template #no-empty-channel-list>
           <div>A mode must contain at least one channel.</div>
         </template>
-      </FieldMessages>
-    </Validate>
+      </EditorFieldMessages>
+    </EditorField>
 
     <a href="#add-channel" class="button primary" @click.prevent="addChannel()">add channel</a>
 
@@ -211,11 +208,15 @@ import { constants } from '../../assets/scripts/editor-utilities.js';
 import LabeledInput from '../LabeledInput.vue';
 import PropertyInputNumber from '../PropertyInputNumber.vue';
 import PropertyInputText from '../PropertyInputText.vue';
+import EditorField from './EditorField.vue';
+import EditorFieldMessages from './EditorFieldMessages.vue';
 import EditorPhysical from './EditorPhysical.vue';
 
 export default {
   components: {
     VueDraggable,
+    EditorField,
+    EditorFieldMessages,
     EditorPhysical,
     LabeledInput,
     PropertyInputNumber,

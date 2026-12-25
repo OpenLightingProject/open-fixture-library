@@ -8,14 +8,13 @@
     @show="onChannelDialogOpen()"
     @hide="onChannelDialogClose()">
 
-    <VueForm
-      :state="formstate"
+    <EditorForm
+      ref="editorForm"
       action="#"
-      @submit.prevent="onSubmit()">
+      @submit="onSubmit($event)">
 
       <div v-if="channel.editMode === `add-existing`" class="existing-channel-input-container">
         <LabeledInput
-          :formstate="formstate"
           name="existingChannelUuid"
           multiple-inputs>
           <input
@@ -48,7 +47,7 @@
       </div>
 
       <div v-else>
-        <LabeledInput :formstate="formstate" name="name" label="Name">
+        <LabeledInput name="name" label="Name">
           <PropertyInputText
             v-model="channel.name"
             :schema-property="channelProperties.name"
@@ -108,7 +107,7 @@
           <option>Reserved</option>
         </datalist>
 
-        <LabeledInput :formstate="formstate" name="resolution" label="Channel resolution">
+        <LabeledInput name="resolution" label="Channel resolution">
           <!-- eslint-disable-next-line vuejs-accessibility/no-onchange -- @change is fine here, as the action is non-destructive -->
           <select v-model="channel.resolution" name="resolution" @change="onResolutionChanged()">
             <option :value="constants.RESOLUTION_8BIT">8 bit (No fine channels)</option>
@@ -119,7 +118,6 @@
 
         <LabeledInput
           v-if="channel.resolution > constants.RESOLUTION_8BIT"
-          :formstate="formstate"
           name="dmxValueResolution"
           label="DMX value resolution">
           <!-- eslint-disable-next-line vuejs-accessibility/no-onchange -- @change is fine here, as the action is non-destructive -->
@@ -135,7 +133,6 @@
         </LabeledInput>
 
         <LabeledInput
-          :formstate="formstate"
           multiple-inputs
           name="defaultValue"
           label="Default DMX value">
@@ -178,7 +175,6 @@
             ref="capabilities"
             :key="cap.uuid"
             :channel="channel"
-            :formstate="formstate"
             :capability-index="index"
             :resolution="channel.dmxValueResolution"
             @insert-capability-before="insertEmptyCapability(index)"
@@ -195,7 +191,6 @@
         <h3>Advanced channel settings</h3>
 
         <LabeledInput
-          :formstate="formstate"
           multiple-inputs
           name="highlightValue"
           label="Highlight DMX value">
@@ -208,14 +203,14 @@
             name="highlightValue" />
         </LabeledInput>
 
-        <LabeledInput :formstate="formstate" name="constant" label="Constant?">
+        <LabeledInput name="constant" label="Constant?">
           <PropertyInputBoolean
             v-model="channel.constant"
             name="constant"
             label="Channel is fixed to default DMX value" />
         </LabeledInput>
 
-        <LabeledInput :formstate="formstate" name="precedence" label="Precedence">
+        <LabeledInput name="precedence" label="Precedence">
           <PropertyInputSelect
             v-model="channel.precedence"
             :schema-property="channelProperties.precedence"
@@ -228,7 +223,7 @@
         <button :disabled="channel.wizard.show" type="submit" class="primary">{{ submitButtonTitle }}</button>
       </div>
 
-    </VueForm>
+    </EditorForm>
 
   </A11yDialog>
 </template>
@@ -315,7 +310,6 @@ import {
   constants,
   getEmptyCapability,
   getEmptyFineChannel,
-  getEmptyFormState,
   getSanitizedChannel,
   isCapabilityChanged,
   isChannelChanged,
@@ -329,9 +323,11 @@ import PropertyInputSelect from '../PropertyInputSelect.vue';
 import PropertyInputText from '../PropertyInputText.vue';
 import EditorCapability from './EditorCapability.vue';
 import EditorCapabilityWizard from './EditorCapabilityWizard.vue';
+import EditorForm from './EditorForm.vue';
 
 export default {
   components: {
+    EditorForm,
     A11yDialog,
     EditorCapability,
     EditorCapabilityWizard,
@@ -352,7 +348,6 @@ export default {
   },
   data() {
     return {
-      formstate: getEmptyFormState(),
       restored: false,
       channelChanged: false,
       channelProperties,
@@ -680,12 +675,16 @@ export default {
       }
     },
 
-    onSubmit() {
+    /**
+     * @param {boolean} [isValid] - Whether the editor form is already validated.
+     */
+    async onSubmit(isValid) {
       if (this.channel.wizard.show) {
         return;
       }
 
-      if (this.formstate.$invalid) {
+      if (!(isValid ?? this.$refs.editorForm.validateAll())) {
+        await this.$nextTick();
         scrollToFirstInvalidField(this.$el);
         return;
       }
@@ -791,7 +790,7 @@ export default {
       this.$emit('reset-channel');
 
       await this.$nextTick();
-      this.formstate._reset(); // resets validation status
+      this.$refs.editorForm.reset();
     },
 
     /**
