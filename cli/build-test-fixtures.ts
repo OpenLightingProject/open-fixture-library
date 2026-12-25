@@ -32,41 +32,107 @@ const fixtureFeaturesDirectoryUrl = new URL('../lib/fixture-features/', import.m
 const jsonPath = fileURLToPath(new URL('../tests/test-fixtures.json', import.meta.url));
 const markdownPath = fileURLToPath(new URL('../tests/test-fixtures.md', import.meta.url));
 
-const register = await importJson('../fixtures/register.json', import.meta.url) as {
-  readonly filesystem: Readonly<Record<string, JsonObject>>;
-};
+/**
+ * @returns The process exit code.
+ */
+async function main(): Promise<number> {
+  try {
+    const register = await importJson('../fixtures/register.json', import.meta.url) as {
+      readonly filesystem: Readonly<Record<string, JsonObject>>;
+    };
 
-const allFixtureFeatures = await getFixtureFeatures();
-const featuresUsed: Record<string, number> = Object.fromEntries(
-  allFixtureFeatures.map((feature) => [feature.id, 0]),
-);
+    const allFixtureFeatures = await getFixtureFeatures();
+    const featuresUsed: Record<string, number> = Object.fromEntries(
+      allFixtureFeatures.map((feature) => [feature.id, 0]),
+    );
 
-let fixtureFeatureResults: FixtureFeatureResult[] = [];
+    let fixtureFeatureResults: FixtureFeatureResult[] = [];
 
-for (const manufacturerFixture of Object.keys(register.filesystem)) {
-  const [manufacturerKey, fixtureKey] = manufacturerFixture.split('/', 2);
+    for (const manufacturerFixture of Object.keys(register.filesystem)) {
+      const [manufacturerKey, fixtureKey] = manufacturerFixture.split('/', 2);
 
-  // pre-process data
-  const fixture = await fixtureFromRepository(manufacturerKey, fixtureKey);
-  const fixtureResult: FixtureFeatureResult = {
-    man: manufacturerKey,
-    key: fixtureKey,
-    name: fixture.name,
-    features: [],
-  };
+      // pre-process data
+      const fixture = await fixtureFromRepository(manufacturerKey, fixtureKey);
+      const fixtureResult: FixtureFeatureResult = {
+        man: manufacturerKey,
+        key: fixtureKey,
+        name: fixture.name,
+        features: [],
+      };
 
-  // check all features
-  await addMatchingFeatures(fixture, fixtureResult);
+      // check all features
+      await addMatchingFeatures(fixture, fixtureResult, allFixtureFeatures, featuresUsed);
 
-  fixtureFeatureResults.push(fixtureResult);
+      fixtureFeatureResults.push(fixtureResult);
+    }
+
+    // first fixtures are more likely to be filtered out, so we start with the ones with the fewest features
+    fixtureFeatureResults.sort((a, b) => (
+      a.features.length === b.features.length
+        ? `${a.man}/${a.key}`.localeCompare(`${b.man}/${b.key}`, 'en')
+        : a.features.length - b.features.length
+    ));
+
+    // filter out
+    fixtureFeatureResults = fixtureFeatureResults.filter((fixture) => {
+      for (const feature of fixture.features) {
+        // this is the only remaining fixture with that feature -> keep it
+        if (featuresUsed[feature] === 1) {
+          return true;
+        }
+      }
+      // has no new features -> filter out
+      for (const feature of fixture.features) {
+        featuresUsed[feature]--;
+      }
+      return false;
+    });
+
+    // original alphabetic ordering
+    fixtureFeatureResults.sort((a, b) => {
+      return `${a.man}/${a.key}`.localeCompare(`${b.man}/${b.key}`, 'en');
+    });
+
+    console.log(styleText('yellow', 'Generated list of test fixtures:'));
+    for (const fixture of fixtureFeatureResults) {
+      console.log(` - ${fixture.man}/${fixture.key}`);
+    }
+
+    try {
+      await writeFile(jsonPath, `${JSON.stringify(fixtureFeatureResults, null, 2)}\n`, 'utf-8');
+      console.log(styleText('green', '[Success]'), `Updated ${jsonPath}`);
+
+      await writeFile(markdownPath, await getMarkdownCode(fixtureFeatureResults, allFixtureFeatures), 'utf-8');
+      console.log(styleText('green', '[Success]'), `Updated ${markdownPath}`);
+    }
+    catch (error) {
+      console.error(styleText('red', '[Fail]'), 'Could not write test fixtures file:', error);
+      return 1;
+    }
+
+    return 0;
+  }
+  catch (error) {
+    console.error(styleText('red', '[Error]'), error instanceof Error ? error.message : String(error));
+    return 1;
+  }
 }
+
+process.exitCode = await main();
 
 /**
  * Adds the IDs of all fixture features that the given fixture supports to the result.
  * @param fixture - The fixture to check.
  * @param fixtureResult - The result object to add matching feature IDs to.
+ * @param allFixtureFeatures - All defined fixture features.
+ * @param featuresUsed - Feature usage counts by feature ID.
  */
-async function addMatchingFeatures(fixture: Fixture, fixtureResult: FixtureFeatureResult): Promise<void> {
+async function addMatchingFeatures(
+  fixture: Fixture,
+  fixtureResult: FixtureFeatureResult,
+  allFixtureFeatures: readonly FixtureFeature[],
+  featuresUsed: Record<string, number>,
+): Promise<void> {
   for (const fixtureFeature of allFixtureFeatures) {
     if (!await fixtureFeature.hasFeature(fixture)) {
       continue;
@@ -75,50 +141,6 @@ async function addMatchingFeatures(fixture: Fixture, fixtureResult: FixtureFeatu
     fixtureResult.features.push(fixtureFeature.id);
     featuresUsed[fixtureFeature.id]++;
   }
-}
-
-// first fixtures are more likely to be filtered out, so we start with the ones with the fewest features
-fixtureFeatureResults.sort((a, b) => (
-  a.features.length === b.features.length
-    ? `${a.man}/${a.key}`.localeCompare(`${b.man}/${b.key}`, 'en')
-    : a.features.length - b.features.length
-));
-
-// filter out
-fixtureFeatureResults = fixtureFeatureResults.filter((fixture) => {
-  for (const feature of fixture.features) {
-    // this is the only remaining fixture with that feature -> keep it
-    if (featuresUsed[feature] === 1) {
-      return true;
-    }
-  }
-  // has no new features -> filter out
-  for (const feature of fixture.features) {
-    featuresUsed[feature]--;
-  }
-  return false;
-});
-
-// original alphabetic ordering
-fixtureFeatureResults.sort((a, b) => {
-  return `${a.man}/${a.key}`.localeCompare(`${b.man}/${b.key}`, 'en');
-});
-
-console.log(styleText('yellow', 'Generated list of test fixtures:'));
-for (const fixture of fixtureFeatureResults) {
-  console.log(` - ${fixture.man}/${fixture.key}`);
-}
-
-try {
-  await writeFile(jsonPath, `${JSON.stringify(fixtureFeatureResults, null, 2)}\n`, 'utf-8');
-  console.log(styleText('green', '[Success]'), `Updated ${jsonPath}`);
-
-  await writeFile(markdownPath, await getMarkdownCode(fixtureFeatureResults, allFixtureFeatures), 'utf-8');
-  console.log(styleText('green', '[Success]'), `Updated ${markdownPath}`);
-}
-catch (error) {
-  console.error(styleText('red', '[Fail]'), 'Could not write test fixtures file:', error);
-  process.exitCode = 1;
 }
 
 /**
