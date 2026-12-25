@@ -82,6 +82,7 @@ async function main(): Promise<number> {
       catch (error) {
         console.log(fixtureJsonStringify(result));
         console.error(`Error creating pull request: ${error instanceof Error ? error.message : String(error)}`);
+        return 1;
       }
     }
     else {
