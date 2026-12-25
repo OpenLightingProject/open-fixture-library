@@ -230,6 +230,7 @@ export function createEditorForm() {
 /**
  * Registers a field with the editor form provided by the closest EditorForm.
  * @param {EditorField} field - The field definition.
+ * @returns {{ form: EditorFormApi | null, markTouched: function(): void }} The form and helpers for the field.
  */
 export function useEditorFormField(field) {
   const editorForm = /** @type {EditorFormApi | null} */ (inject(EDITOR_FORM_KEY, null));
@@ -282,4 +283,9 @@ export function useEditorFormField(field) {
       },
     );
   }
+
+  return {
+    form: editorForm,
+    markTouched: () => editorForm?.markTouched(field.name),
+  };
 }

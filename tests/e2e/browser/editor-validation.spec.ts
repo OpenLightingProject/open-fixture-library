@@ -21,6 +21,17 @@ test('empty editor submission shows the existing validation messages', async ({ 
   await expect(page.locator('#submit-dialog')).toBeHidden();
 });
 
+test('empty import form shows validation messages on submit', async ({ page }) => {
+  await page.goto('/import-fixture-file', { waitUntil: 'load' });
+  await page.waitForSelector('form.only-js');
+  await page.click('form.only-js button[type=submit]');
+
+  await expect(page.locator('section.plugin .error-message')).toContainText('Please select a value.');
+  await expect(page.locator('section.file .error-message')).toContainText('Please fill out this field.');
+  await expect(page.locator('section.author .error-message')).toContainText('Please fill out this field.');
+  await expect(page.locator('select[name="plugin"]')).toBeFocused();
+});
+
 test('valid editor data reaches the fixture preview', async ({ page }) => {
   await openEditor(page);
   await fillFixtureBasics(page, 'Test Fixture');

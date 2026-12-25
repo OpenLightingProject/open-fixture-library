@@ -1,8 +1,8 @@
 <template>
-  <Validate
-    v-if="formstate"
-    :state="formstate"
-    :custom="customValidators"
+  <component
+    :is="validationWrapper"
+    v-if="editorForm || formstate"
+    v-bind="validationWrapperProps"
     :tag="multipleInputs ? 'div' : 'label'">
 
     <LabeledValue :name="name">
@@ -54,7 +54,7 @@
 
     </LabeledValue>
 
-  </Validate>
+  </component>
 
   <label v-else>
     <LabeledValue>
@@ -70,12 +70,18 @@
 </template>
 
 <script>
-import { booleanProp, objectProp, stringProp } from 'vue-ts-types';
+import { anyProp, arrayProp, booleanProp, objectProp, stringProp } from 'vue-ts-types';
+import { EDITOR_FORM_KEY } from '../utils/editor-form.js';
+import EditorField from './editor/EditorField.vue';
 import LabeledValue from './LabeledValue.vue';
 
 export default {
   components: {
+    EditorField,
     LabeledValue,
+  },
+  inject: {
+    editorForm: { from: EDITOR_FORM_KEY, default: null },
   },
   props: {
     /** The internal name of the input field, used for state tracking. */
@@ -93,14 +99,63 @@ export default {
      * If true, renders a `div` instead of a `label` to avoid browser issues (e.g., Safari).
      */
     multipleInputs: booleanProp().withDefault(false),
+    /** The value registered with the editor form, if it is used. */
+    fieldValue: anyProp(),
+    /** The rules registered with the editor form, if it is used. */
+    fieldRules: arrayProp().withDefault(() => []),
   },
   computed: {
+    validationWrapper() {
+      return this.editorForm ? 'EditorField' : 'Validate';
+    },
+    validationWrapperProps() {
+      if (this.editorForm) {
+        return {
+          name: this.name,
+          value: this.fieldValue,
+          rules: this.fieldRules,
+        };
+      }
+
+      return {
+        state: this.formstate,
+        custom: this.customValidators,
+      };
+    },
     /**
      * Retrieves the specific state object for this field from the global formstate.
      * Handles nested fields and prevents access errors if formstate is not yet initialized.
      * @returns {object|null} The field's state object or null if not found.
      */
     fieldState() {
+      if (this.editorForm) {
+        const state = this.editorForm.state;
+        let errorFieldName = this.name;
+        let error = state.errors[errorFieldName];
+        let isTouched = Boolean(state.touched[errorFieldName]);
+
+        if (!error && this.name) {
+          const subField = state.fields.find((field) => field.name !== this.name
+            && field.name.startsWith(this.name)
+            && state.errors[field.name]
+            && (state.touched[field.name] || state.submitted));
+
+          if (subField) {
+            errorFieldName = subField.name;
+            error = state.errors[errorFieldName];
+            isTouched = Boolean(state.touched[errorFieldName]);
+          }
+        }
+
+        return {
+          $attrs: state.ruleAttributes[errorFieldName] ?? {},
+          $error: error ? { [error]: true } : {},
+          $submitted: state.submitted,
+          $touched: isTouched,
+          $valid: !error,
+        };
+      }
+
       if (!this.formstate) {
         return null;
       }
