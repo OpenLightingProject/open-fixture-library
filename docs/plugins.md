@@ -14,7 +14,7 @@ node cli/import-fixture.js -p <plugin> <filename>
 node cli/import-fixture.js -h # Help message
 
 # Export
-node cli/export-fixture.js -p <plugin> <fixture> [<more fixtures>]
+node cli/export-fixture.ts -p <plugin> <fixture> [<more fixtures>]
 ```
 
 ## Exporting
