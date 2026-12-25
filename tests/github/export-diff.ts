@@ -22,9 +22,9 @@ interface ChangeFlags {
 }
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns The process exit code.
  */
-async function main() {
+async function main(): Promise<number> {
   // generate diff tasks describing the diffed plugins, fixtures and the reason for diffing (which component has changed)
   try {
     await pullRequest.checkEnv();
@@ -200,7 +200,7 @@ async function getDiffTasks(changedComponents: ChangedComponents): Promise<Task[
  * @param task - The export diff task to fulfill.
  * @returns An array of message lines.
  */
-async function performTask(task: Readonly<Task>): Promise<string[]> {
+async function performTask(task: Task): Promise<string[]> {
   const output = await diffPluginOutputs(task.currentPluginKey, task.comparePluginKey, process.env.GITHUB_PR_BASE_REF ?? '', [task.manufacturerFixture]);
   const changeFlags = getChangeFlags(output);
   const emoji = getEmoji(changeFlags);
@@ -260,7 +260,7 @@ async function performTask(task: Readonly<Task>): Promise<string[]> {
  * @param diffOutput - Output object from {@link diffPluginOutputs}.
  * @returns Object with change flags.
  */
-function getChangeFlags(diffOutput: Readonly<PluginDiffOutput>): ChangeFlags {
+function getChangeFlags(diffOutput: PluginDiffOutput): ChangeFlags {
   const hasRemoved = diffOutput.removedFiles.length > 0;
   const hasAdded = diffOutput.addedFiles.length > 0;
   const hasChanged = Object.keys(diffOutput.changedFiles).length > 0;
@@ -277,7 +277,7 @@ function getChangeFlags(diffOutput: Readonly<PluginDiffOutput>): ChangeFlags {
  * @param changeFlags - Object with flags that tell what changed.
  * @returns String containing a GitHub emoji depicting the changes.
  */
-function getEmoji(changeFlags: Readonly<ChangeFlags>): string {
+function getEmoji(changeFlags: ChangeFlags): string {
   if (changeFlags.nothingChanged) {
     return '💤';
   }

@@ -65,10 +65,14 @@ async function addFixturesToRegister(
       const fixtureKey = path.basename(filename, '.json');
       const fixtureData = await importJson(`${manufacturerKey}/${filename}`, fixturesPath) as JsonObject & {
         readonly $schema: string;
-        readonly redirectTo: string;
+        readonly redirectTo?: string;
       };
 
       if (fixtureData.$schema.endsWith('/fixture-redirect.json')) {
+        if (fixtureData.redirectTo === undefined) {
+          throw new Error(`Fixture ${manufacturerKey}/${filename} is missing 'redirectTo'.`);
+        }
+
         const redirectToData = await importJson(`${fixtureData.redirectTo}.json`, fixturesPath) as JsonObject & {
           readonly categories: readonly string[];
         };

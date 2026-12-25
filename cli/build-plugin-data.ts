@@ -171,9 +171,14 @@ async function readPluginExport(pluginKey: string): Promise<boolean> {
 async function readPluginExportTests(pluginKey: string): Promise<boolean> {
   try {
     const exportTestFiles = await readdir(new URL(`${pluginKey}/exportTests/`, pluginDirectoryUrl));
+    const pluginExportTests = plugins.data[pluginKey].exportTests;
+    if (!pluginExportTests && exportTestFiles.length > 0) {
+      throw new Error('plugin does not support exporting.');
+    }
+
     for (const test of exportTestFiles) {
       const testKey = path.basename(test, path.extname(test));
-      plugins.data[pluginKey].exportTests?.push(testKey);
+      pluginExportTests?.push(testKey);
     }
     return true;
   }

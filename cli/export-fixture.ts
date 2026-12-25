@@ -101,7 +101,7 @@ process.exitCode = await main();
  * @param cliArguments - Command line interface arguments parsed by minimist.
  * @returns The exit code if the script should stop, or null to continue.
  */
-async function checkCliArguments(cliArguments: Readonly<CliArguments>): Promise<number | null> {
+async function checkCliArguments(cliArguments: CliArguments): Promise<number | null> {
   const helpMessage = [
     `Usage: ${process.argv[1]} -p <plugin name> [ -a | <fixture> [<more fixtures>] ]`,
     'Options:',

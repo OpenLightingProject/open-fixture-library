@@ -79,7 +79,7 @@ async function main(): Promise<number> {
     await diffPluginOutputs(cliArguments.plugin, comparePlugin, cliArguments.ref, cliArguments.testFix ? testFixtureKeys : cliArguments.fixtures);
   }
   catch (error) {
-    console.error(styleText('red', '[Error]'), error instanceof Error ? error.message : String(error));
+    console.error(styleText('red', '[Error]'), error);
     return 1;
   }
 

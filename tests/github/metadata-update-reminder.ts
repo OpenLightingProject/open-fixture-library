@@ -6,9 +6,9 @@ import type { ReviewComment } from '../../types/github.ts';
 import * as pullRequest from './pull-request.js';
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns The process exit code.
  */
-async function main() {
+async function main(): Promise<number> {
   try {
     await pullRequest.checkEnv();
     await pullRequest.init();

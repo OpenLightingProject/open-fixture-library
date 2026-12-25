@@ -59,9 +59,9 @@ const uniqueValues: UniqueValues = {
 const fixtureDirectoryUrl = new URL('../fixtures/', import.meta.url);
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns The process exit code.
  */
-async function main() {
+async function main(): Promise<number> {
   // print help and exit on -h or no fixtures given.
   if (cliArguments.help || (fixturePaths.length === 0 && !cliArguments.a)) {
     console.log(helpMessage);
@@ -234,7 +234,7 @@ async function checkManufacturers(): Promise<FixtureResult> {
 /**
  * @param result - The result object for a single file.
  */
-function printFileResult(result: Readonly<FixtureResult>): void {
+function printFileResult(result: FixtureResult): void {
   const isFailed = result.errors.length > 0;
 
   console.log(

@@ -34,6 +34,7 @@ export interface PluginData {
   readonly importPluginVersion?: string;
   readonly exportPluginVersion?: string;
   readonly exportTests?: readonly string[];
+  readonly outdated?: boolean;
   readonly newPlugin?: string;
 }
 

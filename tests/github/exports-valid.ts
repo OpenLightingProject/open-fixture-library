@@ -22,9 +22,9 @@ let testFixtureKeys: [string, string][];
 let isTestErrored = false;
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns The process exit code.
  */
-async function main() {
+async function main(): Promise<number> {
   try {
     await pullRequest.checkEnv();
     await pullRequest.init();
