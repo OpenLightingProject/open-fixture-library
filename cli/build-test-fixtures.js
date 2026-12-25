@@ -115,6 +115,7 @@ try {
 }
 catch (error) {
   console.error(styleText('red', '[Fail]'), 'Could not write test fixtures file:', error);
+  process.exitCode = 1;
 }
 
 /**
@@ -145,8 +146,7 @@ async function getFixtureFeatures() {
       // check uniqueness of id
       const isDuplicateFeatureId = fixtureFeatures.some((feature) => feature.id === fixtureFeature.id);
       if (isDuplicateFeatureId) {
-        console.error(styleText('red', '[Error]'), `Fixture feature id '${fixtureFeature.id}' is used multiple times.`);
-        process.exit(1);
+        throw new Error(`Fixture feature id '${fixtureFeature.id}' is used multiple times.`);
       }
 
       fixtureFeatures.push(fixtureFeature);

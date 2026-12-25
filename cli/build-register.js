@@ -12,29 +12,36 @@ let manufacturers;
 
 const fixturesPath = fileURLToPath(new URL('../fixtures/', import.meta.url));
 
-try {
-  manufacturers = await importJson('../fixtures/manufacturers.json', import.meta.url);
-  register = new Register(manufacturers);
+/**
+ * @returns {Promise<number>} The process exit code.
+ */
+async function main() {
+  try {
+    manufacturers = await importJson('../fixtures/manufacturers.json', import.meta.url);
+    register = new Register(manufacturers);
 
-  await addFixturesToRegister();
-}
-catch (readError) {
-  console.error('Read error:', readError);
-  process.exit(1);
+    await addFixturesToRegister();
+  }
+  catch (readError) {
+    console.error('Read error:', readError);
+    return 1;
+  }
+
+  const registerFilename = path.join(fixturesPath, (process.argv.length === 3 ? process.argv[2] : 'register.json'));
+  const fileContents = `${JSON.stringify(register.getAsSortedObject(), null, 2)}\n`;
+
+  try {
+    await writeFile(registerFilename, fileContents, 'utf-8');
+    console.log(styleText('green', '[Success]'), 'Updated register file', registerFilename);
+    return 0;
+  }
+  catch (error) {
+    console.error(styleText('red', '[Fail]'), 'Could not write register file.', error);
+    return 1;
+  }
 }
 
-const registerFilename = path.join(fixturesPath, (process.argv.length === 3 ? process.argv[2] : 'register.json'));
-const fileContents = `${JSON.stringify(register.getAsSortedObject(), null, 2)}\n`;
-
-try {
-  await writeFile(registerFilename, fileContents, 'utf-8');
-  console.log(styleText('green', '[Success]'), 'Updated register file', registerFilename);
-  process.exit(0);
-}
-catch (error) {
-  console.error(styleText('red', '[Fail]'), 'Could not write register file.', error);
-  process.exit(1);
-}
+process.exitCode = await main();
 
 /**
  * Loop through all manufacturer directories and fixture files and add them to the register.

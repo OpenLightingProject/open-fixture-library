@@ -16,47 +16,59 @@ const allPreviousVersions = {};
 
 const pluginDirectoryUrl = new URL('../plugins/', import.meta.url);
 
-const directoryEntries = await readdir(pluginDirectoryUrl, { withFileTypes: true });
-const pluginKeys = directoryEntries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+/**
+ * @returns {Promise<number>} The process exit code.
+ */
+async function main() {
+  const directoryEntries = await readdir(pluginDirectoryUrl, { withFileTypes: true });
+  const pluginKeys = directoryEntries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
 
-for (const pluginKey of pluginKeys) {
-  plugins.data[pluginKey] = {};
+  for (const pluginKey of pluginKeys) {
+    plugins.data[pluginKey] = {};
 
-  await readPluginJson(pluginKey);
-  await readPluginImport(pluginKey);
-  await readPluginExport(pluginKey);
-  await readPluginExportTests(pluginKey);
-}
-
-for (const [key, data] of Object.entries(allPreviousVersions)) {
-  if (key in plugins.data) {
-    plugins.data[key].newPlugin = data.newPlugin;
+    if (
+      !await readPluginJson(pluginKey)
+      || !await readPluginImport(pluginKey)
+      || !await readPluginExport(pluginKey)
+      || !await readPluginExportTests(pluginKey)
+    ) {
+      return 1;
+    }
   }
-  else {
-    plugins.data[key] = data;
+
+  for (const [key, data] of Object.entries(allPreviousVersions)) {
+    if (key in plugins.data) {
+      plugins.data[key].newPlugin = data.newPlugin;
+    }
+    else {
+      plugins.data[key] = data;
+    }
+  }
+
+  // sort plugin data object by key
+  plugins.data = Object.fromEntries(
+    Object.entries(plugins.data).toSorted(([a], [b]) => a.localeCompare(b)),
+  );
+
+  const filePath = fileURLToPath(new URL('plugins.json', pluginDirectoryUrl));
+
+  try {
+    await writeFile(filePath, `${JSON.stringify(plugins, null, 2)}\n`, 'utf-8');
+    console.log(styleText('green', '[Success]'), 'Updated plugin data file', filePath);
+    return 0;
+  }
+  catch (error) {
+    console.error(styleText('red', '[Fail]'), 'Could not write plugin data file.', error);
+    return 1;
   }
 }
 
-// sort plugin data object by key
-plugins.data = Object.fromEntries(
-  Object.entries(plugins.data).toSorted(([a], [b]) => a.localeCompare(b)),
-);
-
-const filePath = fileURLToPath(new URL('plugins.json', pluginDirectoryUrl));
-
-try {
-  await writeFile(filePath, `${JSON.stringify(plugins, null, 2)}\n`, 'utf-8');
-  console.log(styleText('green', '[Success]'), 'Updated plugin data file', filePath);
-  process.exit(0);
-}
-catch (error) {
-  console.error(styleText('red', '[Fail]'), 'Could not write plugin data file.', error);
-  process.exit(1);
-}
+process.exitCode = await main();
 
 /**
  * Reads information from the plugin's `plugin.json` file into `plugins` and `allPreviousVersions`.
  * @param {string} pluginKey - The plugin key.
+ * @returns {Promise<boolean>} Whether the file was read successfully.
  */
 async function readPluginJson(pluginKey) {
   try {
@@ -72,37 +84,42 @@ async function readPluginJson(pluginKey) {
         };
       }
     }
+
+    return true;
   }
   catch (error) {
     console.error(`Plugin ${pluginKey} does not contain a valid plugin.json file:`, error);
-    process.exit(1);
+    return false;
   }
 }
 
 /**
  * Reads information from the plugin's `import.js` file (if it exists) into `plugins`.
  * @param {string} pluginKey - The plugin key.
+ * @returns {Promise<boolean>} Whether the plugin was processed successfully.
  */
 async function readPluginImport(pluginKey) {
   try {
     const importPlugin = await import(new URL(`${pluginKey}/import.js`, pluginDirectoryUrl));
     plugins.importPlugins.push(pluginKey);
     plugins.data[pluginKey].importPluginVersion = importPlugin.version;
+    return true;
   }
   catch (error) {
     if (error.code === 'ERR_MODULE_NOT_FOUND') {
       // ignore non-existing file
-      return;
+      return true;
     }
 
     console.error(`Import plugin ${pluginKey} could not be parsed:`, error.message);
-    process.exit(1);
+    return false;
   }
 }
 
 /**
  * Reads information from the plugin's `export.js` file (if it exists) into `plugins`.
  * @param {string} pluginKey - The plugin key.
+ * @returns {Promise<boolean>} Whether the plugin was processed successfully.
  */
 async function readPluginExport(pluginKey) {
   try {
@@ -110,21 +127,23 @@ async function readPluginExport(pluginKey) {
     plugins.exportPlugins.push(pluginKey);
     plugins.data[pluginKey].exportPluginVersion = exportPlugin.version;
     plugins.data[pluginKey].exportTests = [];
+    return true;
   }
   catch (error) {
     if (error.code === 'ERR_MODULE_NOT_FOUND') {
       // ignore non-existing file
-      return;
+      return true;
     }
 
     console.error(`Export plugin ${pluginKey} could not be parsed:`, error.message);
-    process.exit(1);
+    return false;
   }
 }
 
 /**
  * Adds the plugin's export tests (if any) to `plugins`.
  * @param {string} pluginKey - The plugin key.
+ * @returns {Promise<boolean>} Whether the export tests were read successfully.
  */
 async function readPluginExportTests(pluginKey) {
   try {
@@ -133,14 +152,15 @@ async function readPluginExportTests(pluginKey) {
       const testKey = path.basename(test, path.extname(test));
       plugins.data[pluginKey].exportTests.push(testKey);
     }
+    return true;
   }
   catch (error) {
     if (error.code === 'ENOENT') {
       // ignore non-existing directory
-      return;
+      return true;
     }
 
     console.error(`Export tests for plugin ${pluginKey} could not be read:`, error.message);
-    process.exit(1);
+    return false;
   }
 }
