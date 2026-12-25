@@ -6,71 +6,80 @@ import * as pullRequest from './pull-request.js';
 
 /** @import { ReviewComment } from './pull-request.js' */
 
-try {
-  await pullRequest.checkEnv();
-  await pullRequest.init();
-  const changedComponents = await pullRequest.fetchChangedComponents();
-  const headSha = pullRequest.getHeadSha();
+/**
+ * @returns {Promise<number>} The process exit code.
+ */
+async function main() {
+  try {
+    await pullRequest.checkEnv();
+    await pullRequest.init();
+    const changedComponents = await pullRequest.fetchChangedComponents();
+    const headSha = pullRequest.getHeadSha();
 
-  const addedFixtures = changedComponents.added.fixtures;
-  const modifiedFixtures = changedComponents.modified.fixtures;
+    const addedFixtures = changedComponents.added.fixtures;
+    const modifiedFixtures = changedComponents.modified.fixtures;
 
-  if (addedFixtures.length === 0 && modifiedFixtures.length === 0) {
-    // Nothing to remind about; clear any prior review and exit.
+    if (addedFixtures.length === 0 && modifiedFixtures.length === 0) {
+      // Nothing to remind about; clear any prior review and exit.
+      await pullRequest.updateReview({
+        fileUrl: new URL(import.meta.url),
+        body: '',
+        comments: [],
+      });
+      return 0;
+    }
+
+    const today = new Date().toISOString().replace(/T.*/, '');
+
+    const modifiedComments = await collectFixtureReviewComments(
+      modifiedFixtures,
+      headSha,
+      today,
+      ['lastModifyDate'],
+      true,
+    );
+    const addedComments = await collectFixtureReviewComments(
+      addedFixtures,
+      headSha,
+      today,
+      ['createDate', 'lastModifyDate'],
+    );
+
+    const reviewComments = [...modifiedComments, ...addedComments];
+    const inlineReviewComments = reviewComments.filter((comment) => comment.isIncludedInDiffHunk);
+    const bodyOnlyComments = reviewComments.filter((comment) => !comment.isIncludedInDiffHunk);
+
+    if (bodyOnlyComments.length === 0 && inlineReviewComments.length === 0) {
+      // Remove the previous review
+      await pullRequest.updateReview({
+        fileUrl: new URL(import.meta.url),
+        body: '',
+        comments: [],
+      });
+      return 0;
+    }
+
+    // Build the brief review summary body.
+    let summaryBody = 'Some fixture metadata needs updating — see the review comments below for one-click suggestions.';
+    if (bodyOnlyComments.length > 0) {
+      summaryBody += `\n\n${buildBodyOnlySummary(bodyOnlyComments)}`;
+    }
+
     await pullRequest.updateReview({
       fileUrl: new URL(import.meta.url),
-      body: '',
-      comments: [],
+      body: summaryBody,
+      comments: inlineReviewComments,
     });
-    process.exit(0);
+
+    return 0;
   }
-
-  const today = new Date().toISOString().replace(/T.*/, '');
-
-  const modifiedComments = await collectFixtureReviewComments(
-    modifiedFixtures,
-    headSha,
-    today,
-    ['lastModifyDate'],
-    true,
-  );
-  const addedComments = await collectFixtureReviewComments(
-    addedFixtures,
-    headSha,
-    today,
-    ['createDate', 'lastModifyDate'],
-  );
-
-  const reviewComments = [...modifiedComments, ...addedComments];
-  const inlineReviewComments = reviewComments.filter((comment) => comment.isIncludedInDiffHunk);
-  const bodyOnlyComments = reviewComments.filter((comment) => !comment.isIncludedInDiffHunk);
-
-  if (bodyOnlyComments.length === 0 && inlineReviewComments.length === 0) {
-    // Remove the previous review
-    await pullRequest.updateReview({
-      fileUrl: new URL(import.meta.url),
-      body: '',
-      comments: [],
-    });
-    process.exit(0);
+  catch (error) {
+    console.error(error);
+    return 1;
   }
-
-  // Build the brief review summary body.
-  let summaryBody = 'Some fixture metadata needs updating — see the review comments below for one-click suggestions.';
-  if (bodyOnlyComments.length > 0) {
-    summaryBody += `\n\n${buildBodyOnlySummary(bodyOnlyComments)}`;
-  }
-
-  await pullRequest.updateReview({
-    fileUrl: new URL(import.meta.url),
-    body: summaryBody,
-    comments: inlineReviewComments,
-  });
 }
-catch (error) {
-  console.error(error);
-  process.exit(1);
-}
+
+process.exitCode = await main();
 
 /**
  * Check if a line number in the new file is within any diff hunk.
