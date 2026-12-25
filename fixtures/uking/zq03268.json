@@ -1,0 +1,527 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "ZQ03268",
+  "categories": ["Laser"],
+  "meta": {
+    "authors": ["ChrisB32", "HiJaKa"],
+    "createDate": "2026-12-22",
+    "lastModifyDate": "2026-12-22",
+    "importPlugin": {
+      "plugin": "qlcplus_4.12.1",
+      "date": "2026-12-22",
+      "comment": "created by Q Light Controller Plus (version 4.12.7)"
+    }
+  },
+  "physical": {
+    "dimensions": [330, 155, 280],
+    "weight": 2.4,
+    "power": 100,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "Laser"
+    },
+    "lens": {
+      "degreesMinMax": [0, 50]
+    }
+  },
+  "availableChannels": {
+    "Laser On/Off": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 9],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "comment": "Laser off",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "helpWanted": "Are the automatically added speed values correct?"
+        },
+        {
+          "dmxRange": [10, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "comment": "Laser on",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "helpWanted": "Are the automatically added speed values correct?"
+        }
+      ]
+    },
+    "Colour": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 9],
+          "type": "ColorPreset",
+          "comment": "White",
+          "colors": ["#ffffff"]
+        },
+        {
+          "dmxRange": [10, 19],
+          "type": "ColorPreset",
+          "comment": "Red",
+          "colors": ["#ff0000"]
+        },
+        {
+          "dmxRange": [20, 29],
+          "type": "ColorPreset",
+          "comment": "Blue",
+          "colors": ["#0000ff"]
+        },
+        {
+          "dmxRange": [30, 39],
+          "type": "ColorPreset",
+          "comment": "Pink",
+          "colors": ["#ff00ff"]
+        },
+        {
+          "dmxRange": [40, 49],
+          "type": "ColorPreset",
+          "comment": "Cyan",
+          "colors": ["#00ffff"]
+        },
+        {
+          "dmxRange": [50, 59],
+          "type": "ColorPreset",
+          "comment": "Yellow",
+          "colors": ["#ffff00"]
+        },
+        {
+          "dmxRange": [60, 69],
+          "type": "ColorPreset",
+          "comment": "Green",
+          "colors": ["#00ff00"]
+        },
+        {
+          "dmxRange": [70, 79],
+          "type": "ColorPreset",
+          "comment": "Overall colour change (speed CH3)"
+        },
+        {
+          "dmxRange": [80, 89],
+          "type": "ColorPreset",
+          "comment": "Pattern initial colour (speed CH3)"
+        },
+        {
+          "dmxRange": [90, 92],
+          "type": "ColorPreset",
+          "comment": "Rainbow (speed CH3)"
+        },
+        {
+          "dmxRange": [93, 110],
+          "type": "ColorPreset",
+          "comment": "2-segment colour (speed CH3)"
+        },
+        {
+          "dmxRange": [111, 131],
+          "type": "ColorPreset",
+          "comment": "3-segment colour (speed CH3)"
+        },
+        {
+          "dmxRange": [132, 149],
+          "type": "ColorPreset",
+          "comment": "4-segment colour (speed CH3)"
+        },
+        {
+          "dmxRange": [150, 182],
+          "type": "ColorPreset",
+          "comment": "8-segment colour (speed CH3)"
+        },
+        {
+          "dmxRange": [183, 218],
+          "type": "ColorPreset",
+          "comment": "16-segment colour (speed CH3)"
+        },
+        {
+          "dmxRange": [219, 253],
+          "type": "ColorPreset",
+          "comment": "32-segment colour (speed CH3)"
+        },
+        {
+          "dmxRange": [254, 255],
+          "type": "ColorPreset",
+          "comment": "Colour gradient (speed CH3)"
+        }
+      ]
+    },
+    "Colour Movement": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 9],
+          "type": "Speed",
+          "comment": "No colour change",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "helpWanted": "Are the automatically added speed values correct?"
+        },
+        {
+          "dmxRange": [10, 127],
+          "type": "Speed",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "comment": "Forward"
+        },
+        {
+          "dmxRange": [128, 255],
+          "type": "Speed",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "comment": "Reverse"
+        }
+      ]
+    },
+    "Pattern Group": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 24],
+          "type": "WheelSlot",
+          "slotNumber": 1,
+          "comment": "Static 1: basic geometric"
+        },
+        {
+          "dmxRange": [25, 49],
+          "type": "WheelSlot",
+          "slotNumber": 2,
+          "comment": "Static 2: basic geometric"
+        },
+        {
+          "dmxRange": [50, 74],
+          "type": "WheelSlot",
+          "slotNumber": 3,
+          "comment": "Static 3: edge bright spot"
+        },
+        {
+          "dmxRange": [75, 99],
+          "type": "WheelSlot",
+          "slotNumber": 4,
+          "comment": "Static 4: dots"
+        },
+        {
+          "dmxRange": [100, 124],
+          "type": "WheelSlot",
+          "slotNumber": 5,
+          "comment": "Static 5: Christmas"
+        },
+        {
+          "dmxRange": [125, 149],
+          "type": "WheelSlot",
+          "slotNumber": 6,
+          "comment": "Animation 1"
+        },
+        {
+          "dmxRange": [150, 174],
+          "type": "WheelSlot",
+          "slotNumber": 7,
+          "comment": "Animation 2"
+        },
+        {
+          "dmxRange": [175, 199],
+          "type": "WheelSlot",
+          "slotNumber": 8,
+          "comment": "Animation 3 (no effect)"
+        },
+        {
+          "dmxRange": [200, 224],
+          "type": "WheelSlot",
+          "slotNumber": 9,
+          "comment": "Animation 4 (no effect)"
+        },
+        {
+          "dmxRange": [225, 255],
+          "type": "WheelSlot",
+          "slotNumber": 10,
+          "comment": "Animation 5 (no effect)"
+        }
+      ]
+    },
+    "Pattern Select": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "WheelSlot",
+        "slotNumber": 1,
+        "comment": "Pattern within CH4 group"
+      }
+    },
+    "Built-in Effect": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 1],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [2, 206],
+          "type": "Effect",
+          "effectName": "Single effect, one per 2 values"
+        },
+        {
+          "dmxRange": [207, 216],
+          "type": "Effect",
+          "effectName": "Random line effects"
+        },
+        {
+          "dmxRange": [217, 226],
+          "type": "Effect",
+          "effectName": "Random animation effects"
+        },
+        {
+          "dmxRange": [227, 236],
+          "type": "Effect",
+          "effectName": "Random Christmas effects"
+        },
+        {
+          "dmxRange": [237, 246],
+          "type": "Effect",
+          "effectName": "Random outdoor effects"
+        },
+        {
+          "dmxRange": [247, 255],
+          "type": "Effect",
+          "effectName": "Random all effects"
+        }
+      ]
+    },
+    "Effect Speed": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 1],
+          "type": "Speed",
+          "comment": "Default speed",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "helpWanted": "Are the automatically added speed values correct?"
+        },
+        {
+          "dmxRange": [2, 255],
+          "type": "Speed",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        }
+      ]
+    },
+    "Pattern Size": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Effect",
+        "effectName": "Manual size"
+      }
+    },
+    "Zoom Effect": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 15],
+          "type": "Effect",
+          "effectName": "Size selection"
+        },
+        {
+          "dmxRange": [16, 55],
+          "type": "Effect",
+          "effectName": "Zoom small to large (speed)"
+        },
+        {
+          "dmxRange": [56, 95],
+          "type": "Effect",
+          "effectName": "Zoom large to small (speed)"
+        },
+        {
+          "dmxRange": [96, 135],
+          "type": "Effect",
+          "effectName": "Size scaling (speed)"
+        },
+        {
+          "dmxRange": [136, 175],
+          "type": "Effect",
+          "effectName": "2-point irregular scaling"
+        },
+        {
+          "dmxRange": [176, 215],
+          "type": "Effect",
+          "effectName": "3-point irregular scaling"
+        },
+        {
+          "dmxRange": [216, 255],
+          "type": "Effect",
+          "effectName": "4-point irregular scaling"
+        }
+      ]
+    },
+    "Rotation": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 127],
+          "type": "Effect",
+          "effectName": "Rotation angle"
+        },
+        {
+          "dmxRange": [128, 191],
+          "type": "Effect",
+          "effectName": "Forward rotation speed"
+        },
+        {
+          "dmxRange": [192, 255],
+          "type": "Effect",
+          "effectName": "Reverse rotation speed"
+        }
+      ]
+    },
+    "Vertical Flip": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 127],
+          "type": "Effect",
+          "effectName": "Position"
+        },
+        {
+          "dmxRange": [128, 255],
+          "type": "Effect",
+          "effectName": "Flip speed"
+        }
+      ]
+    },
+    "Horizontal Flip": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 127],
+          "type": "Effect",
+          "effectName": "Position"
+        },
+        {
+          "dmxRange": [128, 255],
+          "type": "Effect",
+          "effectName": "Flip speed"
+        }
+      ]
+    },
+    "Horizontal Position": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 127],
+          "type": "Pan",
+          "angleStart": "0%",
+          "angleEnd": "100%",
+          "helpWanted": "Can you provide exact angles?",
+          "comment": "Position"
+        },
+        {
+          "dmxRange": [128, 255],
+          "type": "Pan",
+          "angleStart": "0%",
+          "angleEnd": "100%",
+          "helpWanted": "Can you provide exact angles?",
+          "comment": "Horizontal circular movement, slow to fast"
+        }
+      ]
+    },
+    "Vertical Position": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 127],
+          "type": "Tilt",
+          "angleStart": "0%",
+          "angleEnd": "100%",
+          "helpWanted": "Can you provide exact angles?",
+          "comment": "Position"
+        },
+        {
+          "dmxRange": [128, 255],
+          "type": "Tilt",
+          "angleStart": "0%",
+          "angleEnd": "100%",
+          "helpWanted": "Can you provide exact angles?",
+          "comment": "Vertical circular movement, slow to fast"
+        }
+      ]
+    },
+    "Wave": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 1],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [2, 255],
+          "type": "Effect",
+          "effectName": "Wave amplitude and speed, 8 steps"
+        }
+      ]
+    },
+    "Gradual Drawing": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 1],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [2, 63],
+          "type": "Effect",
+          "effectName": "Manual drawing 1"
+        },
+        {
+          "dmxRange": [64, 127],
+          "type": "Effect",
+          "effectName": "Manual drawing 2"
+        },
+        {
+          "dmxRange": [128, 153],
+          "type": "Rotation",
+          "speedStart": "slow CW",
+          "speedEnd": "fast CW",
+          "comment": "Auto"
+        },
+        {
+          "dmxRange": [154, 179],
+          "type": "Effect",
+          "effectName": "Auto anticlockwise",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [180, 205],
+          "type": "Effect",
+          "effectName": "Auto grow/shrink, reverse direction"
+        },
+        {
+          "dmxRange": [206, 255],
+          "type": "Effect",
+          "effectName": "Auto grow/shrink, same direction"
+        }
+      ]
+    }
+  },
+  "modes": [
+    {
+      "name": "16-channel",
+      "shortName": "16ch",
+      "channels": [
+        "Laser On/Off",
+        "Colour",
+        "Colour Movement",
+        "Pattern Group",
+        "Pattern Select",
+        "Built-in Effect",
+        "Effect Speed",
+        "Pattern Size",
+        "Zoom Effect",
+        "Rotation",
+        "Vertical Flip",
+        "Horizontal Flip",
+        "Horizontal Position",
+        "Vertical Position",
+        "Wave",
+        "Gradual Drawing"
+      ]
+    }
+  ]
+}
