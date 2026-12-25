@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 import '../../lib/load-env-file.js';
-import diffPluginOutputs from '../../lib/diff-plugin-outputs.js';
-import type { PluginDiffOutput } from '../../lib/diff-plugin-outputs.js';
+import diffPluginOutputs from '../../lib/diff-plugin-outputs.ts';
+import type { PluginDiffOutput } from '../../lib/diff-plugin-outputs.ts';
 import importJson from '../../lib/import-json.js';
 import * as pullRequest from './pull-request.js';
 import type { ChangedComponents } from './pull-request.js';
@@ -234,7 +234,7 @@ async function performTask(task: Task): Promise<string[]> {
       );
     }
 
-    for (const [file, value] of Object.entries(output.changedFiles as Record<string, string>)) {
+    for (const [file, value] of Object.entries(output.changedFiles)) {
       lines.push(
         '<details>',
         `<summary><strong>Changed outputted file <code>${file}</code></strong></summary>`,
