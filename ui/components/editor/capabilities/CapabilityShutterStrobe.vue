@@ -2,7 +2,6 @@
   <div class="capability-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       :name="`capability${capability.uuid}-shutterEffect`"
       label="Shutter effect">
       <select
@@ -22,7 +21,6 @@
 
     <template v-if="isStrobeEffect">
       <LabeledInput
-        :formstate="formstate"
         :name="`capability${capability.uuid}-soundControlled`"
         label="Sound-controlled?">
         <PropertyInputBoolean
@@ -32,30 +30,25 @@
       </LabeledInput>
 
       <LabeledInput
-        :formstate="formstate"
         multiple-inputs
         :name="`capability${capability.uuid}-speed`"
         label="Speed">
         <EditorProportionalPropertySwitcher
           :capability="capability"
-          :formstate="formstate"
           property-name="speed"
           entity="speed" />
       </LabeledInput>
 
       <LabeledInput
-        :formstate="formstate"
         multiple-inputs
         :name="`capability${capability.uuid}-duration`"
         label="Duration">
         <EditorProportionalPropertySwitcher
           :capability="capability"
-          :formstate="formstate"
           property-name="duration" />
       </LabeledInput>
 
       <LabeledInput
-        :formstate="formstate"
         :name="`capability${capability.uuid}-randomTiming`"
         label="Random timing?">
         <PropertyInputBoolean
@@ -66,12 +59,10 @@
     </template>
 
     <LabeledInput
-      :formstate="formstate"
       :name="`capability${capability.uuid}-comment`"
       label="Comment">
       <PropertyInputText
         v-model="capability.typeData.comment"
-        :formstate="formstate"
         :name="`capability${capability.uuid}-comment`"
         :schema-property="schemaDefinitions.nonEmptyString" />
     </LabeledInput>
@@ -96,7 +87,6 @@ export default {
   },
   props: {
     capability: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

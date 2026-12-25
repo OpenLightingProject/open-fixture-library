@@ -2,12 +2,10 @@
   <div class="wheel-slot-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       :name="`wheel-slot${wheelSlot.uuid}-name`"
       label="Gobo name">
       <PropertyInputText
         v-model="wheelSlot.typeData.name"
-        :formstate="formstate"
         :name="`wheel-slot${wheelSlot.uuid}-name`"
         :schema-property="schemaDefinitions.nonEmptyString" />
     </LabeledInput>
@@ -28,7 +26,6 @@ export default {
   },
   props: {
     wheelSlot: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

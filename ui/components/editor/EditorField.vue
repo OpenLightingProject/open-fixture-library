@@ -185,7 +185,11 @@ function hasCustomValidatorsChanged(current, previous = {}) {
     || currentKeys.some((key) => current[key] !== previous[key]);
 }
 
-const isInvalid = computed(() => Boolean(form?.state.errors[getName()]));
+const isInvalid = computed(() => {
+  const name = getName();
+  const hasError = Boolean(form?.state.errors[name]);
+  return hasError && Boolean(form?.state.touched[name] || form?.state.submitted);
+});
 
 watch(
   () => properties.custom,

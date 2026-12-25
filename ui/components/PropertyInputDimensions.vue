@@ -63,14 +63,6 @@ export default {
     'update:model-value': (dimensions) => true,
     'focus': () => true,
     'blur': () => true,
-    'vf:validate': (validationData) => true,
-  },
-  data() {
-    return {
-      validationData: {
-        'complete-dimensions': '',
-      },
-    };
   },
   computed: {
     x: {
@@ -100,9 +92,6 @@ export default {
     dimensionsSpecified() {
       return this.modelValue !== null;
     },
-  },
-  mounted() {
-    this.$emit('vf:validate', this.validationData);
   },
   methods: {
     onFocus() {

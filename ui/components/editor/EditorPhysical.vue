@@ -2,7 +2,6 @@
   <div>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`${namePrefix}-physical-dimensions`"
       label="Dimensions"
@@ -14,18 +13,17 @@
         :name="`${namePrefix}-physical-dimensions`"
         :schema-property="schemaDefinitions.dimensionsXYZ"
         :hints="[`width`, `height`, `depth`]"
-        :formstate="formstate"
         unit="mm" />
     </LabeledInput>
 
-    <LabeledInput :formstate="formstate" :name="`${namePrefix}-physical-weight`" label="Weight">
+    <LabeledInput :name="`${namePrefix}-physical-weight`" label="Weight">
       <PropertyInputNumber
         v-model="localPhysical.weight"
         :name="`${namePrefix}-physical-weight`"
         :schema-property="physicalProperties.weight" /> kg
     </LabeledInput>
 
-    <LabeledInput :formstate="formstate" :name="`${namePrefix}-physical-power`" label="Power">
+    <LabeledInput :name="`${namePrefix}-physical-power`" label="Power">
       <PropertyInputNumber
         v-model="localPhysical.power"
         :name="`${namePrefix}-physical-power`"
@@ -33,7 +31,6 @@
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`${namePrefix}-physical-DMXconnector`"
       label="DMX connector">
@@ -59,7 +56,7 @@
 
     <h4>Bulb</h4>
 
-    <LabeledInput :formstate="formstate" :name="`${namePrefix}-physical-bulb-type`" label="Bulb type">
+    <LabeledInput :name="`${namePrefix}-physical-bulb-type`" label="Bulb type">
       <PropertyInputText
         v-model="localPhysical.bulb.type"
         :name="`${namePrefix}-physical-bulb-type`"
@@ -67,14 +64,14 @@
         hint="e.g. LED" />
     </LabeledInput>
 
-    <LabeledInput :formstate="formstate" :name="`${namePrefix}-physical-bulb-colorTemperature`" label="Color temperature">
+    <LabeledInput :name="`${namePrefix}-physical-bulb-colorTemperature`" label="Color temperature">
       <PropertyInputNumber
         v-model="localPhysical.bulb.colorTemperature"
         :name="`${namePrefix}-physical-bulb-colorTemperature`"
         :schema-property="physicalBulbProperties.colorTemperature" /> K
     </LabeledInput>
 
-    <LabeledInput :formstate="formstate" :name="`${namePrefix}-physical-bulb-lumens`" label="Lumens">
+    <LabeledInput :name="`${namePrefix}-physical-bulb-lumens`" label="Lumens">
       <PropertyInputNumber
         v-model="localPhysical.bulb.lumens"
         :name="`${namePrefix}-physical-bulb-lumens`"
@@ -83,7 +80,7 @@
 
     <h4>Lens</h4>
 
-    <LabeledInput :formstate="formstate" :name="`${namePrefix}-physical-lens-name`" label="Lens name">
+    <LabeledInput :name="`${namePrefix}-physical-lens-name`" label="Lens name">
       <PropertyInputText
         v-model="localPhysical.lens.name"
         :name="`${namePrefix}-physical-lens-name`"
@@ -91,7 +88,6 @@
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`${namePrefix}-physical-lens-degreesMinMax`"
       label="Beam angle"
@@ -101,7 +97,6 @@
         v-model="localPhysical.lens.degreesMinMax"
         :name="`${namePrefix}-physical-lens-degreesMinMax`"
         :schema-property="physicalLensProperties.degreesMinMax"
-        :formstate="formstate"
         start-hint="min"
         end-hint="max"
         unit="°" />
@@ -142,7 +137,6 @@ export default {
   },
   props: {
     modelValue: objectProp().required,
-    formstate: objectProp().required,
     namePrefix: stringProp().required,
   },
   emits: {

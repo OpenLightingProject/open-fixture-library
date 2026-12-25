@@ -2,13 +2,11 @@
   <div class="wheel-slot-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`wheel-slot${wheelSlot.uuid}-openPercent`"
       label="Degree of opening">
       <PropertyInputEntity
         v-model="wheelSlot.typeData.openPercent"
-        :formstate="formstate"
         :name="`wheel-slot${wheelSlot.uuid}-openPercent`"
         :schema-property="entitiesSchema.irisPercent" />
     </LabeledInput>
@@ -29,7 +27,6 @@ export default {
   },
   props: {
     wheelSlot: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

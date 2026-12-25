@@ -25,7 +25,6 @@ export default {
   ],
   plugins: [
     '~/plugins/global-components.js',
-    '~/plugins/vue-form.js',
   ],
   serverMiddleware: [
     {

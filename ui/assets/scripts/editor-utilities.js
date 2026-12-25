@@ -9,19 +9,12 @@ export const constants = {
 };
 
 /**
- * @returns {object} An empty object to be used as a form state for `vue-form`.
- */
-export function getEmptyFormState() {
-  return {};
-}
-
-/**
  * Opens all `<details>` ancestors of currently invalid fields in the given container (so they
  * become visible), then scrolls to and focuses the first invalid field.
  * @param {Document|Element} [container] - The DOM element to search within; defaults to the whole page.
  */
 export function scrollToFirstInvalidField(container = document) {
-  const invalidFields = [...container.querySelectorAll('.vf-invalid, .field-invalid')];
+  const invalidFields = [...container.querySelectorAll('.field-invalid')];
 
   if (invalidFields.length === 0) {
     return;

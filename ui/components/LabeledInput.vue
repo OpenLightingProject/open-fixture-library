@@ -1,8 +1,9 @@
 <template>
-  <component
-    :is="validationWrapper"
-    v-if="editorForm || formstate"
-    v-bind="validationWrapperProps"
+  <EditorField
+    :name="name"
+    :value="fieldValue"
+    :rules="fieldRules"
+    :custom="customValidators"
     :tag="multipleInputs ? 'div' : 'label'">
 
     <LabeledValue :name="name">
@@ -54,141 +55,72 @@
 
     </LabeledValue>
 
-  </component>
+  </EditorField>
 
-  <label v-else>
-    <LabeledValue>
-      <template #label>
-        <template v-if="label">{{ label }}</template>
-        <slot name="label" />
-      </template>
-
-      <slot />
-      <div v-if="hint" class="hint">{{ hint }}</div>
-    </LabeledValue>
-  </label>
 </template>
 
-<script>
+<script setup>
+import { computed, inject } from 'vue';
 import { anyProp, arrayProp, booleanProp, objectProp, stringProp } from 'vue-ts-types';
 import { EDITOR_FORM_KEY } from '../utils/editor-form.js';
 import EditorField from './editor/EditorField.vue';
 import LabeledValue from './LabeledValue.vue';
 
-export default {
-  components: {
-    EditorField,
-    LabeledValue,
-  },
-  inject: {
-    editorForm: { from: EDITOR_FORM_KEY, default: null },
-  },
-  props: {
-    /** The internal name of the input field, used for state tracking. */
-    name: stringProp().optional, // TODO: make this required
-    /** The visible label text for the input. */
-    label: stringProp().optional,
-    /** Helper text displayed below the input. */
-    hint: stringProp().optional,
-    /** The validation state object from the parent form. */
-    formstate: objectProp().optional, // TODO: make this required
-    /** Object containing custom validation functions. */
-    customValidators: objectProp().optional,
-    /**
-     * Whether this component wraps multiple inputs.
-     * If true, renders a `div` instead of a `label` to avoid browser issues (e.g., Safari).
-     */
-    multipleInputs: booleanProp().withDefault(false),
-    /** The value registered with the editor form, if it is used. */
-    fieldValue: anyProp(),
-    /** The rules registered with the editor form, if it is used. */
-    fieldRules: arrayProp().withDefault(() => []),
-  },
-  computed: {
-    validationWrapper() {
-      return this.editorForm ? 'EditorField' : 'Validate';
-    },
-    validationWrapperProps() {
-      if (this.editorForm) {
-        return {
-          name: this.name,
-          value: this.fieldValue,
-          rules: this.fieldRules,
-          custom: this.customValidators,
-        };
-      }
+const properties = defineProps({
+  /** The internal name of the input field, used for state tracking. */
+  name: stringProp().optional, // TODO: make this required
+  /** The visible label text for the input. */
+  label: stringProp().optional,
+  /** Helper text displayed below the input. */
+  hint: stringProp().optional,
+  /** Object containing custom validation functions. */
+  customValidators: objectProp().optional,
+  /**
+   * Whether this component wraps multiple inputs.
+   * If true, renders a `div` instead of a `label` to avoid browser issues (e.g., Safari).
+   */
+  multipleInputs: booleanProp().withDefault(false),
+  /** The value registered with the editor form, if it is used. */
+  fieldValue: anyProp(),
+  /** The rules registered with the editor form, if it is used. */
+  fieldRules: arrayProp().withDefault(() => []),
+});
 
-      return {
-        state: this.formstate,
-        custom: this.customValidators,
-      };
-    },
-    /**
-     * Retrieves the specific state object for this field from the global formstate.
-     * Handles nested fields and prevents access errors if formstate is not yet initialized.
-     * @returns {object|null} The field's state object or null if not found.
-     */
-    fieldState() {
-      if (this.editorForm) {
-        const state = this.editorForm.state;
-        let errorFieldName = this.name;
-        let error = state.errors[errorFieldName];
-        let isTouched = Boolean(state.touched[errorFieldName]);
+const editorForm = inject(EDITOR_FORM_KEY, null);
 
-        if (!error && this.name) {
-          const subField = state.fields.find((field) => field.name !== this.name
-            && field.name.startsWith(this.name)
-            && state.errors[field.name]
-            && (state.touched[field.name] || state.submitted));
+const fieldState = computed(() => {
+  const state = editorForm?.state;
+  let errorFieldName = properties.name;
+  let error = state?.errors[errorFieldName];
+  let isTouched = Boolean(state?.touched[errorFieldName]);
 
-          if (subField) {
-            errorFieldName = subField.name;
-            error = state.errors[errorFieldName];
-            isTouched = Boolean(state.touched[errorFieldName]);
-          }
-        }
+  if (state && !error && properties.name) {
+    const subField = state.fields.find((field) => field.name !== properties.name
+      && field.name.startsWith(properties.name)
+      && state.errors[field.name]
+      && (state.touched[field.name] || state.submitted));
 
-        return {
-          $attrs: state.ruleAttributes[errorFieldName] ?? {},
-          $error: error ? { [error]: true } : {},
-          $submitted: state.submitted,
-          $touched: isTouched,
-          $valid: !error,
-        };
-      }
+    if (subField) {
+      errorFieldName = subField.name;
+      error = state.errors[errorFieldName];
+      isTouched = Boolean(state.touched[errorFieldName]);
+    }
+  }
 
-      if (!this.formstate) {
-        return null;
-      }
+  return {
+    $attrs: state?.ruleAttributes[errorFieldName] ?? {},
+    $error: error ? { [error]: true } : {},
+    $submitted: Boolean(state?.submitted),
+    $touched: isTouched,
+    $valid: !error,
+  };
+});
 
-      if (this.formstate.$error[this.name]) {
-        return this.formstate[this.name];
-      }
+const fieldErrors = computed(() => {
+  return !('$valid' in fieldState.value) || fieldState.value.$valid ? {} : fieldState.value.$error;
+});
 
-      const subFieldNames = Object.keys(this.formstate).filter(
-        (subFieldName) => subFieldName.startsWith(this.name),
-      );
-
-      for (const subFieldName of subFieldNames) {
-        if (!this.formstate.$error[subFieldName]) {
-          continue;
-        }
-
-        const fieldState = this.formstate[subFieldName];
-
-        if (fieldState.$touched || fieldState.$submitted) {
-          return fieldState;
-        }
-      }
-
-      return {};
-    },
-    fieldErrors() {
-      return !('$valid' in this.fieldState) || this.fieldState.$valid ? {} : this.fieldState.$error;
-    },
-    isSelectField() {
-      return this.name === 'manufacturerKey' || this.name === 'plugin' || /^capability.*?-(?:type|shutterEffect|color|effectPreset|fogType)$/.test(this.name);
-    },
-  },
-};
+const isSelectField = computed(() => {
+  return properties.name === 'manufacturerKey' || properties.name === 'plugin' || /^capability.*?-(?:type|shutterEffect|color|effectPreset|fogType)$/.test(properties.name);
+});
 </script>
