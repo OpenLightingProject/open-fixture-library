@@ -1,0 +1,647 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "PartyPar 12 DMX",
+  "categories": ["Color Changer", "Strobe"],
+  "meta": {
+    "authors": ["Cinezaster"],
+    "createDate": "2026-12-20",
+    "lastModifyDate": "2026-12-24"
+  },
+  "links": {
+    "manual": [
+      "https://images.thomann.de/pics/atg/atgdata/document/manual/591166_v3_en_online.pdf"
+    ],
+    "productPage": [
+      "https://www.thomann.de/be/fun_generation_partypar_12_dmx.htm"
+    ]
+  },
+  "physical": {
+    "dimensions": [155, 190, 90],
+    "weight": 0.5,
+    "power": 11,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "12x RGB 3-in-1 LED, 1.5 W"
+    },
+    "lens": {
+      "degreesMinMax": [7, 7]
+    }
+  },
+  "availableChannels": {
+    "Red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Strobe": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        },
+        {
+          "dmxRange": [1, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        }
+      ]
+    },
+    "Strobe / Sound": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 0],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        },
+        {
+          "dmxRange": [1, 10],
+          "type": "Effect",
+          "effectName": "Sound control",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [11, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        }
+      ]
+    },
+    "Effects": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 10],
+          "type": "NoFunction",
+          "comment": "Constant colour, set by Red/Green/Blue/Dimmer"
+        },
+        {
+          "dmxRange": [11, 13],
+          "type": "ColorPreset",
+          "comment": "Colour macro 1",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [14, 16],
+          "type": "ColorPreset",
+          "comment": "Colour macro 2",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [17, 19],
+          "type": "ColorPreset",
+          "comment": "Colour macro 3",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [20, 22],
+          "type": "ColorPreset",
+          "comment": "Colour macro 4",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [23, 25],
+          "type": "ColorPreset",
+          "comment": "Colour macro 5",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [26, 28],
+          "type": "ColorPreset",
+          "comment": "Colour macro 6",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [29, 31],
+          "type": "ColorPreset",
+          "comment": "Colour macro 7",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [32, 34],
+          "type": "ColorPreset",
+          "comment": "Colour macro 8",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [35, 37],
+          "type": "ColorPreset",
+          "comment": "Colour macro 9",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [38, 40],
+          "type": "ColorPreset",
+          "comment": "Colour macro 10",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [41, 43],
+          "type": "ColorPreset",
+          "comment": "Colour macro 11",
+          "helpWanted": "Which colour is this?"
+        },
+        {
+          "dmxRange": [44, 67],
+          "type": "Effect",
+          "effectName": "Colour shift"
+        },
+        {
+          "dmxRange": [68, 70],
+          "type": "Effect",
+          "effectName": "Colour transition A3.01"
+        },
+        {
+          "dmxRange": [71, 73],
+          "type": "Effect",
+          "effectName": "Colour transition A3.02"
+        },
+        {
+          "dmxRange": [74, 76],
+          "type": "Effect",
+          "effectName": "Colour transition A3.03"
+        },
+        {
+          "dmxRange": [77, 79],
+          "type": "Effect",
+          "effectName": "Colour transition A3.04"
+        },
+        {
+          "dmxRange": [80, 82],
+          "type": "Effect",
+          "effectName": "Colour transition A3.05"
+        },
+        {
+          "dmxRange": [83, 85],
+          "type": "Effect",
+          "effectName": "Colour transition A3.06"
+        },
+        {
+          "dmxRange": [86, 88],
+          "type": "Effect",
+          "effectName": "Colour transition A3.07"
+        },
+        {
+          "dmxRange": [89, 92],
+          "type": "Effect",
+          "effectName": "Colour transition A3.08"
+        },
+        {
+          "dmxRange": [93, 95],
+          "type": "Effect",
+          "effectName": "Colour transition A3.09"
+        },
+        {
+          "dmxRange": [96, 98],
+          "type": "Effect",
+          "effectName": "Colour transition A3.10"
+        },
+        {
+          "dmxRange": [99, 101],
+          "type": "Effect",
+          "effectName": "Colour transition A3.11"
+        },
+        {
+          "dmxRange": [102, 104],
+          "type": "Effect",
+          "effectName": "Colour transition A3.12"
+        },
+        {
+          "dmxRange": [105, 107],
+          "type": "Effect",
+          "effectName": "Colour transition A3.13"
+        },
+        {
+          "dmxRange": [108, 110],
+          "type": "Effect",
+          "effectName": "Colour transition A3.14"
+        },
+        {
+          "dmxRange": [111, 113],
+          "type": "Effect",
+          "effectName": "Colour transition A3.15"
+        },
+        {
+          "dmxRange": [114, 116],
+          "type": "Effect",
+          "effectName": "Colour transition A3.16"
+        },
+        {
+          "dmxRange": [117, 119],
+          "type": "Effect",
+          "effectName": "Colour transition A3.17"
+        },
+        {
+          "dmxRange": [120, 122],
+          "type": "Effect",
+          "effectName": "Colour transition A3.18"
+        },
+        {
+          "dmxRange": [123, 125],
+          "type": "Effect",
+          "effectName": "Colour transition A3.19"
+        },
+        {
+          "dmxRange": [126, 128],
+          "type": "Effect",
+          "effectName": "Sound control A4.01",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [129, 131],
+          "type": "Effect",
+          "effectName": "Sound control A4.02",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [132, 134],
+          "type": "Effect",
+          "effectName": "Sound control A4.03",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [135, 137],
+          "type": "Effect",
+          "effectName": "Sound control A4.04",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [138, 140],
+          "type": "Effect",
+          "effectName": "Sound control A4.05",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [141, 143],
+          "type": "Effect",
+          "effectName": "Sound control A4.06",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [144, 146],
+          "type": "Effect",
+          "effectName": "Sound control A4.07",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [147, 149],
+          "type": "Effect",
+          "effectName": "Sound control A4.08",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [150, 152],
+          "type": "Effect",
+          "effectName": "Sound control A4.09",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [153, 155],
+          "type": "Effect",
+          "effectName": "Sound control A4.10",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [156, 158],
+          "type": "Effect",
+          "effectName": "Sound control A4.11",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [159, 161],
+          "type": "Effect",
+          "effectName": "Sound control A4.12",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [162, 164],
+          "type": "Effect",
+          "effectName": "Sound control A4.13",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [165, 167],
+          "type": "Effect",
+          "effectName": "Sound control A4.14",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [168, 169],
+          "type": "Effect",
+          "effectName": "Sound control A4.15",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [170, 171],
+          "type": "Effect",
+          "effectName": "Sound control A4.16",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [172, 173],
+          "type": "Effect",
+          "effectName": "Sound control A4.17",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [174, 175],
+          "type": "Effect",
+          "effectName": "Sound control A4.18",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [176, 177],
+          "type": "Effect",
+          "effectName": "Sound control A4.19",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [178, 179],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.01"
+        },
+        {
+          "dmxRange": [180, 181],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.02"
+        },
+        {
+          "dmxRange": [182, 183],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.03"
+        },
+        {
+          "dmxRange": [184, 185],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.04"
+        },
+        {
+          "dmxRange": [186, 187],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.05"
+        },
+        {
+          "dmxRange": [188, 189],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.06"
+        },
+        {
+          "dmxRange": [190, 191],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.07"
+        },
+        {
+          "dmxRange": [192, 193],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.08"
+        },
+        {
+          "dmxRange": [194, 195],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.09"
+        },
+        {
+          "dmxRange": [196, 197],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.10"
+        },
+        {
+          "dmxRange": [198, 199],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.11"
+        },
+        {
+          "dmxRange": [200, 201],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.12"
+        },
+        {
+          "dmxRange": [202, 203],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.13"
+        },
+        {
+          "dmxRange": [204, 205],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.14"
+        },
+        {
+          "dmxRange": [206, 207],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.15"
+        },
+        {
+          "dmxRange": [208, 209],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.16"
+        },
+        {
+          "dmxRange": [210, 211],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.17"
+        },
+        {
+          "dmxRange": [212, 213],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.18"
+        },
+        {
+          "dmxRange": [214, 215],
+          "type": "Effect",
+          "effectName": "Colour shift with strobe A5.19"
+        },
+        {
+          "dmxRange": [216, 217],
+          "type": "Effect",
+          "effectName": "Automatic A6.01"
+        },
+        {
+          "dmxRange": [218, 219],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.01",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [220, 221],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.02",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [222, 223],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.03",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [224, 225],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.04",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [226, 227],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.05",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [228, 229],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.06",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [230, 231],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.07",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [232, 233],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.08",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [234, 235],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.09",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [236, 237],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.10",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [238, 239],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.11",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [240, 241],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.12",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [242, 243],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.13",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [244, 245],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.14",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [246, 247],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.15",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [248, 249],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.16",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [250, 251],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.17",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [252, 253],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.18",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [254, 255],
+          "type": "Effect",
+          "effectName": "Colour shift with sound control A7.19",
+          "soundControlled": true
+        }
+      ]
+    },
+    "Speed": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "3-channel",
+      "shortName": "3ch",
+      "channels": [
+        "Red",
+        "Green",
+        "Blue"
+      ]
+    },
+    {
+      "name": "4-channel",
+      "shortName": "4ch",
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "Strobe"
+      ]
+    },
+    {
+      "name": "5-channel",
+      "shortName": "5ch",
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "Dimmer",
+        "Strobe / Sound"
+      ]
+    },
+    {
+      "name": "6-channel",
+      "shortName": "6ch",
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "Dimmer",
+        "Effects",
+        "Speed"
+      ]
+    }
+  ]
+}
