@@ -29,18 +29,24 @@ const helpMessage = [
   '     Show this help message.',
 ].join('\n');
 
-let fixturePaths = cliArguments._;
+let fixturePaths: string[] = cliArguments._;
 
-/**
- * @typedef {object} UniqueValues
- * @property {Set<string>} manNames All manufacturer names
- * @property {Record<string, Set<string>>} fixKeysInMan All fixture keys by manufacturer key
- * @property {Record<string, Set<string>>} fixNamesInMan All fixture names by manufacturer key
- * @property {Record<string, Set<string>>} fixRdmIdsInMan All RDM ids by manufacturer key
- * @property {Set<string>} fixShortNames All fixture short names
- */
-/** @type {UniqueValues} */
-const uniqueValues = {
+interface UniqueValues {
+  manNames: Set<string>;
+  manRdmIds: Set<string>;
+  fixKeysInMan: Record<string, Set<string>>;
+  fixNamesInMan: Record<string, Set<string>>;
+  fixRdmIdsInMan: Record<string, Set<string>>;
+  fixShortNames: Set<string>;
+}
+
+interface FixtureResult {
+  name: string;
+  errors: unknown[];
+  warnings: string[];
+}
+
+const uniqueValues: UniqueValues = {
   manNames: new Set(),
   manRdmIds: new Set(),
   fixKeysInMan: {}, // new Set() for each manufacturer
@@ -99,10 +105,10 @@ async function main() {
 }
 
 /**
- * @returns {Promise<object[]>} A Promise that resolves to an array of result objects.
+ * @returns A Promise that resolves to an array of result objects.
  */
-async function runTests() {
-  const promises = [];
+async function runTests(): Promise<FixtureResult[]> {
+  const promises: Promise<FixtureResult>[] = [];
 
   if (cliArguments.a) {
     const directoryEntries = await readdir(fixtureDirectoryUrl, { withFileTypes: true });
@@ -126,15 +132,15 @@ async function runTests() {
     for (const fixturePath of fixturePaths) {
       if (path.extname(fixturePath) !== '.json') {
         // TODO: only produce this warning at a higher verbosity level
-        promises.push({
+        promises.push(Promise.resolve({
           name: fixturePath,
           errors: [],
           warnings: ['specified file is not a .json document'],
-        });
+        }));
         continue;
       }
       const fixtureKey = path.basename(fixturePath, '.json');
-      const manufacturerKey = path.dirname(fixturePath).split(path.sep).pop();
+      const manufacturerKey = path.dirname(fixturePath).split(path.sep).pop() ?? '';
       promises.push(checkFixtureFile(manufacturerKey, fixtureKey));
     }
   }
@@ -144,20 +150,20 @@ async function runTests() {
 
 /**
  * Checks (asynchronously) the given fixture.
- * @param {string} manufacturerKey - The manufacturer key.
- * @param {string} fixtureKey - The fixture key.
- * @returns {Promise<object>} A Promise resolving to a result object.
+ * @param manufacturerKey - The manufacturer key.
+ * @param fixtureKey - The fixture key.
+ * @returns A Promise resolving to a result object.
  */
-async function checkFixtureFile(manufacturerKey, fixtureKey) {
+async function checkFixtureFile(manufacturerKey: string, fixtureKey: string): Promise<FixtureResult> {
   const filename = `${manufacturerKey}/${fixtureKey}.json`;
-  const result = {
+  const result: FixtureResult = {
     name: filename,
     errors: [],
     warnings: [],
   };
 
   try {
-    const fixtureJson = await importJson(filename, fixtureDirectoryUrl);
+    const fixtureJson = await importJson(filename, fixtureDirectoryUrl) as object;
     Object.assign(result, await checkFixture(manufacturerKey, fixtureKey, fixtureJson, uniqueValues));
   }
   catch (error) {
@@ -168,21 +174,22 @@ async function checkFixtureFile(manufacturerKey, fixtureKey) {
 
 /**
  * Checks Manufacturers file
- * @returns {Promise<object>} A Promise resolving to a result object.
+ * @returns A Promise resolving to a result object.
  */
-async function checkManufacturers() {
-  const result = {
+async function checkManufacturers(): Promise<FixtureResult> {
+  const result: FixtureResult = {
     name: 'manufacturers.json',
     errors: [],
     warnings: [],
   };
 
   try {
-    const manufacturers = await importJson(result.name, fixtureDirectoryUrl);
+    const manufacturers = await importJson(result.name, fixtureDirectoryUrl) as Record<string, { name: string; rdmId?: unknown }>;
     const validate = await getAjvValidator('manufacturers');
     const valid = validate(manufacturers);
     if (!valid) {
-      throw getAjvErrorMessages(validate.errors, 'manufacturers');
+      result.errors.push(...getAjvErrorMessages(validate.errors ?? [], 'manufacturers'));
+      return result;
     }
 
     for (const [manufacturerKey, manufacturerProperties] of Object.entries(manufacturers)) {
@@ -192,7 +199,7 @@ async function checkManufacturers() {
       }
 
       // legacy purposes
-      const uniquenessTestResults = {
+      const uniquenessTestResults: { errors: string[] } = {
         errors: [],
       };
       checkUniqueness(
@@ -206,23 +213,27 @@ async function checkManufacturers() {
           uniqueValues.manRdmIds,
           String(manufacturerProperties.rdmId),
           uniquenessTestResults,
-          `Manufacturer RDM ID '${manufacturerProperties.rdmId}' is not unique.`,
+          `Manufacturer RDM ID '${String(manufacturerProperties.rdmId)}' is not unique.`,
         );
       }
       result.errors.push(...uniquenessTestResults.errors);
     }
   }
   catch (error) {
-    const isIterable = typeof error[Symbol.iterator] === 'function';
-    result.errors.push(...(isIterable ? error : [error]));
+    if (Array.isArray(error)) {
+      result.errors.push(...(error as unknown[]));
+    }
+    else {
+      result.errors.push(error);
+    }
   }
   return result;
 }
 
 /**
- * @param {object} result - The result object for a single file.
+ * @param result - The result object for a single file.
  */
-function printFileResult(result) {
+function printFileResult(result: FixtureResult): void {
   const isFailed = result.errors.length > 0;
 
   console.log(

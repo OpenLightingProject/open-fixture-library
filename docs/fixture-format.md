@@ -27,7 +27,7 @@ This document gives a high-level overview of the concepts used in the JSON forma
 
 ## Schema
 
-The [JSON Schema](https://json-schema.org/) files can be found in the [`schemas/`](../schemas/) directory. JSON Schema is a declarative way to describe allowed JSON properties and values. The [`fixtures-valid.js` test](../tests/fixtures-valid.js) automatically checks the fixtures against these schemas and additionally tests things like the correct use of channel keys etc. programmatically.
+The [JSON Schema](https://json-schema.org/) files can be found in the [`schemas/`](../schemas/) directory. JSON Schema is a declarative way to describe allowed JSON properties and values. The [`fixtures-valid.ts` test](../tests/fixtures-valid.ts) automatically checks the fixtures against these schemas and additionally tests things like the correct use of channel keys etc. programmatically.
 
 The schema files have a `version` property. Every time the schema is updated, this version needs to be incremented in all schema files using [semantic versioning](https://semver.org).
 
