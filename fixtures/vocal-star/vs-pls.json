@@ -1,0 +1,260 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "VS-PLS",
+  "shortName": "VS-PLS",
+  "categories": ["Other"],
+  "meta": {
+    "authors": ["Neil Carmichael"],
+    "createDate": "2026-11-28",
+    "lastModifyDate": "2026-11-28",
+    "importPlugin": {
+      "plugin": "gdtf",
+      "date": "2026-12-19",
+      "comment": "GDTF v1.2 fixture type ID: 640CD562-EA7C-43F9-AB46-622AB7E8643D"
+    }
+  },
+  "comment": "Derby and PAR Party Light Kit: Two RGBW PAR lights and two RGBW derby effects. DMX personalities and physical data based on the compatible PartyBar 2 manual, reference 153.238.",
+  "availableChannels": {
+    "FX1": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 9],
+          "type": "Effect",
+          "effectName": "No Function",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [10, 49],
+          "type": "Effect",
+          "effectName": "PAR Dimmer",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [50, 89],
+          "type": "Effect",
+          "effectName": "Derby Dimmer",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [90, 129],
+          "type": "Effect",
+          "effectName": "PAR and Derby Dimmer",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [130, 169],
+          "type": "Effect",
+          "effectName": "Sound PAR",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [170, 209],
+          "type": "Effect",
+          "effectName": "Sound Derby",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [210, 255],
+          "type": "Effect",
+          "effectName": "Sound PAR and Derby",
+          "speedStart": 0,
+          "speedEnd": 1
+        }
+      ]
+    },
+    "FX2": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 19],
+          "type": "Effect",
+          "effectName": "No Function",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [20, 179],
+          "type": "Effect",
+          "effectName": "Auto Program",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [180, 255],
+          "type": "Effect",
+          "effectName": "Strobe Slow to Fast",
+          "speedStart": 0,
+          "speedEnd": 1
+        }
+      ]
+    },
+    "FX1 Rate": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "0Hz",
+        "speedEnd": "20Hz"
+      }
+    },
+    "R": {
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G": {
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B": {
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "White": {
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    },
+    "Sh1": {
+      "capability": {
+        "type": "ShutterStrobe",
+        "shutterEffect": "Strobe",
+        "speedStart": "0Hz",
+        "speedEnd": "20Hz"
+      }
+    },
+    "FX1 Pos": {
+      "capability": {
+        "type": "Rotation",
+        "speedStart": "0rpm",
+        "speedEnd": "60rpm"
+      }
+    },
+    "R 2": {
+      "name": "R",
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G 2": {
+      "name": "G",
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B 2": {
+      "name": "B",
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "White 2": {
+      "name": "White",
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    },
+    "R 3": {
+      "name": "R",
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G 3": {
+      "name": "G",
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B 3": {
+      "name": "B",
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "White 3": {
+      "name": "White",
+      "highlightValue": 255,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    },
+    "FX1 Pos 2": {
+      "name": "FX1 Pos",
+      "capability": {
+        "type": "Rotation",
+        "speedStart": "0rpm",
+        "speedEnd": "60rpm"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "3 Channel",
+      "channels": [
+        "FX1",
+        "FX2",
+        "FX1 Rate"
+      ]
+    },
+    {
+      "name": "6 Channel",
+      "channels": [
+        "R",
+        "G",
+        "B",
+        "White",
+        "Sh1",
+        "FX1 Pos"
+      ]
+    },
+    {
+      "name": "15 Channel",
+      "channels": [
+        "R",
+        "G",
+        "B",
+        "White",
+        "FX1 Pos",
+        "R 2",
+        "G 2",
+        "B 2",
+        "White 2",
+        "R 3",
+        "G 3",
+        "B 3",
+        "White 3",
+        "FX1 Pos 2",
+        "Sh1"
+      ]
+    }
+  ]
+}
