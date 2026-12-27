@@ -8,9 +8,10 @@ const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
 
 /**
  * Build the project and verify that no uncommitted changes were produced.
- * @returns {Promise<boolean>} Whether the script succeeded.
+ * @returns {boolean} Whether the script succeeded.
  */
-async function main() {
+// eslint-disable-next-line unicorn/consistent-boolean-name -- process entry point
+function main() {
   try {
     childProcess.execSync('npm run build', {
       cwd: projectDirectory,
@@ -38,4 +39,4 @@ async function main() {
   return true;
 }
 
-process.exitCode = await main() ? 0 : 1;
+process.exitCode = main() ? 0 : 1;
