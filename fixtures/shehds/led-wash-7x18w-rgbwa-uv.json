@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "LED Wash 7x18W RGBWA+UV",
+  "categories": ["Moving Head", "Color Changer"],
+  "meta": {
+    "authors": ["RobinUS2"],
+    "createDate": "2026-12-05",
+    "lastModifyDate": "2026-12-05"
+  },
+  "comment": "Moving head wash. Chart from the printed manual. The dimmer and the strobe share one channel: a strobe runs at full brightness only.",
+  "physical": {
+    "power": 126,
+    "bulb": {"type": "LED"},
+    "DMXconnector": "3-pin"
+  },
+  "availableChannels": {
+    "Pan": {
+      "fineChannelAliases": ["Pan fine"],
+      "capability": {"type": "Pan", "angleStart": "0deg", "angleEnd": "540deg", "comment": "540 degrees by default (menu PA54), 360 or 180 with PA36 or PA18"}
+    },
+    "Tilt": {
+      "fineChannelAliases": ["Tilt fine"],
+      "capability": {"type": "Tilt", "angleStart": "0deg", "angleEnd": "270deg", "comment": "270 degrees by default (menu Ti27), 180 or 90 with Ti18 or Ti09"}
+    },
+    "Pan/Tilt speed": {
+      "capability": {"type": "PanTiltSpeed", "speedStart": "slow", "speedEnd": "fast"}
+    },
+    "Dimmer / Strobe": {
+      "capabilities": [
+        {"dmxRange": [0, 134], "type": "Intensity", "brightnessStart": "0%", "brightnessEnd": "100%"},
+        {"dmxRange": [135, 239], "type": "ShutterStrobe", "shutterEffect": "Strobe", "speedStart": "slow", "speedEnd": "fast", "comment": "up to 10 Hz, at full brightness"},
+        {"dmxRange": [240, 255], "type": "Intensity", "brightness": "100%"}
+      ]
+    },
+    "Red": {"capability": {"type": "ColorIntensity", "color": "Red"}},
+    "Green": {"capability": {"type": "ColorIntensity", "color": "Green"}},
+    "Blue": {"capability": {"type": "ColorIntensity", "color": "Blue"}},
+    "White": {"capability": {"type": "ColorIntensity", "color": "White"}},
+    "Amber": {"capability": {"type": "ColorIntensity", "color": "Amber"}},
+    "UV": {"capability": {"type": "ColorIntensity", "color": "UV"}},
+    "Color macros": {
+      "capability": {"type": "Effect", "effectName": "Color selection, color combination and color jump", "comment": "0-255; the sub ranges are not printed in the manual", "helpWanted": "What are the DMX ranges of the color selection, the color combination and the color jump?"}
+    },
+    "Color macro speed": {
+      "capability": {"type": "EffectSpeed", "speedStart": "slow", "speedEnd": "fast", "comment": "speed of the color macros channel"}
+    },
+    "Motor mode speed": {
+      "capability": {"type": "PanTiltSpeed", "speedStart": "slow", "speedEnd": "fast", "comment": "Motor mode speed (the manual says: CH6 color auto run)", "helpWanted": "What exactly does this channel do?"}
+    }
+  },
+  "modes": [
+    {
+      "name": "10-channel",
+      "shortName": "10ch",
+      "channels": ["Pan", "Tilt", "Dimmer / Strobe", "Red", "Green", "Blue", "White", "Amber", "UV", "Pan/Tilt speed"]
+    },
+    {
+      "name": "15-channel",
+      "shortName": "15ch",
+      "channels": ["Pan", "Pan fine", "Tilt", "Tilt fine", "Pan/Tilt speed", "Dimmer / Strobe", "Red", "Green", "Blue", "White", "Amber", "UV", "Color macros", "Color macro speed", "Motor mode speed"]
+    }
+  ]
+}
