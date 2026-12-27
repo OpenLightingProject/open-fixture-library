@@ -6,13 +6,10 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    cooldown:
+      default-days: 3
     labels:
       - "dependencies"
-    groups:
-      eslint:
-        patterns:
-          - "eslint"
-          - "@eslint/js"
     ignore:
       - dependency-name: "eslint-plugin-jsdoc"
         update-types:
@@ -32,5 +29,7 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    cooldown:
+      default-days: 3
     labels:
       - "dependencies"

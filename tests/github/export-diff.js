@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
 import '../../lib/load-env-file.js';
-
 import diffPluginOutputs from '../../lib/diff-plugin-outputs.js';
 import importJson from '../../lib/import-json.js';
 import * as pullRequest from './pull-request.js';
@@ -92,11 +91,7 @@ async function getDiffTasks(changedComponents) {
       }
 
       const currentPluginCompare = a.currentPluginKey.localeCompare(b.currentPluginKey);
-      if (currentPluginCompare !== 0) {
-        return currentPluginCompare;
-      }
-
-      return a.comparePluginKey.localeCompare(b.comparePluginKey);
+      return currentPluginCompare === 0 ? a.comparePluginKey.localeCompare(b.comparePluginKey) : currentPluginCompare;
     });
 
   /**
@@ -142,17 +137,19 @@ async function getDiffTasks(changedComponents) {
     for (const addedPlugin of addedPlugins) {
       const pluginData = await importJson(`../../plugins/${addedPlugin}/plugin.json`, import.meta.url);
 
-      if (pluginData.previousVersions) {
-        const previousVersions = Object.keys(pluginData.previousVersions);
-        const lastVersion = previousVersions.at(-1);
+      if (!pluginData.previousVersions) {
+        continue;
+      }
 
-        if (removedPlugins.includes(lastVersion) || (plugins.exportPlugins.includes(lastVersion) && !addedPlugins.includes(lastVersion))) {
-          tasks.push(...usableTestFixtures.map((manufacturerFixture) => ({
-            manufacturerFixture,
-            currentPluginKey: addedPlugin,
-            comparePluginKey: lastVersion,
-          })));
-        }
+      const previousVersions = Object.keys(pluginData.previousVersions);
+      const lastVersion = previousVersions.at(-1);
+
+      if (removedPlugins.includes(lastVersion) || (plugins.exportPlugins.includes(lastVersion) && !addedPlugins.includes(lastVersion))) {
+        tasks.push(...usableTestFixtures.map((manufacturerFixture) => ({
+          manufacturerFixture,
+          currentPluginKey: addedPlugin,
+          comparePluginKey: lastVersion,
+        })));
       }
     }
 
@@ -275,9 +272,5 @@ function getEmoji(changeFlags) {
     return '🆚';
   }
 
-  if (changeFlags.hasAdded) {
-    return '🆕';
-  }
-
-  return '❌';
+  return changeFlags.hasAdded ? '🆕' : '❌';
 }

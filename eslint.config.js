@@ -6,13 +6,16 @@ import { defineConfig } from 'eslint/config';
 import eslintPluginImport from 'eslint-plugin-import-x';
 import eslintPluginJsdoc from 'eslint-plugin-jsdoc';
 import { configs as eslintPluginJsoncConfigs } from 'eslint-plugin-jsonc';
+import eslintPluginPlaywright from 'eslint-plugin-playwright';
 import eslintPluginPromise from 'eslint-plugin-promise';
 import eslintPluginSonarjs from 'eslint-plugin-sonarjs';
 import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import eslintPluginVue from 'eslint-plugin-vue';
 import eslintPluginVueA11y from 'eslint-plugin-vuejs-accessibility';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 import fixtureJsonArrayFormatRule from './lib/internal-eslint-rules/fixture-json-array-format.js';
+import fixtureJsonObjectFormatRule from './lib/internal-eslint-rules/fixture-json-object-format.js';
 import internalNuxt2EslintPlugin from './lib/internal-eslint-rules/nuxt2/index.js';
 
 const stylisticEslintConfig = eslintPluginStylistic.configs.customize({
@@ -74,16 +77,19 @@ const stylisticRules = {
   '@stylistic/curly-newline': ['error', 'always'],
   '@stylistic/function-call-spacing': 'error',
   '@stylistic/linebreak-style': 'error',
+  '@stylistic/list-style': 'off', // too restrictive
   '@stylistic/no-confusing-arrow': 'error',
   '@stylistic/quotes': ['error', 'single'],
 };
 
 // eslint-plugin-import-x
 const importRules = {
+  'import-x/avoid-re-export-all': 'error',
   'import-x/extensions': ['error', 'ignorePackages'],
   'import-x/first': 'error',
   'import-x/newline-after-import': 'error',
   'import-x/no-commonjs': ['error', { allowConditionalRequire: false }],
+  'import-x/no-duplicates': ['error', { considerReexports: true }],
   'import-x/no-dynamic-require': 'error',
   'import-x/no-unresolved': ['error', {
     ignore: ['^@octokit/rest$', '^uuid$'],
@@ -100,6 +106,7 @@ const importRules = {
       cjsExports: false,
     },
     'newlines-between': 'never',
+    'warnOnUnassignedImports': 'top',
   }],
 };
 
@@ -179,12 +186,12 @@ const unicornRules = {
       cats: { categories: true },
     },
   }],
+  'unicorn/no-asterisk-prefix-in-documentation-comments': 'off', // incompatible with eslint-plugin-jsdoc
   'unicorn/no-computed-property-existence-check': 'off', // dynamic `key in obj` checks are fine and widely used
   'unicorn/no-null': 'off',
   'unicorn/no-process-exit': 'off',
   'unicorn/no-this-outside-of-class': 'off', // needed in Vue Options API
   'unicorn/no-top-level-assignment-in-function': 'off', // module-level state assigned from functions is intentional here
-  'unicorn/no-top-level-side-effects': 'off', // some modules legitimately set up state at import time
   'unicorn/no-useless-switch-case': 'off', // explicit "useless" switch chases are documentation
   'unicorn/no-useless-undefined': 'off', // conflicts with `consistent-return`
   'unicorn/prefer-export-from': ['error', { checkUsedVariables: false }],
@@ -194,6 +201,7 @@ const unicornRules = {
   'unicorn/prefer-number-coercion': 'off', // `Number.parseInt(x, 10)` is intentional and not equivalent to `Number(x)`
   'unicorn/prefer-private-class-fields': 'off', // `#private` members are not documented by jsdoc2md in `build:model-docs`
   'unicorn/prefer-uint8array-base64': 'off', // `Uint8Array.fromBase64()`/`toBase64()` are not available in the supported Node.js/browser versions yet
+  'unicorn/single-line-block-comment-style': 'off', // too verbose for type annotations and import declarations
   'unicorn/text-encoding-identifier-case': ['error', { withDash: true }],
 };
 
@@ -228,10 +236,11 @@ const vueRules = {
   'vue/no-boolean-default': ['error', 'default-false'],
   'vue/no-duplicate-class-names': 'error',
   'vue/no-empty-component-block': 'error',
+  'vue/no-deprecated-html-elements': 'error',
   'vue/no-mutating-props': 'warn', // reduced from `error` in the preset
   'vue/no-undef-components': ['error', {
     ignorePatterns: [
-      '^Ofl(Svg|Time)$', // global components
+      '^Ofl(Date|Svg)$', // global components
       '^Nuxt(Link)?$', '^ClientOnly$', // Nuxt components
       '^VueForm$', '^Validate$', '^FieldMessages$', // VueForm components
     ],
@@ -432,6 +441,29 @@ export default defineConfig([
       },
     },
   },
+  {
+    files: ['**/*.ts'],
+    extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+      // TypeScript reports undefined identifiers and resolves imports itself.
+      'import-x/extensions': 'off',
+      'import-x/no-unresolved': 'off',
+      'no-undef': 'off',
+      // TypeScript declares parameter and return types.
+      'jsdoc/require-param': 'off',
+      'jsdoc/require-param-type': 'off',
+      'jsdoc/require-returns': 'off',
+      'jsdoc/require-returns-type': 'off',
+    },
+  },
   ...eslintMarkdown.configs.processor,
   {
     files: ['**/*.md/*.js'],
@@ -463,6 +495,7 @@ export default defineConfig([
       ofl: {
         rules: {
           'fixture-json-array-format': fixtureJsonArrayFormatRule,
+          'fixture-json-object-format': fixtureJsonObjectFormatRule,
         },
       },
     },
@@ -476,6 +509,7 @@ export default defineConfig([
       'jsonc/array-bracket-spacing': 'off',
 
       'ofl/fixture-json-array-format': 'error',
+      'ofl/fixture-json-object-format': 'error',
     },
   },
   {
@@ -487,5 +521,26 @@ export default defineConfig([
   {
     files: ['tests/*.test.js'],
     ...eslintPluginVitest.configs.recommended,
+  },
+  {
+    files: ['tests/e2e/browser/**/*.spec.js'],
+    ...eslintPluginPlaywright.configs['flat/recommended'],
+    rules: {
+      ...eslintPluginPlaywright.configs['flat/recommended'].rules,
+      'playwright/no-commented-out-tests': 'error',
+      'playwright/no-export': 'error',
+      'playwright/no-get-by-title': 'error',
+      'playwright/no-magic-timeouts': 'error',
+      'playwright/no-test-return-statement': 'error',
+      'playwright/prefer-comparison-matcher': 'error',
+      'playwright/prefer-ending-with-an-expect': 'error',
+      'playwright/prefer-equality-matcher': 'error',
+      'playwright/prefer-native-locators': 'error',
+      'playwright/prefer-strict-equal': 'error',
+      'playwright/prefer-to-be': 'error',
+      'playwright/prefer-to-contain': 'error',
+      'playwright/require-annotation-reason': 'error',
+      'playwright/require-to-throw-message': 'error',
+    },
   },
 ]);

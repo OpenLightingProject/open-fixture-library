@@ -29,7 +29,7 @@ export default {
   ],
   serverMiddleware: [
     {
-      path: '/api/v1',
+      path: '/api',
       handler: '~/api/index.js',
     },
     {
@@ -149,9 +149,8 @@ export default {
         content: theme === 'dark' ? '#383838' : '#fafafa', // SCSS: theme-color(header-background)
       },
       {
-        // this enables Twitter link previews
         name: 'twitter:card',
-        content: 'summary',
+        content: 'summary_large_image',
       },
       {
         hid: 'url',
@@ -159,27 +158,22 @@ export default {
         content: canonicalUrl,
       },
       {
-        hid: 'type',
         property: 'og:type',
         content: 'website',
       },
       {
-        hid: 'site_name',
         property: 'og:site_name',
         content: 'Open Fixture Library',
       },
       {
-        hid: 'locale',
         property: 'og:locale',
         content: 'en_US',
       },
       {
-        hid: 'determiner',
         property: 'og:determiner',
         content: 'the',
       },
       {
-        hid: 'description',
         property: 'og:description',
         content: 'Create and browse fixture definitions for lighting equipment online and download them in the right format for your DMX control software!',
       },
@@ -195,19 +189,16 @@ export default {
         content: 'https://open-fixture-library.org/open-graph.png',
       },
       {
-        hid: 'image_type',
         property: 'og:image:type',
         content: 'image/png',
       },
       {
-        hid: 'image_width',
         property: 'og:image:width',
-        content: '1280',
+        content: '1200',
       },
       {
-        hid: 'image_height',
         property: 'og:image:height',
-        content: '640',
+        content: '630',
       },
     ];
 
@@ -251,9 +242,10 @@ export default {
       },
       {
         rel: 'preload',
-        href: '/fonts/LatoLatin/LatoLatin-Regular.woff2',
+        href: '/fonts/AtkinsonHyperlegibleNext/AtkinsonHyperlegibleNext-Variable.woff2',
         as: 'font',
         type: 'font/woff2',
+        crossorigin: '',
       },
     ];
 
@@ -319,7 +311,7 @@ export default {
 
       return [
         ...staticUrls,
-        ...await Promise.all(manufacturerUrlPromises),
+        ...(await Promise.all(manufacturerUrlPromises)),
         ...categoryUrls,
         ...pluginUrls,
       ];
