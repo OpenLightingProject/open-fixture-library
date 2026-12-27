@@ -1,0 +1,120 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "PARRGBW 5X8",
+  "shortName": "PAR 5x8",
+  "categories": ["Dimmer", "Effect", "Color Changer", "Strobe"],
+  "meta": {
+    "authors": ["FollowesAV"],
+    "createDate": "2026-12-09",
+    "lastModifyDate": "2026-12-09"
+  },
+  "links": {
+    "productPage": [
+      "https://eventlighting.com.au/products/parrgbw5x8?srsltid=AY6E963pjHlUx1gOxLyxhR6sVu8CUC0LH5BpoxvIBejMIMKrM-7lDbJZ"
+    ]
+  },
+  "physical": {
+    "dimensions": [227, 120, 207],
+    "weight": 1.9,
+    "power": 40,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "RGBW LED"
+    }
+  },
+  "availableChannels": {
+    "Color Temp": {
+      "capability": {
+        "type": "ColorTemperature",
+        "colorTemperatureStart": "2700K",
+        "colorTemperatureEnd": "6500K"
+      }
+    },
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Shutter / Strobe": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 9],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [10, 19],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "soundControlled": true,
+          "comment": "Audio active"
+        },
+        {
+          "dmxRange": [20, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "30Hz"
+        }
+      ]
+    }
+  },
+  "modes": [
+    {
+      "name": "2 Ch",
+      "shortName": "2ch",
+      "channels": [
+        "Color Temp",
+        "Dimmer"
+      ]
+    },
+    {
+      "name": "3 Ch",
+      "shortName": "3ch",
+      "channels": [
+        "Red",
+        "Green",
+        "Blue"
+      ]
+    },
+    {
+      "name": "4 Ch",
+      "shortName": "4ch",
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "Color Temp"
+      ]
+    },
+    {
+      "name": "6 Ch",
+      "shortName": "6ch",
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "Color Temp",
+        "Dimmer",
+        "Shutter / Strobe"
+      ]
+    }
+  ]
+}
