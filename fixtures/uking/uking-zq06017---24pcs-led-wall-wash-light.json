@@ -1,0 +1,489 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "UKING ZQ06017 - 24PCS LED WALL WASH LIGHT",
+  "shortName": "UKING ZQ06017",
+  "categories": ["Other"],
+  "meta": {
+    "authors": ["James"],
+    "createDate": "2023-06-22",
+    "lastModifyDate": "2026-08-18",
+    "importPlugin": {
+      "plugin": "gdtf",
+      "date": "2026-12-27",
+      "comment": "GDTF v1.2 fixture type ID: 8FFD5C02-7506-489D-897D-E0519CF96455"
+    }
+  },
+  "wheels": {
+    "Fixed colors": {
+      "slots": [
+        {
+          "type": "Color",
+          "name": "Red",
+          "colors": ["#da0000"]
+        },
+        {
+          "type": "Color",
+          "name": "Green",
+          "colors": ["#17830b"]
+        },
+        {
+          "type": "Color",
+          "name": "Blue",
+          "colors": ["#000aaa"]
+        },
+        {
+          "type": "Color",
+          "name": "Yellow",
+          "colors": ["#f6e900"]
+        },
+        {
+          "type": "Color",
+          "name": "Purple",
+          "colors": ["#850067"]
+        },
+        {
+          "type": "Color",
+          "name": "Cyan",
+          "colors": ["#009482"]
+        },
+        {
+          "type": "Color",
+          "name": "White",
+          "colors": ["#e4e4e4"]
+        }
+      ]
+    }
+  },
+  "availableChannels": {
+    "C1": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [6, 16],
+          "type": "ColorPreset"
+        },
+        {
+          "dmxRange": [17, 27],
+          "type": "ColorPreset"
+        },
+        {
+          "dmxRange": [28, 38],
+          "type": "ColorPreset"
+        },
+        {
+          "dmxRange": [39, 49],
+          "type": "ColorPreset"
+        },
+        {
+          "dmxRange": [50, 60],
+          "type": "ColorPreset"
+        },
+        {
+          "dmxRange": [61, 71],
+          "type": "ColorPreset"
+        },
+        {
+          "dmxRange": [72, 82],
+          "type": "ColorPreset"
+        },
+        {
+          "dmxRange": [83, 93],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [94, 104],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [105, 115],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [116, 126],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [127, 137],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [138, 148],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [149, 159],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [160, 170],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [171, 181],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [182, 192],
+          "type": "Effect",
+          "effectName": "",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [193, 203],
+          "type": "Effect",
+          "effectName": "",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [204, 214],
+          "type": "Effect",
+          "effectName": "",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [215, 225],
+          "type": "Effect",
+          "effectName": "",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [226, 236],
+          "type": "Effect",
+          "effectName": "",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [237, 247],
+          "type": "Effect",
+          "effectName": "",
+          "speedStart": 0,
+          "speedEnd": 1
+        },
+        {
+          "dmxRange": [248, 255],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        }
+      ]
+    },
+    "Intensity MSpeed": {
+      "capability": {
+        "type": "Speed",
+        "speedStart": 0,
+        "speedEnd": 1
+      }
+    },
+    "R": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Dim": {
+      "capability": {
+        "type": "Unknown (Dummy)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "R 2": {
+      "name": "R",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G 2": {
+      "name": "G",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B 2": {
+      "name": "B",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Strobe Frequency": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 6],
+          "type": "Unknown (Dummy)",
+          "physicalStart": 0,
+          "physicalEnd": 1
+        },
+        {
+          "dmxRange": [7, 255],
+          "type": "Unknown (StrobeFrequency)",
+          "physicalStart": "0Hz",
+          "physicalEnd": "1Hz"
+        }
+      ]
+    },
+    "R 3": {
+      "name": "R",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G 3": {
+      "name": "G",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B 3": {
+      "name": "B",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "R 4": {
+      "name": "R",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G 4": {
+      "name": "G",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B 4": {
+      "name": "B",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "R 5": {
+      "name": "R",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G 5": {
+      "name": "G",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B 5": {
+      "name": "B",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "R 6": {
+      "name": "R",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G 6": {
+      "name": "G",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B 6": {
+      "name": "B",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "R 7": {
+      "name": "R",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G 7": {
+      "name": "G",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B 7": {
+      "name": "B",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "R 8": {
+      "name": "R",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "G 8": {
+      "name": "G",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "B 8": {
+      "name": "B",
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "2Channel",
+      "channels": [
+        "C1",
+        "Intensity MSpeed"
+      ]
+    },
+    {
+      "name": "3Channel",
+      "channels": [
+        "R",
+        "G",
+        "B"
+      ]
+    },
+    {
+      "name": "4Channel",
+      "channels": [
+        "Dim",
+        "R",
+        "G",
+        "B"
+      ]
+    },
+    {
+      "name": "6Channel",
+      "channels": [
+        "R",
+        "G",
+        "B",
+        "R 2",
+        "G 2",
+        "B 2"
+      ]
+    },
+    {
+      "name": "7Channel",
+      "channels": [
+        "Dim",
+        "R",
+        "G",
+        "B",
+        "Strobe Frequency",
+        "C1",
+        "Intensity MSpeed"
+      ]
+    },
+    {
+      "name": "12Channel",
+      "channels": [
+        "R",
+        "G",
+        "B",
+        "R 2",
+        "G 2",
+        "B 2",
+        "R 3",
+        "G 3",
+        "B 3",
+        "R 4",
+        "G 4",
+        "B 4"
+      ]
+    },
+    {
+      "name": "24Channel",
+      "channels": [
+        "R",
+        "G",
+        "B",
+        "R 2",
+        "G 2",
+        "B 2",
+        "R 3",
+        "G 3",
+        "B 3",
+        "R 4",
+        "G 4",
+        "B 4",
+        "R 5",
+        "G 5",
+        "B 5",
+        "R 6",
+        "G 6",
+        "B 6",
+        "R 7",
+        "G 7",
+        "B 7",
+        "R 8",
+        "G 8",
+        "B 8"
+      ]
+    }
+  ]
+}
