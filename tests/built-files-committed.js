@@ -8,9 +8,9 @@ const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
 
 /**
  * Build the project and verify that no uncommitted changes were produced.
- * @returns {number} The process exit code.
+ * @returns {Promise<boolean>} Whether the script succeeded.
  */
-function main() {
+async function main() {
   try {
     childProcess.execSync('npm run build', {
       cwd: projectDirectory,
@@ -18,7 +18,7 @@ function main() {
   }
   catch (error) {
     console.error(styleText('red', '[FAIL]'), 'Unable to run `npm run build` command:', error);
-    return 1;
+    return false;
   }
 
   // check whether there are unstaged changes (probably created by building before)
@@ -31,11 +31,11 @@ function main() {
 
   if (result.status !== 0) {
     console.error(styleText('red', '[FAIL]'), 'Built files (or other changes) are not committed. Please run `npm run build` and stage (git add) all changes.');
-    return 1;
+    return false;
   }
 
   console.log(styleText('green', '[PASS]'), 'Built files are committed.');
-  return 0;
+  return true;
 }
 
-process.exitCode = main();
+process.exitCode = await main() ? 0 : 1;

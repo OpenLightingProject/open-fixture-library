@@ -19,11 +19,11 @@ const cliArguments = minimist(process.argv.slice(2), {
 });
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns {Promise<boolean>} Whether the script succeeded.
  */
 async function main() {
   if (!await checkCliArguments()) {
-    return 1;
+    return false;
   }
 
   const filename = cliArguments._[0];
@@ -65,16 +65,16 @@ async function main() {
       console.log(fixtureJsonStringify(result));
     }
 
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(`Error parsing '${filename}':`);
     console.error(error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * Checks the command line interface arguments parsed by minimist.

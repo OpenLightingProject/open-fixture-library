@@ -13,7 +13,7 @@ import * as pullRequest from './pull-request.js';
  */
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns {Promise<boolean>} Whether the script succeeded.
  */
 async function main() {
   // generate diff tasks describing the diffed plugins, fixtures and the reason for diffing (which component has changed)
@@ -30,7 +30,7 @@ async function main() {
         name: 'Plugin export diff',
         lines: [],
       });
-      return 0;
+      return true;
     }
 
     const lines = [
@@ -55,15 +55,15 @@ async function main() {
       lines,
     });
 
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * @param {object} changedComponents - The PR's changed OFL components.

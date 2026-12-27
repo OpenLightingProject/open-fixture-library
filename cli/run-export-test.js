@@ -10,7 +10,7 @@ const failLabel = styleText('red', '[FAIL]');
 const passLabel = styleText('green', '[PASS]');
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns {Promise<boolean>} Whether the script succeeded.
  */
 async function main() {
   try {
@@ -36,24 +36,24 @@ async function main() {
 
     if (cliArguments.help) {
       console.log(helpMessage);
-      return 0;
+      return true;
     }
 
     if (!cliArguments.plugin) {
       console.error(styleText('red', '[Error]'), 'Plugin has to be specified using --plugin');
       console.log(helpMessage);
-      return 1;
+      return false;
     }
 
     if (!plugins.exportPlugins.includes(cliArguments.plugin)) {
       console.error(styleText('red', '[Error]'), `Plugin '${cliArguments.plugin}' is not a valid export plugin.\nAvailable export plugins:`, plugins.exportPlugins.join(', '));
-      return 1;
+      return false;
     }
 
     const pluginData = plugins.data[cliArguments.plugin];
     if (pluginData.exportTests.length === 0) {
       console.log(styleText('green', '[PASS]'), `Plugin '${cliArguments.plugin}' has no export tests.`);
-      return 0;
+      return true;
     }
 
     const fixtures = cliArguments._.length === 0
@@ -93,12 +93,12 @@ async function main() {
       console.log(outputPerFile.join('\n'));
     }));
 
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(styleText('red', '[Error]'), 'Exporting failed:', error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;

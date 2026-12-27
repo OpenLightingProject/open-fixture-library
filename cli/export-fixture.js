@@ -8,7 +8,7 @@ import importJson from '../lib/import-json.js';
 import { fixtureFromRepository } from '../lib/model.js';
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns {Promise<boolean>} Whether the script succeeded.
  */
 async function main() {
   try {
@@ -18,9 +18,9 @@ async function main() {
       alias: { p: 'plugin', h: 'help', a: 'all-fixtures', o: 'output-dir' },
     });
 
-    const argumentCheckExitCode = await checkCliArguments(cliArguments);
-    if (argumentCheckExitCode !== null) {
-      return argumentCheckExitCode;
+    const shouldExit = await checkCliArguments(cliArguments);
+    if (shouldExit !== null) {
+      return shouldExit;
     }
 
     let fixtures;
@@ -66,19 +66,19 @@ async function main() {
       }
     }
 
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(styleText('red', '[Error]'), 'Exporting failed:', error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * @param {Record<string, unknown>} cliArguments - Command line interface arguments parsed by minimist.
- * @returns {Promise<number | null>} The exit code if the script should stop, or null to continue.
+ * @returns {Promise<boolean | null>} Whether to exit successfully, exit with failure, or continue (null).
  */
 async function checkCliArguments(cliArguments) {
   const helpMessage = [
@@ -94,17 +94,17 @@ async function checkCliArguments(cliArguments) {
 
   if (cliArguments.help) {
     console.log(helpMessage);
-    return 0;
+    return true;
   }
 
   if (!cliArguments.plugin) {
     console.error(styleText('red', '[Error]'), 'No plugin specified. See --help for usage.');
-    return 1;
+    return false;
   }
 
   if (cliArguments._.length === 0 && !cliArguments.a) {
     console.error(styleText('red', '[Error]'), 'No fixtures specified. See --help for usage.');
-    return 1;
+    return false;
   }
 
   const plugins = await importJson('../plugins/plugins.json', import.meta.url);
@@ -114,5 +114,5 @@ async function checkCliArguments(cliArguments) {
   }
 
   console.error(styleText('red', '[Error]'), `Plugin '${cliArguments.plugin}' does not exist or does not support exporting.\n\navailable plugins:`, plugins.exportPlugins.join(', '));
-  return 1;
+  return false;
 }

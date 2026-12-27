@@ -7,7 +7,7 @@ import * as pullRequest from './pull-request.js';
 /** @import { ReviewComment } from './pull-request.js' */
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns {Promise<boolean>} Whether the script succeeded.
  */
 async function main() {
   try {
@@ -26,7 +26,7 @@ async function main() {
         body: '',
         comments: [],
       });
-      return 0;
+      return true;
     }
 
     const today = new Date().toISOString().replace(/T.*/, '');
@@ -56,7 +56,7 @@ async function main() {
         body: '',
         comments: [],
       });
-      return 0;
+      return true;
     }
 
     // Build the brief review summary body.
@@ -71,15 +71,15 @@ async function main() {
       comments: inlineReviewComments,
     });
 
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * Check if a line number in the new file is within any diff hunk.

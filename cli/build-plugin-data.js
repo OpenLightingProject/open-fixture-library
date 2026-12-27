@@ -17,7 +17,7 @@ const allPreviousVersions = {};
 const pluginDirectoryUrl = new URL('../plugins/', import.meta.url);
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns {Promise<boolean>} Whether the script succeeded.
  */
 async function main() {
   const directoryEntries = await readdir(pluginDirectoryUrl, { withFileTypes: true });
@@ -32,7 +32,7 @@ async function main() {
       || !await readPluginExport(pluginKey)
       || !await readPluginExportTests(pluginKey)
     ) {
-      return 1;
+      return false;
     }
   }
 
@@ -55,15 +55,15 @@ async function main() {
   try {
     await writeFile(filePath, `${JSON.stringify(plugins, null, 2)}\n`, 'utf-8');
     console.log(styleText('green', '[Success]'), 'Updated plugin data file', filePath);
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(styleText('red', '[Fail]'), 'Could not write plugin data file.', error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * Reads information from the plugin's `plugin.json` file into `plugins` and `allPreviousVersions`.

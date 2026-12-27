@@ -52,13 +52,13 @@ const uniqueValues = {
 const fixtureDirectoryUrl = new URL('../fixtures/', import.meta.url);
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns {Promise<boolean>} Whether the script succeeded.
  */
 async function main() {
   // print help and exit on -h or no fixtures given.
   if (cliArguments.help || (fixturePaths.length === 0 && !cliArguments.a)) {
     console.log(helpMessage);
-    return 0;
+    return true;
   }
 
   try {
@@ -86,15 +86,15 @@ async function main() {
 
     if (totalFails === 0) {
       console.log(styleText('green', '[PASS]'), `All ${results.length} tested files were valid.`);
-      return 0;
+      return true;
     }
 
     console.error(styleText('red', '[FAIL]'), `${totalFails} of ${results.length} tested files failed.`);
-    return 1;
+    return false;
   }
   catch (error) {
     console.error(styleText('red', '[Error]'), 'Test errored:', error);
-    return 1;
+    return false;
   }
 }
 
@@ -239,4 +239,4 @@ function printFileResult(result) {
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;

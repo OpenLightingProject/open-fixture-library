@@ -20,7 +20,7 @@ let isTestErrored = false;
  */
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns {Promise<boolean>} Whether the script succeeded.
  */
 async function main() {
   try {
@@ -80,7 +80,7 @@ async function main() {
         name: 'Export files validity',
         lines: [],
       });
-      return 0;
+      return true;
     }
 
     const lines = [
@@ -109,15 +109,15 @@ async function main() {
     if (isTestErrored) {
       throw new Error('Unable to export some fixtures.');
     }
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * @param {[pluginKey: string, testKey: string][]} tests - An array of export tests.

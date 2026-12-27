@@ -6,7 +6,7 @@ import diffPluginOutputs from '../lib/diff-plugin-outputs.js';
 import importJson from '../lib/import-json.js';
 
 /**
- * @returns {Promise<number>} The process exit code.
+ * @returns {Promise<boolean>} Whether the script succeeded.
  */
 async function main() {
   const plugins = await importJson('../plugins/plugins.json', import.meta.url);
@@ -44,13 +44,13 @@ async function main() {
 
   if (cliArguments.help) {
     console.log(helpMessage);
-    return 0;
+    return true;
   }
 
   if (!cliArguments.plugin) {
     console.error(styleText('red', '[Error]'), 'Plugin has to be specified using --plugin');
     console.log(helpMessage);
-    return 1;
+    return false;
   }
 
   if (!cliArguments.comparePlugin) {
@@ -67,10 +67,10 @@ async function main() {
   }
   catch (error) {
     console.error(styleText('red', '[Error]'), error.message);
-    return 1;
+    return false;
   }
 
-  return 0;
+  return true;
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
