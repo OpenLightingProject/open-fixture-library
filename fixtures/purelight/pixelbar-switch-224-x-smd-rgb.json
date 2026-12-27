@@ -2,11 +2,11 @@
   "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
   "name": "PixelBar Switch 224 x SMD RGB",
   "shortName": "PixelBar Switch",
-  "categories": ["Pixel Bar"],
+  "categories": ["Color Changer"],
   "meta": {
     "authors": ["Jakob Hambach"],
-    "createDate": "2026-12-20",
-    "lastModifyDate": "2026-12-20"
+    "createDate": "2026-12-27",
+    "lastModifyDate": "2026-12-27"
   },
   "links": {
     "manual": [
@@ -20,12 +20,12 @@
     ]
   },
   "physical": {
-    "dimensions": [100, 1110, 100],
-    "weight": 1,
+    "dimensions": [1100, 100, 100],
+    "weight": 1.8,
     "power": 60,
     "DMXconnector": "3-pin",
     "bulb": {
-      "type": "LED"
+      "type": "224× SMD RGB LED"
     }
   },
   "availableChannels": {
@@ -35,28 +35,28 @@
         "brightness": "off"
       }
     },
-    "Rot Dimmer": {
+    "Red Dimmer": {
       "capability": {
         "type": "ColorIntensity",
         "color": "Red",
         "brightness": "off"
       }
     },
-    "Grün Dimmer": {
+    "Green Dimmer": {
       "capability": {
         "type": "ColorIntensity",
         "color": "Green",
         "brightness": "off"
       }
     },
-    "Blau Dimmer": {
+    "Blue Dimmer": {
       "capability": {
         "type": "ColorIntensity",
-        "color": "Green",
+        "color": "Blue",
         "brightness": "off"
       }
     },
-    "Strobo": {
+    "Strobe": {
       "capabilities": [
         {
           "dmxRange": [0, 9],
@@ -64,22 +64,33 @@
         },
         {
           "dmxRange": [10, 255],
-          "type": "StrobeSpeed",
-          "speedStart": "10Hz",
-          "speedEnd": "110Hz"
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
         }
       ]
     }
   },
   "modes": [
     {
-      "name": "5 Kanal",
+      "name": "3-channel",
+      "shortName": "3ch",
+      "channels": [
+        "Red Dimmer",
+        "Green Dimmer",
+        "Blue Dimmer"
+      ]
+    },
+    {
+      "name": "5-channel",
+      "shortName": "5ch",
       "channels": [
         "Dimmer",
-        "Rot Dimmer",
-        "Grün Dimmer",
-        "Blau Dimmer",
-        "Strobo"
+        "Strobe",
+        "Red Dimmer",
+        "Green Dimmer",
+        "Blue Dimmer"
       ]
     }
   ]
