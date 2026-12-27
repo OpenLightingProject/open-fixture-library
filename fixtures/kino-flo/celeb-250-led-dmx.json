@@ -10,11 +10,11 @@
   },
   "links": {
     "manual": [
-      "https://kinoflo.com/wp-content/uploads/2022/05/3100105-Rev-D-Celeb%C2%AE-250450450@-LED-DMX-05-13-2022-1.pdf",
-      "https://kinoflo.com/wp-content/uploads/2022/03/True-Match-Firmware-5.0-RDM-DMX-Personalities-May-2021-21.pdf"
+      "https://kinoflo.com/wp-content/uploads/2022/07/3100105-Rev-D-Celeb%C2%AE-250450450@-LED-DMX-05-13-2022-1.pdf",
+      "https://kinoflo.com/wp-content/uploads/2022/07/True-Match-Firmware-5.0-RDM-DMX-Personalities-May-2021-40.pdf"
     ],
     "productPage": [
-      "https://kinoflo.com/celeb-250-led-dmx-introduction/"
+      "https://kinoflo.com/celeb-250-led-dmx/"
     ],
     "video": [
       "https://www.youtube.com/watch?v=O_970WxLhdo"
@@ -25,9 +25,12 @@
     "softwareVersion": "5.0"
   },
   "physical": {
-    "dimensions": [61, 36, 13],
+    "dimensions": [610, 360, 130],
     "weight": 6.8,
     "power": 144,
+    "powerConnectors": {
+      "IEC C13": "input only"
+    },
     "DMXconnector": "5-pin",
     "bulb": {
       "type": "LED"

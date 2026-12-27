@@ -1,0 +1,28 @@
+name: Delete fixture branch on unmerged PR close
+on:
+  pull_request:
+    types: [closed]
+jobs:
+  delete-branch:
+    name: Delete branch
+    if: >-
+      ${{
+        !github.event.pull_request.merged &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        contains(github.event.pull_request.labels.*.name, 'new-fixture')
+      }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 1
+    permissions:
+      contents: write
+    steps:
+      - name: Delete branch
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            await github.rest.git.deleteRef({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              ref: `heads/${context.payload.pull_request.head.ref}`,
+            })

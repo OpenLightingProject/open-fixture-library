@@ -10,19 +10,22 @@
   },
   "links": {
     "manual": [
-      "https://kinoflo.com/wp-content/uploads/2022/04/3100084-Rev-A-Celeb-201-LED-DMX-07-01-20153.pdf"
+      "https://kinoflo.com/wp-content/uploads/2022/08/3100084-Rev-A-Celeb-201-LED-DMX-07-01-20153.pdf"
     ],
     "productPage": [
-      "https://kinoflo.com/archives-celeb-led-201-dmx/"
+      "https://kinoflo.com/celeb-201-series/"
     ],
     "video": [
       "https://www.youtube.com/watch?v=TK2RRkvcjL8"
     ]
   },
   "physical": {
-    "dimensions": [61, 36, 13],
+    "dimensions": [610, 360, 130],
     "weight": 6.8,
     "power": 100,
+    "powerConnectors": {
+      "IEC C13": "input only"
+    },
     "DMXconnector": "5-pin",
     "bulb": {
       "type": "LED"

@@ -1,5 +1,5 @@
 <template>
-  <section :data-mode-uuid="mode.uuid" class="fixture-mode card">
+  <section :data-mode-uuid="mode.uuid" class="editor-mode card">
 
     <a
       v-if="fixture.modes.length > 1"
@@ -45,7 +45,6 @@
         :schema-property="modeProperties.rdmPersonalityIndex" />
     </LabeledInput>
 
-
     <h3>Physical override</h3>
 
     <label>
@@ -64,7 +63,6 @@
         :name-prefix="`mode-${index}`" />
     </section>
 
-
     <h3>DMX channels</h3>
 
     <Validate
@@ -73,50 +71,56 @@
       tag="div"
       class="mode-channels">
       <input v-model="mode.channels" :name="`mode-${index}-channels`" type="hidden">
-      <Draggable :list="mode.channels" v-bind="dragOptions">
-        <TransitionGroup class="mode-channels" tag="ol">
-          <li
-            v-for="(channelUuid, channelIndex) of mode.channels"
-            :key="channelUuid"
-            :value="channelIndex + 1"
-            :data-channel-uuid="channelUuid">
+      <!-- Vue 2 matches event names case-sensitively; TODO: remove after the Vue 3 upgrade -->
+      <!-- eslint-disable vue/v-on-event-hyphenation -->
+      <VueDraggable
+        :model-value="mode.channels"
+        v-bind="dragOptions"
+        tag="ol"
+        class="mode-channels"
+        @update:modelValue="mode.channels = $event">
+        <li
+          v-for="(channelUuid, channelIndex) of mode.channels"
+          :key="channelUuid"
+          :value="channelIndex + 1"
+          :data-channel-uuid="channelUuid">
 
-            <span class="channel-name">{{ getChannelName(channelUuid) }}</span>
+          <span class="channel-name">{{ getChannelName(channelUuid) }}</span>
 
-            <code v-if="!isChannelNameUnique(channelUuid)" class="channel-uuid"> {{ channelUuid }}</code>
+          <code v-if="!isChannelNameUnique(channelUuid)" class="channel-uuid"> {{ channelUuid }}</code>
 
-            <span class="channel-buttons">
-              <button
-                type="button"
-                title="Drag or press ↓↑ to change channel order"
-                class="drag-handle icon-button"
-                @keyup.up.prevent="moveChannel(channelUuid, -1)"
-                @keyup.down.prevent="moveChannel(channelUuid, 1)"
-                @click.prevent>
-                <OflSvg name="move" />
-              </button>
+          <span class="channel-buttons">
+            <button
+              type="button"
+              title="Drag or press ↓↑ to change channel order"
+              class="drag-handle icon-button"
+              @keyup.up.prevent="moveChannel(channelUuid, -1)"
+              @keyup.down.prevent="moveChannel(channelUuid, 1)"
+              @click.prevent>
+              <OflSvg name="move" />
+            </button>
 
-              <button
-                v-if="!isFineChannel(channelUuid)"
-                type="button"
-                class="icon-button"
-                title="Edit channel"
-                @click.prevent="editChannel(channelUuid)">
-                <OflSvg name="pencil" />
-              </button>
+            <button
+              v-if="!isFineChannel(channelUuid)"
+              type="button"
+              class="icon-button"
+              title="Edit channel"
+              @click.prevent="editChannel(channelUuid)">
+              <OflSvg name="pencil" />
+            </button>
 
-              <button
-                type="button"
-                class="icon-button"
-                title="Remove channel"
-                @click.prevent="removeChannel(channelUuid)">
-                <OflSvg name="close" />
-              </button>
-            </span>
+            <button
+              type="button"
+              class="icon-button"
+              title="Remove channel"
+              @click.prevent="removeChannel(channelUuid)">
+              <OflSvg name="close" />
+            </button>
+          </span>
 
-          </li>
-        </TransitionGroup>
-      </Draggable>
+        </li>
+      </VueDraggable>
+      <!-- eslint-enable vue/v-on-event-hyphenation -->
       <FieldMessages
         :state="formstate"
         :name="`mode-${index}-channels`"
@@ -135,7 +139,7 @@
 </template>
 
 <style lang="scss" scoped>
-.fixture-mode ::v-deep section {
+.editor-mode ::v-deep section {
   flex-direction: column;
 
   & > .label {
@@ -200,12 +204,10 @@
 </style>
 
 <script>
+import { VueDraggable } from 'vue-draggable-plus';
 import { numberProp, objectProp } from 'vue-ts-types';
-import Draggable from 'vuedraggable';
-
-import { schemaDefinitions, modeProperties } from '../../../lib/schema-properties.js';
-import { constants } from '../../assets/scripts/editor-utils.js';
-
+import { modeProperties, schemaDefinitions } from '../../../lib/schema-properties.js';
+import { constants } from '../../assets/scripts/editor-utilities.js';
 import LabeledInput from '../LabeledInput.vue';
 import PropertyInputNumber from '../PropertyInputNumber.vue';
 import PropertyInputText from '../PropertyInputText.vue';
@@ -213,14 +215,11 @@ import EditorPhysical from './EditorPhysical.vue';
 
 export default {
   components: {
-    Draggable,
+    VueDraggable,
     EditorPhysical,
     LabeledInput,
     PropertyInputNumber,
     PropertyInputText,
-  },
-  model: {
-    prop: `mode`,
   },
   props: {
     mode: objectProp().required,
@@ -228,25 +227,29 @@ export default {
     fixture: objectProp().required,
     formstate: objectProp().required,
   },
+  emits: {
+    'remove': () => true,
+    'open-channel-editor': (payload) => true,
+  },
   data() {
     return {
       schemaDefinitions,
       modeProperties,
       dragOptions: {
         animation: 200,
-        handle: `.drag-handle`,
+        handle: '.drag-handle',
         emptyInsertThreshold: 20,
         group: {
-          name: `mode`,
-          pull: `clone`,
+          name: 'mode',
+          pull: 'clone',
           put: (to, from, dragElement, event) => {
             if (from === to) {
               return false;
             }
 
-            const channelUuid = dragElement.getAttribute(`data-channel-uuid`);
-            const modeUuid = to.el.closest(`.fixture-mode`).getAttribute(`data-mode-uuid`);
-            const targetMode = this.fixture.modes.find(mode => mode.uuid === modeUuid);
+            const channelUuid = dragElement.getAttribute('data-channel-uuid');
+            const modeUuid = to.el.closest('.editor-mode').getAttribute('data-mode-uuid');
+            const targetMode = this.fixture.modes.find((mode) => mode.uuid === modeUuid);
 
             if (targetMode.channels.includes(channelUuid)) {
               // channel already in target mode
@@ -254,7 +257,7 @@ export default {
             }
 
             const channel = this.fixture.availableChannels[channelUuid];
-            if (!(`coarseChannelId` in channel)) {
+            if (!('coarseChannelId' in channel)) {
               // normal channels don't need any more validation
               return true;
             }
@@ -270,7 +273,7 @@ export default {
             }
 
             // return whether next coarser channel can be found in target mode
-            return targetMode.channels.some(uuid => {
+            return targetMode.channels.some((uuid) => {
               const otherChannel = this.fixture.availableChannels[uuid];
               return otherChannel.coarseChannelId === channel.coarseChannelId && otherChannel.resolution === channel.resolution - 1;
             });
@@ -282,7 +285,7 @@ export default {
   },
   computed: {
     fixtureEditor() {
-      const vueForm = this.$parent;
+      const vueForm = this.$parent.$parent;
       return vueForm.$parent;
     },
     channelListNotEmpty() {
@@ -299,23 +302,23 @@ export default {
       return this.fixtureEditor.getChannelName(channelUuid);
     },
     editChannel(channelUuid) {
-      this.$emit(`open-channel-editor`, {
+      this.$emit('open-channel-editor', {
         modeId: this.mode.uuid,
-        editMode: `edit-?`,
+        editMode: 'edit-?',
         uuid: channelUuid,
       });
     },
     addChannel() {
-      this.$emit(`open-channel-editor`, {
+      this.$emit('open-channel-editor', {
         modeId: this.mode.uuid,
-        editMode: `add-existing`,
+        editMode: 'add-existing',
       });
     },
     isChannelNameUnique(channelUuid) {
       return this.fixtureEditor.isChannelNameUnique(channelUuid);
     },
     isFineChannel(channelUuid) {
-      return `coarseChannelId` in this.fixture.availableChannels[channelUuid];
+      return 'coarseChannelId' in this.fixture.availableChannels[channelUuid];
     },
     moveChannel(channelUuid, delta) {
       const channelIndex = this.mode.channels.indexOf(channelUuid);
