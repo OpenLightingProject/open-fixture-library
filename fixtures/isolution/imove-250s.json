@@ -1,0 +1,473 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "iMove 250s",
+  "shortName": "imove250s",
+  "categories": ["Color Changer", "Dimmer", "Effect", "Moving Head", "Strobe"],
+  "meta": {
+    "authors": ["FollowesAV"],
+    "createDate": "2026-12-09",
+    "lastModifyDate": "2026-12-09"
+  },
+  "links": {
+    "manual": [
+      "https://www.all-music.ro/images/echipamente/lumini-inteligente/prod-03.pdf"
+    ]
+  },
+  "physical": {
+    "dimensions": [371, 466, 428],
+    "weight": 23,
+    "power": 400,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "Arc Bulb",
+      "colorTemperature": 8500,
+      "lumens": 18500
+    }
+  },
+  "wheels": {
+    "Color Wheel": {
+      "slots": [
+        {
+          "type": "Color",
+          "name": "White"
+        },
+        {
+          "type": "Color",
+          "name": "Green"
+        },
+        {
+          "type": "Color",
+          "name": "Pink"
+        },
+        {
+          "type": "Color",
+          "name": "Light Blue"
+        },
+        {
+          "type": "Color",
+          "name": "Yellow"
+        },
+        {
+          "type": "Color",
+          "name": "Red"
+        },
+        {
+          "type": "Color",
+          "name": "Blue"
+        },
+        {
+          "type": "Color",
+          "name": "UV"
+        },
+        {
+          "type": "Color",
+          "name": "Light Green"
+        },
+        {
+          "type": "Color",
+          "name": "Light Pink"
+        },
+        {
+          "type": "Color",
+          "name": "Rainbow Reverse"
+        },
+        {
+          "type": "Color",
+          "name": "Rainbow Foward"
+        },
+        {
+          "type": "Color",
+          "name": "Music Mode"
+        }
+      ]
+    },
+    "Gobo Wheel": {
+      "slots": [
+        {
+          "type": "Open"
+        },
+        {
+          "type": "Gobo",
+          "name": "Spiners"
+        },
+        {
+          "type": "Gobo",
+          "name": "Number 1"
+        },
+        {
+          "type": "Gobo",
+          "name": "Squiggles"
+        },
+        {
+          "type": "Gobo",
+          "name": "Sun"
+        },
+        {
+          "type": "Gobo",
+          "name": "Number 2"
+        },
+        {
+          "type": "Gobo",
+          "name": "Line across"
+        },
+        {
+          "type": "Gobo",
+          "name": "lines"
+        },
+        {
+          "type": "Gobo",
+          "name": "Reverse"
+        },
+        {
+          "type": "Gobo",
+          "name": "foward"
+        },
+        {
+          "type": "Gobo",
+          "name": "music mode"
+        }
+      ]
+    }
+  },
+  "availableChannels": {
+    "Pan": {
+      "capability": {
+        "type": "Pan",
+        "angleStart": "0deg",
+        "angleEnd": "540deg"
+      }
+    },
+    "Tilt": {
+      "capability": {
+        "type": "Tilt",
+        "angleStart": "0deg",
+        "angleEnd": "243deg"
+      }
+    },
+    "Movement Speed": {
+      "capability": {
+        "type": "PanTiltSpeed",
+        "speedStart": "fast",
+        "speedEnd": "slow"
+      }
+    },
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Shutter / Strobe": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 7],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed"
+        },
+        {
+          "dmxRange": [8, 15],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        },
+        {
+          "dmxRange": [16, 131],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "0Hz",
+          "speedEnd": "20Hz"
+        },
+        {
+          "dmxRange": [132, 239],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [240, 247],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "soundControlled": true
+        },
+        {
+          "dmxRange": [248, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        }
+      ]
+    },
+    "Color Wheel": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 12],
+          "type": "WheelSlot",
+          "slotNumber": 1,
+          "comment": "White"
+        },
+        {
+          "dmxRange": [13, 25],
+          "type": "WheelSlot",
+          "slotNumber": 2
+        },
+        {
+          "dmxRange": [26, 38],
+          "type": "WheelSlot",
+          "slotNumber": 3
+        },
+        {
+          "dmxRange": [39, 50],
+          "type": "WheelSlot",
+          "slotNumber": 4
+        },
+        {
+          "dmxRange": [51, 63],
+          "type": "WheelSlot",
+          "slotNumber": 5
+        },
+        {
+          "dmxRange": [64, 76],
+          "type": "WheelSlot",
+          "slotNumber": 6
+        },
+        {
+          "dmxRange": [77, 88],
+          "type": "WheelSlot",
+          "slotNumber": 7
+        },
+        {
+          "dmxRange": [89, 101],
+          "type": "WheelSlot",
+          "slotNumber": 8
+        },
+        {
+          "dmxRange": [102, 114],
+          "type": "WheelSlot",
+          "slotNumber": 9
+        },
+        {
+          "dmxRange": [115, 127],
+          "type": "WheelSlot",
+          "slotNumber": 10
+        },
+        {
+          "dmxRange": [128, 187],
+          "type": "WheelSlotRotation",
+          "slotNumber": 11,
+          "speedStart": "0%",
+          "speedEnd": "100%"
+        },
+        {
+          "dmxRange": [188, 247],
+          "type": "WheelSlotRotation",
+          "slotNumber": 12,
+          "speedStart": "0%",
+          "speedEnd": "100%"
+        },
+        {
+          "dmxRange": [248, 255],
+          "type": "WheelSlot",
+          "slotNumber": 13
+        }
+      ]
+    },
+    "Blank": {
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "Command": {
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "Gobo Wheel": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 15],
+          "type": "WheelSlot",
+          "slotNumber": 1
+        },
+        {
+          "dmxRange": [16, 31],
+          "type": "WheelSlot",
+          "slotNumber": 2
+        },
+        {
+          "dmxRange": [32, 47],
+          "type": "WheelSlot",
+          "slotNumber": 3
+        },
+        {
+          "dmxRange": [48, 63],
+          "type": "WheelSlot",
+          "slotNumber": 4
+        },
+        {
+          "dmxRange": [64, 79],
+          "type": "WheelSlot",
+          "slotNumber": 5
+        },
+        {
+          "dmxRange": [80, 95],
+          "type": "WheelSlot",
+          "slotNumber": 6
+        },
+        {
+          "dmxRange": [96, 111],
+          "type": "WheelSlot",
+          "slotNumber": 7
+        },
+        {
+          "dmxRange": [112, 127],
+          "type": "WheelSlot",
+          "slotNumber": 8
+        },
+        {
+          "dmxRange": [128, 187],
+          "type": "WheelSlot",
+          "slotNumber": 9
+        },
+        {
+          "dmxRange": [188, 247],
+          "type": "WheelSlot",
+          "slotNumber": 10
+        },
+        {
+          "dmxRange": [248, 255],
+          "type": "WheelSlot",
+          "slotNumber": 11
+        }
+      ]
+    },
+    "Gobo Wheel Rotation": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 9],
+          "type": "WheelRotation",
+          "speed": "stop"
+        },
+        {
+          "dmxRange": [10, 120],
+          "type": "WheelRotation",
+          "speedStart": "slow CW",
+          "speedEnd": "fast CW"
+        },
+        {
+          "dmxRange": [121, 134],
+          "type": "WheelRotation",
+          "speed": "stop"
+        },
+        {
+          "dmxRange": [135, 245],
+          "type": "WheelRotation",
+          "speedStart": "slow CCW",
+          "speedEnd": "fast CCW"
+        },
+        {
+          "dmxRange": [246, 255],
+          "type": "WheelRotation",
+          "speed": "stop"
+        }
+      ]
+    },
+    "Prism": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 85],
+          "type": "Prism",
+          "comment": "No prism"
+        },
+        {
+          "dmxRange": [86, 170],
+          "type": "Prism",
+          "comment": "Three Facet Prism"
+        },
+        {
+          "dmxRange": [171, 255],
+          "type": "Prism",
+          "comment": "Three Facet Prism"
+        }
+      ]
+    },
+    "Prism/Strobe": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 15],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        },
+        {
+          "dmxRange": [16, 55],
+          "type": "Prism",
+          "speedStart": "fast CW",
+          "speedEnd": "slow CW",
+          "comment": "Prism Effect 1 CW, Fast > Slow"
+        },
+        {
+          "dmxRange": [56, 79],
+          "type": "Prism",
+          "speedStart": "slow CCW",
+          "speedEnd": "fast CCW",
+          "comment": "Prism Effect 1 CCW, Slow > Fast"
+        },
+        {
+          "dmxRange": [80, 103],
+          "type": "Prism",
+          "speedStart": "fast CW",
+          "speedEnd": "slow CW",
+          "comment": "Prism Effect 2 CW, Fast > Slow"
+        },
+        {
+          "dmxRange": [104, 127],
+          "type": "Prism",
+          "speedStart": "slow CCW",
+          "speedEnd": "fast CCW",
+          "comment": "Prism Effect 2 CCW, Slow > Fast"
+        },
+        {
+          "dmxRange": [128, 255],
+          "type": "Intensity",
+          "brightnessStart": "0%",
+          "brightnessEnd": "100%",
+          "comment": "Dimmer"
+        }
+      ]
+    },
+    "Focus": {
+      "capability": {
+        "type": "Focus",
+        "distanceStart": "far",
+        "distanceEnd": "near"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "11 Ch",
+      "shortName": "11ch",
+      "channels": [
+        "Pan",
+        "Tilt",
+        "Movement Speed",
+        "Dimmer",
+        "Shutter / Strobe",
+        "Color Wheel",
+        "Blank",
+        "Command",
+        "Gobo Wheel",
+        "Gobo Wheel Rotation",
+        "Prism"
+      ]
+    },
+    {
+      "name": "8 Ch",
+      "shortName": "8ch",
+      "channels": [
+        "Pan",
+        "Tilt",
+        "Shutter / Strobe",
+        "Gobo Wheel",
+        "Color Wheel",
+        "Gobo Wheel Rotation",
+        "Prism/Strobe",
+        "Focus"
+      ]
+    }
+  ]
+}
