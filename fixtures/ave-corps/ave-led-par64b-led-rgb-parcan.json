@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "AVE LED-PAR64B LED RGB Parcan",
+  "categories": ["Dimmer", "Color Changer"],
+  "meta": {
+    "authors": ["FollowesAV"],
+    "createDate": "2026-12-09",
+    "lastModifyDate": "2026-12-09"
+  },
+  "links": {
+    "productPage": [
+      "https://www.avecorp.com.au/product/ave-led-par64b-led-rgb-parcan/"
+    ]
+  },
+  "physical": {
+    "bulb": {
+      "type": "RGB Led"
+    }
+  },
+  "availableChannels": {
+    "Red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity",
+        "brightnessStart": "0%",
+        "brightnessEnd": "100%"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "4 Ch",
+      "shortName": "4ch",
+      "channels": [
+        "Red",
+        "Green",
+        "Blue",
+        "Dimmer"
+      ]
+    }
+  ]
+}
