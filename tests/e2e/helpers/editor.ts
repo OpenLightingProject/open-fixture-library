@@ -20,12 +20,29 @@ export async function fillFixtureBasics(page: Page, fixtureName: string) {
   }
 }
 
-/** Creates an Intensity channel in the currently open mode. */
-export async function createIntensityChannel(page: Page) {
-  await page.click('a:has-text("add channel")');
-  await page.waitForSelector('#channel-dialog input[name="name"]');
-  await page.fill('#channel-dialog input[name="name"]', 'Intensity');
-  await page.locator('#channel-dialog select[name$="-type"]').first().selectOption('Intensity');
+/** Opens the channel dialog and switches from the channel picker to the create form. */
+export async function openNewChannel(page: Page) {
+  await page.locator('section[data-mode-uuid]').first().locator('a:has-text("add channel")').click();
+  await expect(page.locator('#channel-dialog')).toBeVisible();
+
+  // With unchosen channels available the dialog shows the picker first.
+  const createChannelLink = page.locator('#channel-dialog a:has-text("create a new channel")');
+  if (await createChannelLink.isVisible()) {
+    await createChannelLink.click();
+  }
+}
+
+/** Saves the channel dialog under the given channel name and waits for it to close. */
+export async function saveChannel(page: Page, channelName: string) {
+  await page.fill('#channel-dialog input[name="name"]', channelName);
+  await page.locator('#channel-dialog input[name="name"]').blur();
   await page.locator('#channel-dialog button[type=submit]').click();
   await expect(page.locator('#channel-dialog')).toBeHidden();
+}
+
+/** Creates an Intensity channel in the currently open mode. */
+export async function createIntensityChannel(page: Page) {
+  await openNewChannel(page);
+  await page.locator('#channel-dialog select[name$="-type"]').first().selectOption('Intensity');
+  await saveChannel(page, 'Intensity');
 }

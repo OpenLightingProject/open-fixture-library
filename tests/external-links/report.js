@@ -1,176 +1,66 @@
 #!/usr/bin/env node
 
-import '../lib/load-env-file.js';
-import http from 'http';
-import https from 'https';
+import '../../lib/load-env-file.js';
+import { appendFile, mkdir, readFile, writeFile } from 'fs/promises';
+import path from 'path';
 import { styleText } from 'util';
 import { Octokit } from '@octokit/rest';
-import SiteCrawler from '../lib/site-crawler.js';
-import { appendOrTruncate } from './github/pull-request.js';
+import { appendOrTruncate } from '../github/pull-request.js';
 
-const USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64; rv:152.0) Gecko/20100101 Firefox/152.0';
 const GITHUB_COMMENT_HEADING = '## Broken links update';
-const MAX_HEADER_SIZE = 128 * 1024;
-const TIMEOUT = 30_000;
+const TMP_DIR = path.join(import.meta.dirname, '..', '..', 'tmp');
+const CHECK_RESULTS_PATH = path.join(TMP_DIR, 'external-links-check-results.json');
+const RESULTS_PATH = path.join(TMP_DIR, 'external-links-results.json');
 
-const excludedUrls = [
-  'https://open-fixture-library.org', // exclude canonical URLs
-  // eslint-disable-next-line sonarjs/no-clear-text-protocols -- not available as HTTPS
-  'http://rdm.openlighting.org/model/display', // exclude auto-generated URLs pointing to the Open Lighting RDM site as the fixture may not exist
-  'https://github.com/OpenLightingProject/open-fixture-library/', // exclude auto-generated URLs to GitHub as they are flaky and slow down the test
-  'https://web.archive.org/', // Wayback Machine links are designed to be available "forever" and we don't want to put unnecessary load on their servers.
-];
+const checkResults = JSON.parse(await readFile(CHECK_RESULTS_PATH, 'utf-8'));
 
-const testStartTime = Date.now();
-let isErrored = false;
-
-try {
-  const crawler = new SiteCrawler();
-
-  const externalUrlSet = new Set();
-
-  crawler.addEventListener('externalLinkFound', ({ url }) => {
-    if (excludedUrls.some((excludedUrl) => url.startsWith(excludedUrl))) {
-      return;
-    }
-
-    externalUrlSet.add(url);
-    process.stdout.write(`\r${externalUrlSet.size} link(s) found.`);
-  });
-
-  const crawlStartTime = Date.now();
-  console.log(styleText(['blue', 'bold'], 'Start crawling the website for external links ...'));
-  await crawler.crawl();
-
-  const crawlTime = Date.now() - crawlStartTime;
-  console.log(`Crawling finished after ${crawlTime / 1000}s.`);
-  console.log();
-
-  const urlResults = await fetchExternalUrls([...externalUrlSet]);
-  console.log();
-
-  console.log(styleText(['blue', 'bold'], 'Updating GitHub issue ...'));
-  await updateGithubIssue(urlResults);
-}
-catch (error) {
-  console.error(error);
-  isErrored = true;
-}
-
-const testTime = Date.now() - testStartTime;
-console.log();
-console.log(styleText(['greenBright', 'bold'], `Test took ${testTime / 1000}s.`));
-process.exit(isErrored ? 1 : 0);
+await writeResults(checkResults.results, checkResults.urls);
+await writeStepSummary(checkResults.results);
+await updateGithubIssue(checkResults.results);
 
 /**
- * @typedef {object} UrlResult
- * @property {string} url The requested URL.
- * @property {string} message User-visible information about the URL's status.
- * @property {boolean} failed Whether the requested URL can be seen as broken.
- */
-
-/**
- * Fetches the given URLs in small blocks that reduce the likelihood of false negatives.
- * Pass / fail messages are constantly outputted to console.
+ * Writes the fetch results to a JSON file so they can be uploaded as a CI artifact.
  *
- * @param {string[]} externalUrls - The URLs to fetch.
- * @returns {Promise<UrlResult[]>} The fetch results of the given URLs. Note that the order may (and probably will) be different.
+ * @param {UrlResult[]} urlResults - Fetch results of all external URLs.
+ * @param {string[]} urls - All crawled external URLs.
+ * @returns {Promise<void>} Promise that resolves when the file has been written.
  */
-async function fetchExternalUrls(externalUrls) {
-  const urlResults = [];
+async function writeResults(urlResults, urls) {
+  await mkdir(path.dirname(RESULTS_PATH), { recursive: true });
+  await writeFile(RESULTS_PATH, `${JSON.stringify({
+    generatedAt: new Date().toISOString(),
+    urls,
+    results: urlResults,
+  }, null, 2)}\n`);
 
-  // shuffle URLs so all requests to one domain are spread out in time
-  externalUrls.sort(() => Math.random() - 0.5);
-
-  const BLOCK_SIZE = 25;
-  const urlBlocks = Array.from(
-    { length: Math.ceil(externalUrls.length / BLOCK_SIZE) },
-    (_, index) => externalUrls.slice(index * BLOCK_SIZE, (index + 1) * BLOCK_SIZE),
-  );
-
-  console.log(styleText(['blue', 'bold'], `Start fetching ${externalUrls.length} external links in blocks of ${BLOCK_SIZE} URLs ...\n`));
-  const fetchStartTime = Date.now();
-  for (const urlBlock of urlBlocks) {
-    await Promise.all(urlBlock.map(async (url) => {
-      const result = await testExternalLink(url);
-      urlResults.push(result);
-
-      const messageColor = result.failed ? 'redBright' : 'greenBright';
-      const coloredMessage = styleText(messageColor, result.message);
-      const coloredUrl = styleText('yellow', result.url);
-      console.log(`[${urlResults.length}/${externalUrls.length}: ${coloredMessage}] ${coloredUrl}`);
-    }));
-  }
-
-  // similar failing links (i.e. same domain) should be written under each other
-  urlResults.sort((a, b) => a.url.localeCompare(b.url));
-
-  const failingUrlResults = urlResults.filter((result) => result.failed);
-
-  const fetchTime = Date.now() - fetchStartTime;
-  const colonOrPeriod = failingUrlResults.length > 0 ? ':' : '.';
-  console.log(`\nFetching done in ${fetchTime / 1000}s, ${failingUrlResults.length} of ${externalUrls.length} URLs have failed${colonOrPeriod}`);
-  for (const { url, message } of failingUrlResults) {
-    const coloredUrl = styleText('yellow', url);
-    const coloredMessage = styleText('redBright', message);
-    console.log(`- ${coloredUrl} (${coloredMessage})`);
-  }
-
-  return urlResults;
+  console.log(`Wrote results to ${styleText('yellow', RESULTS_PATH)}.`);
 }
 
 /**
- * @param {string} url - The URL to check.
- * @returns {Promise<UrlResult>} Status of the checked url.
+ * Writes a Markdown table of failing URLs to the GitHub Actions step summary, if available.
+ *
+ * @param {UrlResult[]} urlResults - Fetch results of all external URLs.
+ * @returns {Promise<void>} Promise that resolves when the summary has been written.
  */
-async function testExternalLink(url) {
-  const httpModule = url.startsWith('https') ? https : http;
-
-  const resultHEAD = await getResult('HEAD');
-
-  return resultHEAD.failed ? getResult('GET') : resultHEAD;
-
-  /**
-   * @param {string} method - The HTTP requests method, e.g. GET or HEAD.
-   * @returns {Promise<UrlResult>} Status of the url which has been requested with the given method.
-   */
-  function getResult(method) {
-    const requestOptions = {
-      method,
-      headers: {
-        'user-agent': USER_AGENT,
-      },
-      maxHeaderSize: MAX_HEADER_SIZE,
-      timeout: TIMEOUT,
-    };
-
-    return new Promise((resolve, reject) => {
-      const request = httpModule.get(url, requestOptions, (response) => {
-        resolve({
-          url,
-          message: `${response.statusCode} ${response.statusMessage}`,
-          failed: ![200, 302, 307].includes(response.statusCode),
-        });
-      });
-
-      request.on('timeout', () => {
-        resolve({
-          url,
-          message: `Timeout of ${requestOptions.timeout}ms exceeded.`,
-          failed: true,
-        });
-        request.abort();
-      });
-
-      request.on('error', (error) => {
-        resolve({
-          url,
-          message: error.message,
-          failed: true,
-        });
-      });
-    });
+async function writeStepSummary(urlResults) {
+  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+  if (!summaryPath) {
+    return;
   }
+
+  const failingUrlResults = urlResults.filter(({ failed }) => failed);
+  const lines = [`## External links: ${failingUrlResults.length} of ${urlResults.length} URLs failed`];
+
+  if (failingUrlResults.length > 0) {
+    lines.push(
+      '',
+      '| Status | URL |',
+      '| --- | --- |',
+      ...failingUrlResults.map(({ url, message }) => `| ${message} | ${url} |`),
+    );
+  }
+
+  await appendFile(summaryPath, `${lines.join('\n')}\n`);
 }
 
 /**
@@ -484,7 +374,13 @@ async function updateGithubIssue(urlResults) {
  * @returns {string} The emoji to display for that error message.
  */
 function getFailedEmoji(message) {
-  switch (message.trim().toLowerCase()) {
+  const trimmedMessage = message.trim().toLowerCase();
+
+  if (trimmedMessage.startsWith('timeout of ')) {
+    return '⌛';
+  }
+
+  switch (trimmedMessage) {
     case '301':
     case '301 moved permanently': {
       return '⏩';
@@ -500,9 +396,6 @@ function getFailedEmoji(message) {
     case 'certificate has expired':
     case 'unable to verify the first certificate': {
       return '🔒';
-    }
-    case `timeout of ${TIMEOUT}ms exceeded.`: {
-      return '⌛';
     }
     default: {
       return '❌';
