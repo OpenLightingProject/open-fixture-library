@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { styleText } from 'util';
 import { Octokit } from '@octokit/rest';
-/** @import { ChangedComponents, ReviewComment } from '../../types/github.js' */
+/** @import { ChangedComponents, ReviewComment } from '../../types/github.ts' */
 
 const requiredEnvironmentVariables = [
   'GITHUB_USER_TOKEN',
