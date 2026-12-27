@@ -1,16 +1,27 @@
 {
   "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
-  "name": "LED IP PAR",
-  "categories": ["Color Changer"],
+  "name": "LED IP PAR 14x10W HCL",
+  "categories": ["Dimmer", "Color Changer", "Effect"],
   "meta": {
     "authors": ["Nado"],
-    "createDate": "2026-07-15",
-    "lastModifyDate": "2026-07-15",
+    "createDate": "2026-12-27",
+    "lastModifyDate": "2026-12-27",
     "importPlugin": {
       "plugin": "qlcplus_4.12.1",
       "date": "2026-07-15",
       "comment": "created by Q Light Controller Plus (version 4.14.4)"
     }
+  },
+  "links": {
+    "manual": [
+      "https://www.steinigke.de/download/51914172-Anleitung-125490-1.000-eurolite-led-ip-par-14x10w-hcl-de_en.pdf"
+    ],
+    "productPage": [
+      "https://www.steinigke.de/de/mpn51914172-eurolite-led-ip-par-14x10w-hcl.html"
+    ],
+    "video": [
+      "https://www.youtube.com/watch?v=Ga-PWNHNSu0"
+    ]
   },
   "physical": {
     "dimensions": [310, 365, 225],
@@ -18,8 +29,7 @@
     "power": 95,
     "DMXconnector": "3-pin XLR IP65",
     "bulb": {
-      "type": "LED",
-      "colorTemperature": 2700
+      "type": "14× 10W RGBWA/UV LED"
     },
     "lens": {
       "degreesMinMax": [15, 60]
@@ -277,39 +287,33 @@
         },
         {
           "dmxRange": [10, 49],
-          "type": "ColorIntensity",
-          "color": "White",
-          "comment": "White 2700 K"
+          "type": "ColorTemperature",
+          "colorTemperature": "2700K"
         },
         {
           "dmxRange": [50, 89],
-          "type": "ColorIntensity",
-          "color": "White",
-          "comment": "White 3200 K"
+          "type": "ColorTemperature",
+          "colorTemperature": "3200K"
         },
         {
           "dmxRange": [90, 129],
-          "type": "ColorIntensity",
-          "color": "White",
-          "comment": "White 4300 K"
+          "type": "ColorTemperature",
+          "colorTemperature": "4300K"
         },
         {
           "dmxRange": [130, 169],
-          "type": "ColorIntensity",
-          "color": "White",
-          "comment": "White 5600 K"
+          "type": "ColorTemperature",
+          "colorTemperature": "5600K"
         },
         {
           "dmxRange": [170, 209],
-          "type": "ColorIntensity",
-          "color": "White",
-          "comment": "White 6500 K"
+          "type": "ColorTemperature",
+          "colorTemperature": "6500K"
         },
         {
           "dmxRange": [210, 255],
-          "type": "ColorIntensity",
-          "color": "White",
-          "comment": "White 8000 K"
+          "type": "ColorTemperature",
+          "colorTemperature": "8000K"
         }
       ]
     },
@@ -322,12 +326,8 @@
         },
         {
           "dmxRange": [1, 5],
-          "type": "ShutterStrobe",
-          "shutterEffect": "Strobe",
-          "comment": "Automatic color change",
-          "speedStart": "slow",
-          "speedEnd": "fast",
-          "helpWanted": "Are the automatically added speed values correct?"
+          "type": "Effect",
+          "effectName": "Automatic color change"
         },
         {
           "dmxRange": [6, 10],
