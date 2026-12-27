@@ -17,9 +17,9 @@ interface CliArguments {
 }
 
 /**
- * @returns The process exit code.
+ * @returns Whether the script succeeded.
  */
-async function main(): Promise<number> {
+async function main(): Promise<boolean> {
   try {
     const rawArguments = minimist(process.argv.slice(2), {
       string: ['p', 'o'],
@@ -34,9 +34,9 @@ async function main(): Promise<number> {
       fixtures: rawArguments._,
     };
 
-    const argumentCheckExitCode = await checkCliArguments(cliArguments);
-    if (argumentCheckExitCode !== null) {
-      return argumentCheckExitCode;
+    const shouldExit = await checkCliArguments(cliArguments);
+    if (shouldExit !== null) {
+      return shouldExit;
     }
 
     let fixtures: readonly [string, string][];
@@ -87,21 +87,21 @@ async function main(): Promise<number> {
       }
     }
 
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(styleText('red', '[Error]'), 'Exporting failed:', error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * @param cliArguments - Command line interface arguments parsed by minimist.
- * @returns The exit code if the script should stop, or null to continue.
+ * @returns Whether to exit successfully, exit with failure, or continue (null).
  */
-async function checkCliArguments(cliArguments: CliArguments): Promise<number | null> {
+async function checkCliArguments(cliArguments: CliArguments): Promise<boolean | null> {
   const helpMessage = [
     `Usage: ${process.argv[1]} -p <plugin name> [ -a | <fixture> [<more fixtures>] ]`,
     'Options:',
@@ -115,17 +115,17 @@ async function checkCliArguments(cliArguments: CliArguments): Promise<number | n
 
   if (cliArguments.help) {
     console.log(helpMessage);
-    return 0;
+    return true;
   }
 
   if (!cliArguments.plugin) {
     console.error(styleText('red', '[Error]'), 'No plugin specified. See --help for usage.');
-    return 1;
+    return false;
   }
 
   if (cliArguments.fixtures.length === 0 && !cliArguments.allFixtures) {
     console.error(styleText('red', '[Error]'), 'No fixtures specified. See --help for usage.');
-    return 1;
+    return false;
   }
 
   const plugins = await importJson('../plugins/plugins.json', import.meta.url) as PluginsJson;
@@ -135,5 +135,5 @@ async function checkCliArguments(cliArguments: CliArguments): Promise<number | n
   }
 
   console.error(styleText('red', '[Error]'), `Plugin '${cliArguments.plugin}' does not exist or does not support exporting.\n\navailable plugins:`, plugins.exportPlugins.join(', '));
-  return 1;
+  return false;
 }

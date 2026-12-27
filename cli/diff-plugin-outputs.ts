@@ -17,9 +17,9 @@ interface CliArguments {
 }
 
 /**
- * @returns The process exit code.
+ * @returns Whether the script succeeded.
  */
-async function main(): Promise<number> {
+async function main(): Promise<boolean> {
   const plugins = await importJson('../plugins/plugins.json', import.meta.url) as PluginsJson;
   const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url) as readonly TestFixtureJson[];
   const testFixtureKeys = testFixtures.map((fixture) => `${fixture.man}/${fixture.key}`);
@@ -60,13 +60,13 @@ async function main(): Promise<number> {
 
   if (cliArguments.help) {
     console.log(helpMessage);
-    return 0;
+    return true;
   }
 
   if (!cliArguments.plugin) {
     console.error(styleText('red', '[Error]'), 'Plugin has to be specified using --plugin');
     console.log(helpMessage);
-    return 1;
+    return false;
   }
 
   const comparePlugin = cliArguments.comparePlugin ?? cliArguments.plugin;
@@ -80,10 +80,10 @@ async function main(): Promise<number> {
   }
   catch (error) {
     console.error(styleText('red', '[Error]'), error instanceof Error ? error.message : String(error));
-    return 1;
+    return false;
   }
 
-  return 0;
+  return true;
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;

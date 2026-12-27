@@ -33,9 +33,9 @@ const jsonPath = fileURLToPath(new URL('../tests/test-fixtures.json', import.met
 const markdownPath = fileURLToPath(new URL('../tests/test-fixtures.md', import.meta.url));
 
 /**
- * @returns The process exit code.
+ * @returns Whether the script succeeded.
  */
-async function main(): Promise<number> {
+async function main(): Promise<boolean> {
   try {
     const register = await importJson('../fixtures/register.json', import.meta.url) as {
       readonly filesystem: Readonly<Record<string, JsonObject>>;
@@ -107,18 +107,18 @@ async function main(): Promise<number> {
     }
     catch (error) {
       console.error(styleText('red', '[Fail]'), 'Could not write test fixtures file:', error);
-      return 1;
+      return false;
     }
 
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(styleText('red', '[Error]'), error instanceof Error ? error.message : String(error));
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * Adds the IDs of all fixture features that the given fixture supports to the result.

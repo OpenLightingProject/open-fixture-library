@@ -30,9 +30,9 @@ const allPreviousVersions: Record<string, PreviousVersion> = {};
 const pluginDirectoryUrl = new URL('../plugins/', import.meta.url);
 
 /**
- * @returns The process exit code.
+ * @returns Whether the script succeeded.
  */
-async function main(): Promise<number> {
+async function main(): Promise<boolean> {
   const directoryEntries = await readdir(pluginDirectoryUrl, { withFileTypes: true });
   const pluginKeys = directoryEntries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
 
@@ -45,7 +45,7 @@ async function main(): Promise<number> {
       || !await readPluginExport(pluginKey)
       || !await readPluginExportTests(pluginKey)
     ) {
-      return 1;
+      return false;
     }
   }
 
@@ -68,15 +68,15 @@ async function main(): Promise<number> {
   try {
     await writeFile(filePath, `${JSON.stringify(plugins, null, 2)}\n`, 'utf-8');
     console.log(styleText('green', '[Success]'), 'Updated plugin data file', filePath);
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(styleText('red', '[Fail]'), 'Could not write plugin data file.', error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * Reads information from the plugin's `plugin.json` file into `plugins` and `allPreviousVersions`.
@@ -166,7 +166,7 @@ async function readPluginExportTests(pluginKey: string): Promise<boolean> {
     const exportTestFiles = await readdir(new URL(`${pluginKey}/exportTests/`, pluginDirectoryUrl));
     const pluginExportTests = plugins.data[pluginKey].exportTests;
     if (!pluginExportTests && exportTestFiles.length > 0) {
-      throw new Error('plugin does not support exporting.');
+      throw new Error(`Plugin ${pluginKey} does not support exporting.`);
     }
 
     for (const test of exportTestFiles) {

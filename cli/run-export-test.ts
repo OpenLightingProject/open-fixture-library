@@ -18,9 +18,9 @@ const failLabel = styleText('red', '[FAIL]');
 const passLabel = styleText('green', '[PASS]');
 
 /**
- * @returns The process exit code.
+ * @returns Whether the script succeeded.
  */
-async function main(): Promise<number> {
+async function main(): Promise<boolean> {
   try {
     const plugins = await importJson('../plugins/plugins.json', import.meta.url) as PluginsJson;
     const testFixtures = await importJson('../tests/test-fixtures.json', import.meta.url) as readonly TestFixtureJson[];
@@ -49,25 +49,25 @@ async function main(): Promise<number> {
 
     if (cliArguments.help) {
       console.log(helpMessage);
-      return 0;
+      return true;
     }
 
     if (!cliArguments.plugin) {
       console.error(styleText('red', '[Error]'), 'Plugin has to be specified using --plugin');
       console.log(helpMessage);
-      return 1;
+      return false;
     }
 
     if (!plugins.exportPlugins.includes(cliArguments.plugin)) {
       console.error(styleText('red', '[Error]'), `Plugin '${cliArguments.plugin}' is not a valid export plugin.\nAvailable export plugins:`, plugins.exportPlugins.join(', '));
-      return 1;
+      return false;
     }
 
     const pluginData = plugins.data[cliArguments.plugin];
     const pluginExportTests = pluginData.exportTests ?? [];
     if (pluginExportTests.length === 0) {
       console.log(styleText('green', '[PASS]'), `Plugin '${cliArguments.plugin}' has no export tests.`);
-      return 0;
+      return true;
     }
 
     const fixtures = cliArguments.fixtures.length === 0
@@ -109,12 +109,12 @@ async function main(): Promise<number> {
       console.log(outputPerFile.join('\n'));
     }));
 
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(styleText('red', '[Error]'), 'Exporting failed:', error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;

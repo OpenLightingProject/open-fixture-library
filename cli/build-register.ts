@@ -11,9 +11,9 @@ import type { JsonObject } from '../types/json.ts';
 const fixturesPath = fileURLToPath(new URL('../fixtures/', import.meta.url));
 
 /**
- * @returns The process exit code.
+ * @returns Whether the script succeeded.
  */
-async function main(): Promise<number> {
+async function main(): Promise<boolean> {
   let register: Register;
 
   try {
@@ -24,7 +24,7 @@ async function main(): Promise<number> {
   }
   catch (readError) {
     console.error('Read error:', readError);
-    return 1;
+    return false;
   }
 
   const registerFilename = path.join(fixturesPath, (process.argv.length === 3 ? process.argv[2] : 'register.json'));
@@ -33,15 +33,15 @@ async function main(): Promise<number> {
   try {
     await writeFile(registerFilename, fileContents, 'utf-8');
     console.log(styleText('green', '[Success]'), 'Updated register file', registerFilename);
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(styleText('red', '[Fail]'), 'Could not write register file.', error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * Loop through all manufacturer directories and fixture files and add them to the register.
