@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "SP-1500 DMX STROBE",
+  "shortName": "SP-1500 DMX STRO",
+  "categories": ["Other"],
+  "meta": {
+    "authors": ["Manu"],
+    "createDate": "2026-11-11",
+    "lastModifyDate": "2026-11-11",
+    "importPlugin": {
+      "plugin": "gdtf",
+      "date": "2026-12-19",
+      "comment": "GDTF v1.2 fixture type ID: 1cb08639-842e-4887-91a8-603adcddd007"
+    }
+  },
+  "availableChannels": {
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity",
+        "brightnessStart": "0cd",
+        "brightnessEnd": "1cd",
+        "comment": "Dimmer"
+      }
+    },
+    "Shutter1": {
+      "capability": {
+        "type": "ShutterStrobe",
+        "helpWanted": "What does physical value 0…1 mean?",
+        "comment": "Shutter1"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "Standard",
+      "channels": [
+        "Dimmer",
+        "Shutter1"
+      ]
+    }
+  ]
+}
