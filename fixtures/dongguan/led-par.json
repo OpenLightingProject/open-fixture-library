@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "LED-PAR",
+  "shortName": "LED-PAR",
+  "categories": ["Other"],
+  "meta": {
+    "authors": ["Manu"],
+    "createDate": "2026-11-11",
+    "lastModifyDate": "2026-11-11",
+    "importPlugin": {
+      "plugin": "gdtf",
+      "date": "2026-12-19",
+      "comment": "GDTF v1.2 fixture type ID: 3159d305-6bbc-4963-900d-2c581ba7d3ef"
+    }
+  },
+  "availableChannels": {
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity",
+        "brightnessStart": "0cd",
+        "brightnessEnd": "1cd",
+        "comment": "Dimmer"
+      }
+    },
+    "ColorRGB_Red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red",
+        "comment": "ColorRGB_Red"
+      }
+    },
+    "ColorRGB_Green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green",
+        "comment": "ColorRGB_Green"
+      }
+    },
+    "ColorRGB_Blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue",
+        "comment": "ColorRGB_Blue"
+      }
+    },
+    "Shutter1": {
+      "capability": {
+        "type": "ShutterStrobe",
+        "helpWanted": "What does physical value 0…1 mean?",
+        "comment": "Shutter1"
+      }
+    },
+    "SPEZIAL": {
+      "capability": {
+        "type": "Unknown (SPEZIAL)",
+        "physicalStart": 0,
+        "physicalEnd": 1,
+        "comment": "SPEZIAL"
+      }
+    },
+    "VERZERRUNG": {
+      "capability": {
+        "type": "Unknown (VERZERRUNG)",
+        "physicalStart": 0,
+        "physicalEnd": 1,
+        "comment": "VERZERRUNG"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "Standard",
+      "channels": [
+        "Dimmer",
+        "ColorRGB_Red",
+        "ColorRGB_Green",
+        "ColorRGB_Blue",
+        "Shutter1",
+        "SPEZIAL",
+        "VERZERRUNG"
+      ]
+    }
+  ]
+}
