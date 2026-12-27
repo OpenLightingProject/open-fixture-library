@@ -3,33 +3,54 @@ on:
   schedule:
     - cron: '30 18 * * *' # everyday 18:30 UTC
   workflow_dispatch:
+permissions: {}
 jobs:
   external-links:
     name: Check external links
     if: github.repository == 'OpenLightingProject/open-fixture-library'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup Node.js v26
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
           cache: 'npm'
-      - name: Setup npm v12
-        run: npm install --global npm@12
       - name: Install dependencies
         run: npm ci
       - name: Build
         run: npm run build
-      - parallel:
-          - name: Check external links
-            run: node --tls-min-v1.0 tests/external-links.js
-            env:
-              GITHUB_USER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              GITHUB_BROKEN_LINKS_ISSUE_NUMBER: 999
-              NODE_ENV: production
-          - name: Check Markdown Links in all files
-            uses: gaurav-nelson/github-action-markdown-link-check@v1
-            with:
-              use-verbose-mode: 'yes'
+      - name: Collect external links
+        run: npm run test:external-links:collect
+        env:
+          NODE_ENV: production
+      - name: Check external links
+        run: npm run test:external-links:check
+      - name: Report external links
+        run: npm run test:external-links:report
+        env:
+          GITHUB_USER_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_BROKEN_LINKS_ISSUE_NUMBER: 999
+      - name: Check Markdown Links in all files
+        if: ${{ !cancelled() }}
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress
+            --verbose
+            --exclude-path node_modules
+            --exclude-loopback
+            './**/*.md'
+      - name: Upload external links results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: external-links-${{ github.run_id }}
+          path: tmp/external-links-results.json
+          retention-days: 14

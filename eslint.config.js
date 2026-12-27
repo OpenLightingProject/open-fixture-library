@@ -6,12 +6,14 @@ import { defineConfig } from 'eslint/config';
 import eslintPluginImport from 'eslint-plugin-import-x';
 import eslintPluginJsdoc from 'eslint-plugin-jsdoc';
 import { configs as eslintPluginJsoncConfigs } from 'eslint-plugin-jsonc';
+import eslintPluginPlaywright from 'eslint-plugin-playwright';
 import eslintPluginPromise from 'eslint-plugin-promise';
 import eslintPluginSonarjs from 'eslint-plugin-sonarjs';
 import eslintPluginUnicorn from 'eslint-plugin-unicorn';
 import eslintPluginVue from 'eslint-plugin-vue';
 import eslintPluginVueA11y from 'eslint-plugin-vuejs-accessibility';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 import fixtureJsonArrayFormatRule from './lib/internal-eslint-rules/fixture-json-array-format.js';
 import fixtureJsonObjectFormatRule from './lib/internal-eslint-rules/fixture-json-object-format.js';
 import internalNuxt2EslintPlugin from './lib/internal-eslint-rules/nuxt2/index.js';
@@ -75,16 +77,19 @@ const stylisticRules = {
   '@stylistic/curly-newline': ['error', 'always'],
   '@stylistic/function-call-spacing': 'error',
   '@stylistic/linebreak-style': 'error',
+  '@stylistic/list-style': 'off', // too restrictive
   '@stylistic/no-confusing-arrow': 'error',
   '@stylistic/quotes': ['error', 'single'],
 };
 
 // eslint-plugin-import-x
 const importRules = {
+  'import-x/avoid-re-export-all': 'error',
   'import-x/extensions': ['error', 'ignorePackages'],
   'import-x/first': 'error',
   'import-x/newline-after-import': 'error',
   'import-x/no-commonjs': ['error', { allowConditionalRequire: false }],
+  'import-x/no-duplicates': ['error', { considerReexports: true }],
   'import-x/no-dynamic-require': 'error',
   'import-x/no-unresolved': ['error', {
     ignore: ['^@octokit/rest$', '^uuid$'],
@@ -101,6 +106,7 @@ const importRules = {
       cjsExports: false,
     },
     'newlines-between': 'never',
+    'warnOnUnassignedImports': 'top',
   }],
 };
 
@@ -230,6 +236,7 @@ const vueRules = {
   'vue/no-boolean-default': ['error', 'default-false'],
   'vue/no-duplicate-class-names': 'error',
   'vue/no-empty-component-block': 'error',
+  'vue/no-deprecated-html-elements': 'error',
   'vue/no-mutating-props': 'warn', // reduced from `error` in the preset
   'vue/no-undef-components': ['error', {
     ignorePatterns: [
@@ -434,6 +441,29 @@ export default defineConfig([
       },
     },
   },
+  {
+    files: ['**/*.ts'],
+    extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+      // TypeScript reports undefined identifiers and resolves imports itself.
+      'import-x/extensions': 'off',
+      'import-x/no-unresolved': 'off',
+      'no-undef': 'off',
+      // TypeScript declares parameter and return types.
+      'jsdoc/require-param': 'off',
+      'jsdoc/require-param-type': 'off',
+      'jsdoc/require-returns': 'off',
+      'jsdoc/require-returns-type': 'off',
+    },
+  },
   ...eslintMarkdown.configs.processor,
   {
     files: ['**/*.md/*.js'],
@@ -491,5 +521,26 @@ export default defineConfig([
   {
     files: ['tests/*.test.js'],
     ...eslintPluginVitest.configs.recommended,
+  },
+  {
+    files: ['tests/e2e/browser/**/*.spec.js'],
+    ...eslintPluginPlaywright.configs['flat/recommended'],
+    rules: {
+      ...eslintPluginPlaywright.configs['flat/recommended'].rules,
+      'playwright/no-commented-out-tests': 'error',
+      'playwright/no-export': 'error',
+      'playwright/no-get-by-title': 'error',
+      'playwright/no-magic-timeouts': 'error',
+      'playwright/no-test-return-statement': 'error',
+      'playwright/prefer-comparison-matcher': 'error',
+      'playwright/prefer-ending-with-an-expect': 'error',
+      'playwright/prefer-equality-matcher': 'error',
+      'playwright/prefer-native-locators': 'error',
+      'playwright/prefer-strict-equal': 'error',
+      'playwright/prefer-to-be': 'error',
+      'playwright/prefer-to-contain': 'error',
+      'playwright/require-annotation-reason': 'error',
+      'playwright/require-to-throw-message': 'error',
+    },
   },
 ]);

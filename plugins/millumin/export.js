@@ -270,11 +270,7 @@ function getDowngradedChannel(channelKey, jsonChannel, fixture) {
  * @param {unknown} data - If this is valid, the property is added to obj.
  * @param {unknown} value - The property value, if data is valid. Defaults to `data`.
  */
-function addIfValidData(object, property, data, value) {
-  if (value === undefined) {
-    value = data;
-  }
-
+function addIfValidData(object, property, data, value = data) {
   if (![undefined, null, false].includes(data)) {
     object[property] = value;
   }
