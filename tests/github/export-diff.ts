@@ -22,9 +22,9 @@ interface ChangeFlags {
 }
 
 /**
- * @returns The process exit code.
+ * @returns Whether the script succeeded.
  */
-async function main(): Promise<number> {
+async function main(): Promise<boolean> {
   // generate diff tasks describing the diffed plugins, fixtures and the reason for diffing (which component has changed)
   try {
     await pullRequest.checkEnv();
@@ -39,7 +39,7 @@ async function main(): Promise<number> {
         name: 'Plugin export diff',
         lines: [],
       });
-      return 0;
+      return true;
     }
 
     const lines = [
@@ -64,15 +64,15 @@ async function main(): Promise<number> {
       lines,
     });
 
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * @param changedComponents - The PR's changed OFL components.

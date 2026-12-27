@@ -22,9 +22,9 @@ let testFixtureKeys: [string, string][];
 let isTestErrored = false;
 
 /**
- * @returns The process exit code.
+ * @returns Whether the script succeeded.
  */
-async function main(): Promise<number> {
+async function main(): Promise<boolean> {
   try {
     await pullRequest.checkEnv();
     await pullRequest.init();
@@ -82,7 +82,7 @@ async function main(): Promise<number> {
         name: 'Export files validity',
         lines: [],
       });
-      return 0;
+      return true;
     }
 
     const lines = [
@@ -111,15 +111,15 @@ async function main(): Promise<number> {
     if (isTestErrored) {
       throw new Error('Unable to export some fixtures.');
     }
-    return 0;
+    return true;
   }
   catch (error) {
     console.error(error);
-    return 1;
+    return false;
   }
 }
 
-process.exitCode = await main();
+process.exitCode = await main() ? 0 : 1;
 
 /**
  * @param tests - An array of export tests.
