@@ -334,7 +334,7 @@ export default {
       this.moveChannel(channelUuid, delta);
 
       await this.$nextTick();
-      currentTarget.focus();
+      currentTarget.focus({ preventScroll: true });
     },
     removeChannel(channelUuid) {
       const channel = this.fixture.availableChannels[channelUuid];
