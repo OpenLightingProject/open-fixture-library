@@ -60,6 +60,9 @@ test('reordering channels with the keyboard keeps the focus and scroll position'
   const [firstUuid, secondUuid, thirdUuid] = await channelOrder(page);
   const handle = page.locator(`[data-channel-uuid="${thirdUuid}"] .drag-handle`);
   await handle.focus();
+  await page.evaluate(() => {
+    window.scrollTo(0, 200);
+  });
   const scrollPosition = await page.evaluate(() => window.scrollY);
   // otherwise the page could not scroll in either direction
   expect(scrollPosition).toBeGreaterThan(0);
