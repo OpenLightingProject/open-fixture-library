@@ -1,0 +1,73 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Cob-rbg-7ch",
+  "categories": ["Other"],
+  "meta": {
+    "authors": ["DAN"],
+    "createDate": "2026-12-29",
+    "lastModifyDate": "2026-12-29"
+  },
+  "links": {
+    "productPage": [
+      "https://shehds.com/collections/led-cob-lights"
+    ]
+  },
+  "availableChannels": {
+    "Total dimm": {
+      "capability": {
+        "type": "Intensity",
+        "brightness": "off"
+      }
+    },
+    "Red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Strobe": {
+      "capability": {
+        "type": "ShutterStrobe",
+        "shutterEffect": "Pulse"
+      }
+    },
+    "Music": {
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "6 speed": {
+      "capability": {
+        "type": "Speed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "cob",
+      "channels": [
+        "Total dimm",
+        "Red",
+        "Green",
+        "Blue",
+        "Strobe",
+        "Music",
+        "6 speed"
+      ]
+    }
+  ]
+}
