@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "LEDBR-200 FlowerEffect",
+  "shortName": "FlowerEffect",
+  "categories": ["Effect"],
+  "meta": {
+    "authors": ["Max"],
+    "createDate": "2026-12-30",
+    "lastModifyDate": "2026-12-30"
+  },
+  "links": {
+    "manual": [
+      "https://www.manualslib.de/manual/1122561/Eurolite-Led-Br-200.html?page=12#manual"
+    ],
+    "productPage": [
+      "https://www.steinigke.de/mpn51918532-eurolite-led-br-200-flowereffekt.html"
+    ],
+    "video": [
+      "https://www.youtube.com/watch?v=-rgGJDVeaF4"
+    ]
+  },
+  "physical": {
+    "weight": 2,
+    "power": 15,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "LED"
+    }
+  },
+  "availableChannels": {
+    "Rotation": {
+      "capability": {
+        "type": "WheelRotation",
+        "speedStart": "slow CW",
+        "speedEnd": "fast CW"
+      }
+    },
+    "Effects": {
+      "capability": {
+        "type": "EffectParameter"
+      }
+    },
+    "EffectSpeed": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "3CH",
+      "channels": [
+        "Rotation",
+        "Effects",
+        "EffectSpeed"
+      ]
+    }
+  ]
+}
