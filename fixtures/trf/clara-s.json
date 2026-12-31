@@ -1,0 +1,158 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Clara S",
+  "categories": ["Moving Head"],
+  "meta": {
+    "authors": ["Custom", "user"],
+    "createDate": "2026-12-31",
+    "lastModifyDate": "2026-12-31",
+    "importPlugin": {
+      "plugin": "qlcplus_4.12.1",
+      "date": "2026-12-31",
+      "comment": "created by Q Light Controller Plus (version 4.12.2)"
+    }
+  },
+  "physical": {
+    "dimensions": [320, 480, 250],
+    "weight": 15,
+    "power": 350,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "MSD 295W"
+    },
+    "lens": {
+      "degreesMinMax": [2, 2]
+    }
+  },
+  "availableChannels": {
+    "Pan": {
+      "fineChannelAliases": ["Pan Fine"],
+      "defaultValue": 0,
+      "capability": {
+        "type": "Pan",
+        "angleStart": "0deg",
+        "angleEnd": "540deg"
+      }
+    },
+    "Tilt": {
+      "fineChannelAliases": ["Tilt Fine"],
+      "defaultValue": 0,
+      "capability": {
+        "type": "Tilt",
+        "angleStart": "0deg",
+        "angleEnd": "270deg"
+      }
+    },
+    "Pan/Tilt Speed": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "PanTiltSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast",
+        "helpWanted": "Are the automatically added speed values correct?"
+      }
+    },
+    "Frost": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Generic"
+      }
+    },
+    "Shutter": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ShutterStrobe",
+        "shutterEffect": "Strobe",
+        "comment": "Shutter / Strobe",
+        "speedStart": "slow",
+        "speedEnd": "fast",
+        "helpWanted": "Are the automatically added speed values correct?"
+      }
+    },
+    "Dimmer": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Color": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorPreset",
+        "comment": "Color Wheel"
+      }
+    },
+    "Color Mode": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorPreset",
+        "comment": "Color Mode / Macro"
+      }
+    },
+    "Gobo": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "WheelSlot",
+        "slotNumber": 1,
+        "comment": "Gobo Wheel"
+      }
+    },
+    "Prism 1": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Prism",
+        "comment": "Prism 1 / Effect Wheel"
+      }
+    },
+    "Focus": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Generic"
+      }
+    },
+    "Prism 2": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Prism"
+      }
+    },
+    "Effect Macros": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Effect",
+        "effectName": "Effect Macros / Rotation"
+      }
+    },
+    "Reset": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "Maintenance",
+        "comment": "Control / Reset"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "16-channel",
+      "shortName": "16ch",
+      "channels": [
+        "Pan",
+        "Tilt",
+        "Pan Fine",
+        "Tilt Fine",
+        "Pan/Tilt Speed",
+        "Frost",
+        "Shutter",
+        "Dimmer",
+        "Color",
+        "Color Mode",
+        "Gobo",
+        "Prism 1",
+        "Focus",
+        "Prism 2",
+        "Effect Macros",
+        "Reset"
+      ]
+    }
+  ]
+}
