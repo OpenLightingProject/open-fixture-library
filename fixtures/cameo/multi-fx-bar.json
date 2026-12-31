@@ -1,24 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
   "name": "Multi FX Bar",
-  "shortName": "CLMFXBAR",
-  "categories": ["Stand", "Flower", "Laser", "Strobe", "Color Changer"],
+  "categories": ["Flower"],
   "meta": {
-    "authors": ["Ricardo Marques"],
-    "createDate": "2019-05-17",
-    "lastModifyDate": "2019-05-17"
-  },
-  "links": {
-    "manual": [
-      "https://adamhall.s3.amazonaws.com/media/MARKEN/CAMEO/CLMFXBAR/CLMFXBAR_CAMEO_Bedienungsanleitung_EN_DE_FR_ES_PL_IT.pdf"
-    ],
-    "productPage": [
-      "https://musicmax.eu/cameo-clmfxbar-multi-fx-bar~p20391en/"
-    ],
-    "video": [
-      "https://www.youtube.com/watch?v=rSG3BmGRIjo",
-      "https://www.youtube.com/watch?v=ISVSaI2liNA"
-    ]
+    "authors": ["Ricardo Marques", "test"],
+    "createDate": "2026-12-31",
+    "lastModifyDate": "2026-12-31",
+    "importPlugin": {
+      "plugin": "qlcplus_4.12.1",
+      "date": "2026-12-31",
+      "comment": "created by OFL – https://open-fixture-library.org/cameo/multi-fx-bar (version 1.3.2)"
+    }
   },
   "physical": {
     "dimensions": [1149, 414, 80],
@@ -30,16 +22,11 @@
     }
   },
   "matrix": {
-    "pixelKeys": [
-      [
-        [           null,     "Laser Red",   "Laser Green",            null],
-        ["Flash Light 1", "Flash Light 2", "Flash Light 3", "Flash Light 4"],
-        [      "Derby 1",         "Par 1",         "Par 2",       "Derby 2"]
-      ]
-    ],
-    "pixelGroups": {
-      "Laser": ["Laser Red", "Laser Green"]
-    }
+    "pixelCount": [
+      4,
+      3,
+      1
+    ]
   },
   "availableChannels": {
     "Auto Programs Pars": {
@@ -47,8 +34,8 @@
       "capabilities": [
         {
           "dmxRange": [0, 5],
-          "type": "NoFunction",
-          "comment": "Blackout"
+          "type": "Effect",
+          "effectName": "Blackout"
         },
         {
           "dmxRange": [6, 6],
@@ -88,13 +75,13 @@
       "capabilities": [
         {
           "dmxRange": [0, 5],
-          "type": "NoFunction",
-          "comment": "Blackout"
+          "type": "Effect",
+          "effectName": "Blackout"
         },
         {
           "dmxRange": [6, 6],
           "type": "Effect",
-          "effectPreset": "ColorJump",
+          "effectName": "Color jump",
           "speed": "stop"
         },
         {
@@ -129,8 +116,8 @@
       "capabilities": [
         {
           "dmxRange": [0, 5],
-          "type": "NoFunction",
-          "comment": "Blackout"
+          "type": "Effect",
+          "effectName": "Blackout"
         },
         {
           "dmxRange": [6, 6],
@@ -191,11 +178,12 @@
       ]
     },
     "Auto Programs Laser": {
+      "defaultValue": 0,
       "capabilities": [
         {
           "dmxRange": [0, 5],
-          "type": "NoFunction",
-          "comment": "Blackout"
+          "type": "Effect",
+          "effectName": "Blackout"
         },
         {
           "dmxRange": [6, 6],
@@ -474,12 +462,14 @@
       ]
     },
     "Program Speed / Sound Control": {
+      "defaultValue": 0,
       "capabilities": [
         {
           "dmxRange": [0, 127],
           "type": "EffectSpeed",
           "speedStart": "slow",
-          "speedEnd": "fast"
+          "speedEnd": "fast",
+          "comment": "Effect speed slow…fast"
         },
         {
           "dmxRange": [128, 255],
@@ -488,100 +478,429 @@
           "soundControlled": true
         }
       ]
-    }
-  },
-  "templateChannels": {
-    "$pixelKey Red": {
+    },
+    "Derby 1 Red": {
+      "defaultValue": 0,
       "capability": {
         "type": "ColorIntensity",
         "color": "Red"
       }
     },
-    "$pixelKey Green": {
+    "Derby 2 Red": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Par 1 Red": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Par 2 Red": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Derby 1 Green": {
+      "defaultValue": 0,
       "capability": {
         "type": "ColorIntensity",
         "color": "Green"
       }
     },
-    "$pixelKey Blue": {
+    "Derby 2 Green": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Par 1 Green": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Par 2 Green": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Derby 1 Blue": {
+      "defaultValue": 0,
       "capability": {
         "type": "ColorIntensity",
         "color": "Blue"
       }
     },
-    "$pixelKey UV": {
+    "Derby 2 Blue": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Par 1 Blue": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Par 2 Blue": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Par 1 UV": {
+      "defaultValue": 0,
       "capability": {
         "type": "ColorIntensity",
         "color": "UV"
       }
     },
-    "$pixelKey Strobe": {
+    "Par 2 UV": {
+      "defaultValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "UV"
+      }
+    },
+    "Derby 1 Strobe": {
+      "defaultValue": 0,
       "capabilities": [
         {
           "dmxRange": [0, 5],
           "type": "ShutterStrobe",
-          "shutterEffect": "Open"
+          "shutterEffect": "Open",
+          "comment": "Shutter open"
         },
         {
           "dmxRange": [6, 255],
           "type": "ShutterStrobe",
           "shutterEffect": "Strobe",
           "speedStart": "1Hz",
-          "speedEnd": "20Hz"
+          "speedEnd": "20Hz",
+          "comment": "Strobe 1…20Hz"
         }
       ]
     },
-    "$pixelKey Rotate": {
+    "Derby 2 Strobe": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Shutter open"
+        },
+        {
+          "dmxRange": [6, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "20Hz",
+          "comment": "Strobe 1…20Hz"
+        }
+      ]
+    },
+    "Par 1 Strobe": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Shutter open"
+        },
+        {
+          "dmxRange": [6, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "20Hz",
+          "comment": "Strobe 1…20Hz"
+        }
+      ]
+    },
+    "Par 2 Strobe": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Shutter open"
+        },
+        {
+          "dmxRange": [6, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "20Hz",
+          "comment": "Strobe 1…20Hz"
+        }
+      ]
+    },
+    "Derby 1 Rotate": {
+      "defaultValue": 0,
       "capabilities": [
         {
           "dmxRange": [0, 4],
           "type": "Rotation",
-          "speed": "stop"
+          "speed": "stop",
+          "comment": "Rotation stop"
         },
         {
           "dmxRange": [5, 127],
           "type": "Rotation",
           "speedStart": "slow CW",
-          "speedEnd": "fast CW"
+          "speedEnd": "fast CW",
+          "comment": "Rotation CW slow…fast"
         },
         {
           "dmxRange": [128, 132],
           "type": "Rotation",
-          "speed": "stop"
+          "speed": "stop",
+          "comment": "Rotation stop"
         },
         {
           "dmxRange": [133, 255],
           "type": "Rotation",
           "speedStart": "slow CCW",
-          "speedEnd": "fast CCW"
+          "speedEnd": "fast CCW",
+          "comment": "Rotation CCW slow…fast"
         }
       ]
     },
-    "$pixelKey Shutter": {
+    "Derby 2 Rotate": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 4],
+          "type": "Rotation",
+          "speed": "stop",
+          "comment": "Rotation stop"
+        },
+        {
+          "dmxRange": [5, 127],
+          "type": "Rotation",
+          "speedStart": "slow CW",
+          "speedEnd": "fast CW",
+          "comment": "Rotation CW slow…fast"
+        },
+        {
+          "dmxRange": [128, 132],
+          "type": "Rotation",
+          "speed": "stop",
+          "comment": "Rotation stop"
+        },
+        {
+          "dmxRange": [133, 255],
+          "type": "Rotation",
+          "speedStart": "slow CCW",
+          "speedEnd": "fast CCW",
+          "comment": "Rotation CCW slow…fast"
+        }
+      ]
+    },
+    "Laser Rotate": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 4],
+          "type": "Rotation",
+          "speed": "stop",
+          "comment": "Rotation stop"
+        },
+        {
+          "dmxRange": [5, 127],
+          "type": "Rotation",
+          "speedStart": "slow CW",
+          "speedEnd": "fast CW",
+          "comment": "Rotation CW slow…fast"
+        },
+        {
+          "dmxRange": [128, 132],
+          "type": "Rotation",
+          "speed": "stop",
+          "comment": "Rotation stop"
+        },
+        {
+          "dmxRange": [133, 255],
+          "type": "Rotation",
+          "speedStart": "slow CCW",
+          "speedEnd": "fast CCW",
+          "comment": "Rotation CCW slow…fast"
+        }
+      ]
+    },
+    "Flash Light 1 Shutter": {
+      "defaultValue": 0,
       "capabilities": [
         {
           "dmxRange": [0, 5],
           "type": "ShutterStrobe",
-          "shutterEffect": "Closed"
+          "shutterEffect": "Closed",
+          "comment": "Shutter closed"
         },
         {
           "dmxRange": [6, 10],
           "type": "ShutterStrobe",
-          "shutterEffect": "Open"
+          "shutterEffect": "Open",
+          "comment": "Shutter open"
         },
         {
           "dmxRange": [11, 255],
           "type": "ShutterStrobe",
           "shutterEffect": "Strobe",
           "speedStart": "1Hz",
-          "speedEnd": "20Hz"
+          "speedEnd": "20Hz",
+          "comment": "Strobe 1…20Hz"
+        }
+      ]
+    },
+    "Flash Light 2 Shutter": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed",
+          "comment": "Shutter closed"
+        },
+        {
+          "dmxRange": [6, 10],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Shutter open"
+        },
+        {
+          "dmxRange": [11, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "20Hz",
+          "comment": "Strobe 1…20Hz"
+        }
+      ]
+    },
+    "Flash Light 3 Shutter": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed",
+          "comment": "Shutter closed"
+        },
+        {
+          "dmxRange": [6, 10],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Shutter open"
+        },
+        {
+          "dmxRange": [11, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "20Hz",
+          "comment": "Strobe 1…20Hz"
+        }
+      ]
+    },
+    "Flash Light 4 Shutter": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed",
+          "comment": "Shutter closed"
+        },
+        {
+          "dmxRange": [6, 10],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Shutter open"
+        },
+        {
+          "dmxRange": [11, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "20Hz",
+          "comment": "Strobe 1…20Hz"
+        }
+      ]
+    },
+    "Laser Green Shutter": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed",
+          "comment": "Shutter closed"
+        },
+        {
+          "dmxRange": [6, 10],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Shutter open"
+        },
+        {
+          "dmxRange": [11, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "20Hz",
+          "comment": "Strobe 1…20Hz"
+        }
+      ]
+    },
+    "Laser Red Shutter": {
+      "defaultValue": 0,
+      "capabilities": [
+        {
+          "dmxRange": [0, 5],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Closed",
+          "comment": "Shutter closed"
+        },
+        {
+          "dmxRange": [6, 10],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open",
+          "comment": "Shutter open"
+        },
+        {
+          "dmxRange": [11, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "1Hz",
+          "speedEnd": "20Hz",
+          "comment": "Strobe 1…20Hz"
         }
       ]
     }
   },
+  "templateChannels": {},
   "modes": [
     {
-      "name": "2-Channel",
+      "name": "2-channel",
       "shortName": "2ch",
       "channels": [
         "Auto Programs",
@@ -589,7 +908,7 @@
       ]
     },
     {
-      "name": "5-Channel",
+      "name": "5-channel",
       "shortName": "5ch",
       "channels": [
         "Auto Programs Pars",
@@ -600,7 +919,7 @@
       ]
     },
     {
-      "name": "29-Channel",
+      "name": "29-channel",
       "shortName": "29ch",
       "channels": [
         "Derby 1 Red",
