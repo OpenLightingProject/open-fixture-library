@@ -1,0 +1,388 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Multi FX Bar EZ CLMFXBAREZ",
+  "shortName": "Multi FX",
+  "categories": ["Other"],
+  "meta": {
+    "authors": ["test"],
+    "createDate": "2026-12-31",
+    "lastModifyDate": "2026-12-31",
+    "importPlugin": {
+      "plugin": "gdtf",
+      "date": "2026-12-31",
+      "comment": "GDTF v1.1 fixture type ID: db4e22d1-3180-496b-b885-f399d7d603cc"
+    }
+  },
+  "comment": "Cameo Multi FX Bar EZ CLMFXBAREZ",
+  "availableChannels": {
+    "ColorAdd_R": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red",
+        "brightnessStart": 0,
+        "brightnessEnd": 1
+      }
+    },
+    "ColorAdd_G": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green",
+        "brightnessStart": 0,
+        "brightnessEnd": 1
+      }
+    },
+    "ColorAdd_B": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue",
+        "brightnessStart": 0,
+        "brightnessEnd": 1
+      }
+    },
+    "Color1": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "WheelSlot",
+        "wheel": "Unknown",
+        "slotNumber": 0
+      }
+    },
+    "ColorAdd_A": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_A)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_UV": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "UV",
+        "brightnessStart": 0,
+        "brightnessEnd": 1
+      }
+    },
+    "ColorAdd_R2": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_R2)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_G2": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_G2)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_B2": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_B2)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "Color12": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "WheelSlot",
+        "wheel": "Unknown",
+        "slotNumber": 0
+      }
+    },
+    "ColorAdd_A2": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_A2)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_UV2": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_UV2)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_R3": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_R3)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_G3": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_G3)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_B3": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_B3)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "Color13": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "WheelSlot",
+        "wheel": "Unknown",
+        "slotNumber": 0
+      }
+    },
+    "ColorAdd_A3": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_A3)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_UV3": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_UV3)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_R4": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_R4)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_G4": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_G4)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_B4": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_B4)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "Color14": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "WheelSlot",
+        "wheel": "Unknown",
+        "slotNumber": 0
+      }
+    },
+    "ColorAdd_A4": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_A4)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_UV4": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_UV4)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_R5": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_R5)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_G5": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_G5)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_B5": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_B5)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "NoFeature": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "ColorAdd_R6": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_R6)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_G6": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_G6)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "ColorAdd_B6": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (ColorAdd_B6)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "NoFeature2": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (NoFeature2)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "NoFeature3": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (NoFeature3)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "NoFeature4": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (NoFeature4)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "NoFeature5": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (NoFeature5)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    },
+    "NoFeature6": {
+      "defaultValue": 0,
+      "highlightValue": 0,
+      "capability": {
+        "type": "Unknown (NoFeature6)",
+        "physicalStart": 0,
+        "physicalEnd": 1
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "36CH",
+      "channels": [
+        "ColorAdd_R",
+        "ColorAdd_G",
+        "ColorAdd_B",
+        "Color1",
+        "ColorAdd_A",
+        "ColorAdd_UV",
+        "ColorAdd_R2",
+        "ColorAdd_G2",
+        "ColorAdd_B2",
+        "Color12",
+        "ColorAdd_A2",
+        "ColorAdd_UV2",
+        "ColorAdd_R3",
+        "ColorAdd_G3",
+        "ColorAdd_B3",
+        "Color13",
+        "ColorAdd_A3",
+        "ColorAdd_UV3",
+        "ColorAdd_R4",
+        "ColorAdd_G4",
+        "ColorAdd_B4",
+        "Color14",
+        "ColorAdd_A4",
+        "ColorAdd_UV4",
+        "ColorAdd_R5",
+        "ColorAdd_G5",
+        "ColorAdd_B5",
+        "NoFeature",
+        "ColorAdd_R6",
+        "ColorAdd_G6",
+        "ColorAdd_B6",
+        "NoFeature2",
+        "NoFeature3",
+        "NoFeature4",
+        "NoFeature5",
+        "NoFeature6"
+      ]
+    }
+  ]
+}
