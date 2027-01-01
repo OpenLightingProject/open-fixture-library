@@ -31,12 +31,6 @@ const helpMessage = [
 
 let fixturePaths = cliArguments._;
 
-// print help and exit on -h or no fixtures given.
-if (cliArguments.help || (fixturePaths.length === 0 && !cliArguments.a)) {
-  console.log(helpMessage);
-  process.exit(0);
-}
-
 /**
  * @typedef {object} UniqueValues
  * @property {Set<string>} manNames All manufacturer names
@@ -57,39 +51,51 @@ const uniqueValues = {
 
 const fixtureDirectoryUrl = new URL('../fixtures/', import.meta.url);
 
-try {
-  const results = await runTests();
-
-  let totalFails = 0;
-  let totalWarnings = 0;
-
-  // each file
-  for (const result of results) {
-    const isFailed = result.errors.length > 0;
-    totalFails += isFailed ? 1 : 0;
-    totalWarnings += result.warnings.length;
-
-    printFileResult(result);
+/**
+ * @returns {Promise<boolean>} Whether the script succeeded.
+ */
+async function main() {
+  // print help and exit on -h or no fixtures given.
+  if (cliArguments.help || (fixturePaths.length === 0 && !cliArguments.a)) {
+    console.log(helpMessage);
+    return true;
   }
 
-  // newline
-  console.log();
+  try {
+    const results = await runTests();
 
-  // summary
-  if (totalWarnings > 0) {
-    console.log(styleText('yellow', '[INFO]'), `${totalWarnings} unresolved warning(s)`);
+    let totalFails = 0;
+    let totalWarnings = 0;
+
+    // each file
+    for (const result of results) {
+      const isFailed = result.errors.length > 0;
+      totalFails += isFailed ? 1 : 0;
+      totalWarnings += result.warnings.length;
+
+      printFileResult(result);
+    }
+
+    // newline
+    console.log();
+
+    // summary
+    if (totalWarnings > 0) {
+      console.log(styleText('yellow', '[INFO]'), `${totalWarnings} unresolved warning(s)`);
+    }
+
+    if (totalFails === 0) {
+      console.log(styleText('green', '[PASS]'), `All ${results.length} tested files were valid.`);
+      return true;
+    }
+
+    console.error(styleText('red', '[FAIL]'), `${totalFails} of ${results.length} tested files failed.`);
+    return false;
   }
-
-  if (totalFails === 0) {
-    console.log(styleText('green', '[PASS]'), `All ${results.length} tested files were valid.`);
-    process.exit(0);
+  catch (error) {
+    console.error(styleText('red', '[Error]'), 'Test errored:', error);
+    return false;
   }
-
-  console.error(styleText('red', '[FAIL]'), `${totalFails} of ${results.length} tested files failed.`);
-  process.exit(1);
-}
-catch (error) {
-  console.error(styleText('red', '[Error]'), 'Test errored:', error);
 }
 
 /**
@@ -232,3 +238,5 @@ function printFileResult(result) {
     console.log('└', styleText('yellow', 'Warning:'), warning);
   }
 }
+
+process.exitCode = await main() ? 0 : 1;
