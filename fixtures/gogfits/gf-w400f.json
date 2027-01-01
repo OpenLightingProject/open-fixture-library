@@ -13,12 +13,19 @@
     ],
     "productPage": [
       "https://gogfits.com/products/gf-w400f"
+    ],
+    "video": [
+      "https://cdn.gogfitslights.com/products/gf-w400f/demo-01.mp4?v=3"
     ]
   },
   "physical": {
+    "dimensions": [460, 250, 300],
     "weight": 9.3,
     "bulb": {
-      "type": "LED"
+      "type": "400W COB LED"
+    },
+    "lens": {
+      "degreesMinMax": [5, 60]
     }
   },
   "availableChannels": {
@@ -35,7 +42,7 @@
       "capability": {
         "type": "Tilt",
         "angleStart": "0deg",
-        "angleEnd": "270deg"
+        "angleEnd": "250deg"
       }
     },
     "Pan/Tilt Speed": {
@@ -57,8 +64,8 @@
     "CTO": {
       "capability": {
         "type": "ColorTemperature",
-        "colorTemperatureStart": "default",
-        "colorTemperatureEnd": "CTO"
+        "colorTemperatureStart": "6000K",
+        "colorTemperatureEnd": "2800K"
       }
     },
     "Strobe": {
