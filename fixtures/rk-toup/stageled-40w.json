@@ -1,0 +1,102 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "StageLED 40W",
+  "categories": ["Strobe"],
+  "meta": {
+    "authors": ["Jullyy"],
+    "createDate": "2026-12-25",
+    "lastModifyDate": "2026-12-25"
+  },
+  "links": {
+    "manual": [
+      "https://manuals.plus/asin/B0DSPHGV3J"
+    ],
+    "productPage": [
+      "https://www.amazon.de/Rtktoup-Scheinwerfer-B%C3%BChnenlicht-Fernbedienung-Weihnachten/dp/B0DSPHGV3J/ref=sr_1_5?__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&crid=3W3SPQKCOS2BN&dib=eyJ2IjoiMSJ9.2rbLyAelz4Jz_kAsH1WY7gb2t8RoRE-rwFZlat7yfWZVc_C-2GBljh3rcSeVYKiEUYrncXlTBe9QTlTgSM_HQ-fCP5U3zQ9y-LWSkcbq3AzQrVBXJBi_z5gq0v0J3hNaC8Fci8tA9vM8GT3dsXOBkM6bxbSiy7fCC5TM59bOXlmX8BILtzSCcUY_C-krqB7NyHWi0KegR9LpJH6ludwNm6kqM8F_psUKn8TxzyWU6mulP5rDO6wmZjJmowWBuWf1Icex0fZ8xHrjCUSKP-o0WkWJU8oeKBm7hPZR8M2-pEo.hVMJwQ-a8kh4R8pCEDeAZVMX-cAeOhJ1L-XXt6X_-EE&dib_tag=se&keywords=RK-Toup%2BLED%2B40W%2BStage%2BDMX&qid=1798240022&sprefix=rk-toup%2Bled%2B40w%2Bstage%2Bdmx%2Caps%2C97&sr=8-5&th=1"
+    ]
+  },
+  "rdm": {
+    "modelId": 1,
+    "softwareVersion": "1.0"
+  },
+  "physical": {
+    "dimensions": [150, 250, 250],
+    "power": 40,
+    "DMXconnector": "3-pin"
+  },
+  "availableChannels": {
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "White": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    },
+    "Strobe": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Color Presets": {
+      "capability": {
+        "type": "NoFunction"
+      }
+    },
+    "Effect Speed": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "8CH",
+      "shortName": "8CH",
+      "channels": [
+        "Dimmer",
+        "Red",
+        "Green",
+        "Blue",
+        "White",
+        "Strobe",
+        "Effect Speed",
+        "Color Presets"
+      ]
+    },
+    {
+      "name": "4CH",
+      "shortName": "4CH",
+      "channels": [
+        "Dimmer",
+        "Red",
+        "Green",
+        "Blue",
+        "White"
+      ]
+    }
+  ]
+}
