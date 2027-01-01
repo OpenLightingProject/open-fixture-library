@@ -242,7 +242,6 @@ const vueRules = {
     ignorePatterns: [
       '^Ofl(Date|Svg)$', // global components
       '^Nuxt(Link)?$', '^ClientOnly$', // Nuxt components
-      '^VueForm$', '^Validate$', '^FieldMessages$', // VueForm components
     ],
   }],
   'vue/no-undef-directives': 'error',

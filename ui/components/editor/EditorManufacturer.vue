@@ -3,7 +3,7 @@
     <h2>Manufacturer</h2>
 
     <section v-if="fixture.useExistingManufacturer">
-      <LabeledInput :formstate="formstate" name="manufacturerKey" label="Choose from list">
+      <LabeledInput name="manufacturerKey" label="Choose from list">
         <select
           ref="existingManufacturerSelect"
           v-model="fixture.manufacturerKey"
@@ -26,7 +26,7 @@
     </section>
 
     <div v-else>
-      <LabeledInput :formstate="formstate" name="new-manufacturer-name" label="Name">
+      <LabeledInput name="new-manufacturer-name" label="Name">
         <PropertyInputText
           ref="newManufacturerNameInput"
           v-model="fixture.newManufacturerName"
@@ -35,7 +35,7 @@
           name="new-manufacturer-name" />
       </LabeledInput>
 
-      <LabeledInput :formstate="formstate" name="new-manufacturer-website" label="Website">
+      <LabeledInput name="new-manufacturer-website" label="Website">
         <PropertyInputText
           v-model="fixture.newManufacturerWebsite"
           :schema-property="manufacturerProperties.website"
@@ -43,14 +43,14 @@
           name="new-manufacturer-website" />
       </LabeledInput>
 
-      <LabeledInput :formstate="formstate" name="new-manufacturer-comment" label="Comment">
+      <LabeledInput name="new-manufacturer-comment" label="Comment">
         <PropertyInputTextarea
           v-model="fixture.newManufacturerComment"
           :schema-property="manufacturerProperties.comment"
           name="new-manufacturer-comment" />
       </LabeledInput>
 
-      <LabeledInput :formstate="formstate" name="new-manufacturer-rdmId">
+      <LabeledInput name="new-manufacturer-rdmId">
         <template #label><abbr title="Remote Device Management">RDM</abbr> manufacturer ID</template>
         <PropertyInputNumber
           v-model="fixture.newManufacturerRdmId"
@@ -80,7 +80,6 @@ export default {
   },
   props: {
     fixture: objectProp().required,
-    formstate: objectProp().required,
     manufacturers: objectProp().required,
   },
   data() {

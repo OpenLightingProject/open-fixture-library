@@ -2,23 +2,19 @@
   <div class="wheel-slot-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       :name="`wheel-slot${wheelSlot.uuid}-name`"
       label="Prism name">
       <PropertyInputText
         v-model="wheelSlot.typeData.name"
-        :formstate="formstate"
         :name="`wheel-slot${wheelSlot.uuid}-name`"
         :schema-property="schemaDefinitions.nonEmptyString" />
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       :name="`wheel-slot${wheelSlot.uuid}-facets`"
       label="Facets">
       <PropertyInputNumber
         v-model="wheelSlot.typeData.facets"
-        :formstate="formstate"
         :name="`wheel-slot${wheelSlot.uuid}-facets`"
         :schema-property="facetsSchema" />
     </LabeledInput>
@@ -41,7 +37,6 @@ export default {
   },
   props: {
     wheelSlot: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

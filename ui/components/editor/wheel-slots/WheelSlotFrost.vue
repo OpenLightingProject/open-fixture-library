@@ -2,13 +2,11 @@
   <div class="wheel-slot-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`wheel-slot${wheelSlot.uuid}-frostIntensity`"
       label="Frost intensity">
       <PropertyInputEntity
         v-model="wheelSlot.typeData.frostIntensity"
-        :formstate="formstate"
         :name="`wheel-slot${wheelSlot.uuid}-frostIntensity`"
         :schema-property="entitiesSchema.percent" />
     </LabeledInput>
@@ -29,7 +27,6 @@ export default {
   },
   props: {
     wheelSlot: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

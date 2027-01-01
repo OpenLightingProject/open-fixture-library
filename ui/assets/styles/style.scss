@@ -179,12 +179,8 @@ input[type="number"] {
     opacity: 0.9;
   }
 
-  &.vf-touched.vf-invalid,
-  &.vf-submitted.vf-invalid,
-  &.vf-touched[class^="vf-invalid-"],
-  .vf-touched.vf-invalid &,
-  .vf-submitted.vf-invalid &,
-  .vf-touched[class^="vf-invalid-"] & {
+  &.field-invalid,
+  .field-invalid & {
     border-color: red;
     box-shadow: 0 0 4px rgba(255, 0, 0, 40%);
   }
@@ -538,21 +534,6 @@ a.button {
   padding: 0;
   margin: 0 -1rem;
 
-  &:only-child {
-    margin: -1rem;
-
-    & li:first-child a {
-      margin-top: 0;
-      border-top-left-radius: 3px;
-      border-top-right-radius: 3px;
-    }
-
-    & li:last-child a {
-      border-bottom-right-radius: 3px;
-      border-bottom-left-radius: 3px;
-    }
-  }
-
   & > li {
     list-style: none;
   }
@@ -570,29 +551,6 @@ a.button {
 a.card.slim {
   padding: 0.5rem 1rem;
   margin-top: 1px;
-}
-
-.list,
-.card.slim {
-  a,
-  a .hint {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .icon {
-    width: 32px;
-    height: 32px;
-
-    &.left {
-      margin-right: 1em;
-    }
-
-    &.right {
-      margin-left: 1em;
-    }
-  }
 }
 
 a.card,
@@ -636,11 +594,50 @@ a.card,
   }
 }
 
+.list,
+.card.slim {
+  a,
+  a .hint {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .icon {
+    width: 32px;
+    height: 32px;
+
+    &.left {
+      margin-right: 1em;
+    }
+
+    &.right {
+      margin-left: 1em;
+    }
+  }
+}
+
+.list:only-child {
+  margin: -1rem;
+
+  & li:first-child a {
+    margin-top: 0;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+  }
+
+  & li:last-child a {
+    border-bottom-right-radius: 3px;
+    border-bottom-left-radius: 3px;
+  }
+}
+
 .card-category,
 .big-button {
   min-height: 5rem;
   padding-left: 5rem;
 
+  // stylelint-disable-next-line no-descending-specificity -- card icons keep their larger size inside lists
   & > .icon {
     position: absolute;
     top: 1rem;

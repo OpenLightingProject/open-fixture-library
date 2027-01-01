@@ -2,7 +2,6 @@
   <div class="capability-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-${capability.typeData.speedOrAngle}`">
 
@@ -27,18 +26,15 @@
         v-if="capability.typeData.speedOrAngle"
         ref="speedOrAngleInput"
         :capability="capability"
-        :formstate="formstate"
         :property-name="capability.typeData.speedOrAngle" />
 
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       :name="`capability${capability.uuid}-comment`"
       label="Comment">
       <PropertyInputText
         v-model="capability.typeData.comment"
-        :formstate="formstate"
         :name="`capability${capability.uuid}-comment`"
         :schema-property="schemaDefinitions.nonEmptyString" />
     </LabeledInput>
@@ -61,7 +57,6 @@ export default {
   },
   props: {
     capability: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

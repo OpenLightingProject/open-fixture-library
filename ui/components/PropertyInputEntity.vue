@@ -110,15 +110,6 @@ export default {
     'focus': () => true,
     'blur': () => true,
     'unit-selected': (unitString) => true,
-    'vf:validate': (validationData) => true,
-  },
-  data() {
-    return {
-      validationData: {
-        'entity-complete': '',
-        'entities-have-same-units': '',
-      },
-    };
   },
   computed: {
     entityData() {
@@ -206,7 +197,7 @@ export default {
     },
 
     /**
-     * Used by vue-form's `entities-have-same-units` validation rule.
+     * Used by the `entities-have-same-units` validation rule.
      * @public
      * @returns {boolean} True if this and the associated entity have the same unit.
      */
@@ -220,9 +211,6 @@ export default {
       return (!this.hasNumber && !hasNumber(otherFieldSelectedUnit, this.enumValues))
         || this.selectedUnit === otherFieldSelectedUnit;
     },
-  },
-  mounted() {
-    this.$emit('vf:validate', this.validationData);
   },
   methods: {
     /** @public */

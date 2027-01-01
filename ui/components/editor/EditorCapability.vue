@@ -10,7 +10,6 @@
     <div class="capability-content">
 
       <LabeledInput
-        :formstate="formstate"
         multiple-inputs
         :name="`capability${capability.uuid}-dmxRange`"
         label="DMX range"
@@ -20,7 +19,6 @@
         <PropertyInputRange
           ref="firstInput"
           v-model="capability.dmxRange"
-          :formstate="formstate"
           :name="`capability${capability.uuid}-dmxRange`"
           :schema-property="capabilityDmxRange"
           :range-min="min"
@@ -46,7 +44,6 @@
         ref="capabilityTypeData"
         :capability="capability"
         :channel="channel"
-        :formstate="formstate"
         required />
 
     </div>
@@ -107,7 +104,6 @@ export default {
     channel: objectProp().required,
     capabilityIndex: numberProp().required,
     resolution: numberProp().required,
-    formstate: objectProp().required,
   },
   emits: {
     'insert-capability-before': () => true,

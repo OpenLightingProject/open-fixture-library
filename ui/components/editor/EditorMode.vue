@@ -12,7 +12,7 @@
 
     <h2>Mode #{{ index + 1 }}</h2>
 
-    <LabeledInput :formstate="formstate" :name="`mode-${index}-name`" label="Name">
+    <LabeledInput :name="`mode-${index}-name`" label="Name">
       <PropertyInputText
         ref="firstInput"
         v-model="mode.name"
@@ -24,7 +24,7 @@
         title="The name must not contain the word 'mode'." />
     </LabeledInput>
 
-    <LabeledInput :formstate="formstate" :name="`mode-${index}-shortName`" label="Unique short name">
+    <LabeledInput :name="`mode-${index}-shortName`" label="Unique short name">
       <PropertyInputText
         v-model="mode.shortName"
         :name="`mode-${index}-shortName`"
@@ -36,7 +36,6 @@
 
     <LabeledInput
       v-if="fixture.rdmModelId !== null"
-      :formstate="formstate"
       :name="`mode-${index}-rdmPersonalityIndex`"
       label="RDM personality index">
       <PropertyInputNumber
@@ -59,7 +58,6 @@
       <EditorPhysical
         v-if="mode.enablePhysicalOverride"
         v-model="mode.physical"
-        :formstate="formstate"
         :name-prefix="`mode-${index}`" />
     </section>
 
@@ -226,7 +224,6 @@ export default {
     mode: objectProp().required,
     index: numberProp().required,
     fixture: objectProp().required,
-    formstate: objectProp().required,
   },
   emits: {
     'remove': () => true,
@@ -286,8 +283,8 @@ export default {
   },
   computed: {
     fixtureEditor() {
-      const vueForm = this.$parent.$parent;
-      return vueForm.$parent;
+      const editorForm = this.$parent.$parent;
+      return editorForm.$parent;
     },
     channelListNotEmpty() {
       return this.mode.channels.length > 0;

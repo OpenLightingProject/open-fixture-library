@@ -2,7 +2,6 @@
   <div class="capability-type-data">
 
     <LabeledInput
-      :formstate="formstate"
       :name="`capability${capability.uuid}-${capability.typeData.effectNameOrPreset}`">
 
       <template #label>
@@ -26,7 +25,6 @@
         v-if="capability.typeData.effectNameOrPreset === `effectName`"
         ref="effectNameOrPresetInput"
         v-model="capability.typeData.effectName"
-        :formstate="formstate"
         :name="`capability${capability.uuid}-effectName`"
         :schema-property="schemaDefinitions.nonEmptyString"
         required />
@@ -50,40 +48,33 @@
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-speed`"
       label="Speed">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         property-name="speed" />
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-duration`"
       label="Duration">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         property-name="duration" />
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-parameter`"
       label="Parameter">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         property-name="parameter" />
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       :name="`capability${capability.uuid}-soundControlled`"
       label="Sound-controlled?">
       <PropertyInputBoolean
@@ -94,23 +85,19 @@
 
     <LabeledInput
       v-if="capability.typeData.soundControlled"
-      :formstate="formstate"
       multiple-inputs
       :name="`capability${capability.uuid}-soundSensitivity`"
       label="Sound sensitivity">
       <EditorProportionalPropertySwitcher
         :capability="capability"
-        :formstate="formstate"
         property-name="soundSensitivity" />
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       :name="`capability${capability.uuid}-comment`"
       label="Comment">
       <PropertyInputText
         v-model="capability.typeData.comment"
-        :formstate="formstate"
         :name="`capability${capability.uuid}-comment`"
         :schema-property="schemaDefinitions.nonEmptyString" />
     </LabeledInput>
@@ -135,7 +122,6 @@ export default {
   },
   props: {
     capability: objectProp().required,
-    formstate: objectProp().optional,
   },
   data() {
     return {

@@ -3,7 +3,6 @@
     <h2>Fixture info</h2>
 
     <LabeledInput
-      :formstate="formstate"
       :custom-validators="{ 'no-manufacturer-name': fixtureNameIsWithoutManufacturer }"
       name="fixture-name"
       label="Name">
@@ -14,7 +13,7 @@
         name="fixture-name" />
     </LabeledInput>
 
-    <LabeledInput :formstate="formstate" name="fixture-shortName" label="Unique short name">
+    <LabeledInput name="fixture-shortName" label="Unique short name">
       <PropertyInputText
         v-model="fixture.shortName"
         :schema-property="fixtureProperties.shortName"
@@ -23,7 +22,6 @@
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       name="fixture-categories"
       label="Categories"
       :field-value="fixture.categories"
@@ -36,7 +34,7 @@
         categories-not-empty />
     </LabeledInput>
 
-    <LabeledInput :formstate="formstate" name="comment" label="Comment">
+    <LabeledInput name="comment" label="Comment">
       <PropertyInputTextarea
         v-model="fixture.comment"
         :schema-property="fixtureProperties.comment"
@@ -44,15 +42,13 @@
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       multiple-inputs
       name="links"
       label="Relevant links">
-      <EditorLinks v-model="fixture.links" name="links" :formstate="formstate" />
+      <EditorLinks v-model="fixture.links" name="links" />
     </LabeledInput>
 
     <LabeledInput
-      :formstate="formstate"
       name="rdmModelId"
       hint="The RDM manufacturer ID is saved per manufacturer.">
       <template #label><abbr title="Remote Device Management">RDM</abbr> model ID</template>
@@ -64,7 +60,6 @@
 
     <LabeledInput
       v-if="fixture.rdmModelId !== null"
-      :formstate="formstate"
       name="rdmSoftwareVersion"
       label="RDM software version">
       <PropertyInputText
@@ -96,7 +91,6 @@ export default {
   },
   props: {
     fixture: objectProp().required,
-    formstate: objectProp().required,
     manufacturers: objectProp().required,
   },
   data() {

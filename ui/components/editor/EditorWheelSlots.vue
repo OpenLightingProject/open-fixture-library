@@ -4,8 +4,7 @@
       v-for="slotNumber of slotDetailNumbers"
       :key="slotNumber"
       :channel="channel"
-      :slot-number="slotNumber"
-      :formstate="formstate" />
+      :slot-number="slotNumber" />
   </div>
 </template>
 
@@ -26,7 +25,6 @@ export default {
   props: {
     capability: objectProp().required,
     channel: objectProp().required,
-    formstate: objectProp().optional,
   },
   computed: {
     slotDetailNumbers() {

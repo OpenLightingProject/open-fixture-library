@@ -6,7 +6,6 @@
       ref="links"
       :link="link"
       :can-remove="modelValue.length > 1"
-      :formstate="formstate"
       @set-type="updateLinkProperty(link, `type`, $event)"
       @set-url="updateLinkProperty(link, `url`, $event)"
       @remove="removeLink(link)" />
@@ -27,7 +26,7 @@
 </style>
 
 <script>
-import { arrayProp, objectProp } from 'vue-ts-types';
+import { arrayProp } from 'vue-ts-types';
 import { getEmptyLink } from '../../assets/scripts/editor-utilities.js';
 import EditorLink from './EditorLink.vue';
 
@@ -42,7 +41,6 @@ export default {
   },
   props: {
     modelValue: arrayProp().required,
-    formstate: objectProp().required,
   },
   emits: {
     'update:model-value': (value) => true,

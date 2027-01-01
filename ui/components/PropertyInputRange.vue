@@ -63,15 +63,6 @@ export default {
     'end-updated': () => true,
     'focus': () => true,
     'blur': () => true,
-    'vf:validate': (validationData) => true,
-  },
-  data() {
-    return {
-      validationData: {
-        'complete-range': '',
-        'valid-range': '',
-      },
-    };
   },
   computed: {
     start: {
@@ -95,9 +86,6 @@ export default {
     rangeIncomplete() {
       return this.modelValue && (this.start === null || this.end === null);
     },
-  },
-  mounted() {
-    this.$emit('vf:validate', this.validationData);
   },
   methods: {
     /** @public */

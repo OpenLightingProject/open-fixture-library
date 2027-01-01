@@ -29,10 +29,9 @@ export default {
     stepOverride: numberProp().optional,
   },
   emits: {
-    'input': (value) => true,
-    'focus': () => true,
-    'blur': () => true,
-    'vf:validate': (validationData) => true,
+    input: (value) => true,
+    focus: () => true,
+    blur: () => true,
   },
   computed: {
     min() {
@@ -62,29 +61,6 @@ export default {
       return this.schemaProperty.type === 'integer' ? 1 : 'any';
     },
 
-    /**
-     * @public
-     * @returns {Record<string, string | null>} Validation data for vue-form
-     */
-    validationData() {
-      return {
-        'min': this.min === null ? null : String(this.min),
-        'max': this.max === null ? null : String(this.max),
-        'data-exclusive-minimum': this.exclusiveMinimum === null ? null : String(this.exclusiveMinimum),
-        'data-exclusive-maximum': this.exclusiveMaximum === null ? null : String(this.exclusiveMaximum),
-        'step': String(this.step),
-        'type': 'number',
-      };
-    },
-  },
-  watch: {
-    validationData: {
-      handler(newValidationData) {
-        this.$emit('vf:validate', newValidationData);
-      },
-      deep: true,
-      immediate: true,
-    },
   },
   methods: {
     /** @public */

@@ -1,16 +1,10 @@
 <template>
   <div class="proportional-capability-data">
 
-    <Component
-      :is="formstate ? 'Validate' : 'span'"
-      v-if="hasStartEnd"
-      :state="formstate"
-      :tag="formstate ? 'span' : null">
+    <span v-if="hasStartEnd">
 
-      <Component
-        :is="formstate ? 'Validate' : 'label'"
-        :state="formstate"
-        :tag="formstate ? 'label' : null"
+      <EditorField
+        tag="label"
         class="entity-input">
 
         <PropertyInputNumber
@@ -47,7 +41,7 @@
           {{ capability.dmxRange && capability.dmxRange[0] !== null ? `DMX value ${capability.dmxRange[0]}` : `capability start` }}
         </span>
 
-      </Component>
+      </EditorField>
 
       <span class="separator">
         <button
@@ -61,10 +55,8 @@
         …
       </span>
 
-      <Component
-        :is="formstate ? 'Validate' : 'label'"
-        :state="formstate"
-        :tag="formstate ? 'label' : null"
+      <EditorField
+        tag="label"
         class="entity-input">
 
         <PropertyInputNumber
@@ -101,8 +93,8 @@
           {{ capability.dmxRange && capability.dmxRange[1] !== null ? `DMX value ${capability.dmxRange[1]}` : `capability end` }}
         </span>
 
-      </Component>
-    </Component>
+      </EditorField>
+    </span>
 
     <template v-else>
       <PropertyInputNumber
@@ -193,9 +185,11 @@ import {
 import PropertyInputEntity from '../PropertyInputEntity.vue';
 import PropertyInputNumber from '../PropertyInputNumber.vue';
 import PropertyInputText from '../PropertyInputText.vue';
+import EditorField from './EditorField.vue';
 
 export default {
   components: {
+    EditorField,
     PropertyInputEntity,
     PropertyInputNumber,
     PropertyInputText,
@@ -205,7 +199,6 @@ export default {
     propertyName: stringProp().required,
     required: booleanProp().withDefault(false),
     hint: stringProp().optional,
-    formstate: objectProp().optional,
   },
   data() {
     const slotNumberUnit = entitiesSchema.slotNumber.$ref.replace('#/units/', '');
