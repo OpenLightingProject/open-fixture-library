@@ -4,30 +4,35 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { promisify, styleText } from 'util';
 import directoryCompare from 'dir-compare';
+import type { Difference } from 'dir-compare';
 import disparity from 'disparity';
 import JSZip from 'jszip';
+import type { ExportPluginModule, PluginDiffOutput } from '../types/plugins.ts';
+import type { Mutable } from '../types/utility.ts';
 
-/**
- * @typedef {object} PluginDiffOutput
- * @property {string[]} removedFiles Removed outputted files' paths.
- * @property {string[]} addedFiles Added outputted files' paths.
- * @property {object} changedFiles Changed outputted files' paths pointing to their diff.
- */
+type MutablePluginDiffOutput = Omit<Mutable<PluginDiffOutput>, 'changedFiles'> & {
+  changedFiles: Record<string, string>;
+};
 
 /**
  * Exports the given fixtures with the current version of the given currentPlugin and diffs the results
  * against the files exported with the comparePlugin at the state of the given Git reference.
- * @param {string} currentPluginKey - The key of a currently present plugin.
- * @param {string} comparePluginKey - The key of a plugin that needs to be present in the given Git reference.
- * @param {string} ref - The Git reference to compare with, for example `master`, `HEAD~1` or a commit reference.
- * @param {string[]} fixtures - Paths to the compared fixtures, relative to the current working directory.
- * @returns {Promise<PluginDiffOutput>} Information what output files were removed, added or changed plus the diffs for changed files.
+ * @param currentPluginKey - The key of a currently present plugin.
+ * @param comparePluginKey - The key of a plugin that needs to be present in the given Git reference.
+ * @param ref - The Git reference to compare with, for example `master`, `HEAD~1` or a commit reference.
+ * @param fixtures - Paths to the compared fixtures, relative to the current working directory.
+ * @returns Information what output files were removed, added or changed plus the diffs for changed files.
  */
-export default async function diffPluginOutputs(currentPluginKey, comparePluginKey, ref, fixtures) {
+export default async function diffPluginOutputs(
+  currentPluginKey: string,
+  comparePluginKey: string,
+  ref: string,
+  fixtures: readonly string[],
+): Promise<PluginDiffOutput> {
   const date = new Date();
 
   // get manufacturer and fixture data later used by export plugins
-  fixtures = fixtures.map((relativePath) => {
+  const fixtureKeys = fixtures.map((relativePath): [string, string] => {
     const absolutePath = path.join(process.cwd(), relativePath);
     return [
       path.basename(path.dirname(absolutePath)), // man key
@@ -39,7 +44,7 @@ export default async function diffPluginOutputs(currentPluginKey, comparePluginK
   console.log('# current plugin:', currentPluginKey);
   console.log('# compare plugin:', comparePluginKey);
   console.log('# ref:', ref);
-  console.log('# fixtures:', fixtures.map(([manufacturer, fixture]) => `${manufacturer}/${fixture}`).join(', '));
+  console.log('# fixtures:', fixtureKeys.map(([manufacturer, fixture]) => `${manufacturer}/${fixture}`).join(', '));
   console.log();
 
   const temporaryDirectoryUrl = new URL('../tmp/', import.meta.url);
@@ -62,7 +67,7 @@ export default async function diffPluginOutputs(currentPluginKey, comparePluginK
     await exportFixtures(currentOutUrl, currentPluginKey, new URL('../', import.meta.url));
   }
   catch (error) {
-    throw new Error(`Exporting with current plugin script failed: ${error.message}`, { cause: error });
+    throw new Error(`Exporting with current plugin script failed: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
   }
 
   // get compare script and fixture files as archive
@@ -76,7 +81,7 @@ export default async function diffPluginOutputs(currentPluginKey, comparePluginK
     });
   }
   catch (error) {
-    throw new Error(`Failed to download compare plugin script: ${error.message}`, { cause: error });
+    throw new Error(`Failed to download compare plugin script: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
   }
 
   // unzip compare archive
@@ -115,7 +120,7 @@ export default async function diffPluginOutputs(currentPluginKey, comparePluginK
     await exportFixtures(compareOutUrl, comparePluginKey, unzipDirectoryUrl);
   }
   catch (error) {
-    throw new Error(`Exporting with compare plugin script failed: ${error.message}`, { cause: error });
+    throw new Error(`Exporting with compare plugin script failed: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
   }
 
   // find the differences
@@ -125,21 +130,25 @@ export default async function diffPluginOutputs(currentPluginKey, comparePluginK
   return outputData;
 
   /**
-   *
-   * @param {Readonly<URL>} outputUrl - The path where to output the exported fixtures.
-   * @param {string} pluginKey - The plugin key.
-   * @param {Readonly<URL>} baseDirectory - The OFL root directory.
-   * @returns {Promise<void>} A Promise that resolves when all exported fixtures are saved to the filesystem.
+   * @param outputUrl - The path where to output the exported fixtures.
+   * @param pluginKey - The plugin key.
+   * @param baseDirectory - The OFL root directory.
+   * @returns A Promise that resolves when all exported fixtures are saved to the filesystem.
    */
-  async function exportFixtures(outputUrl, pluginKey, baseDirectory) {
-    const plugin = await import(new URL(`plugins/${pluginKey}/export.js`, baseDirectory));
-    const { fixtureFromRepository } = await import(new URL('lib/model.js', baseDirectory));
+  async function exportFixtures(outputUrl: URL, pluginKey: string, baseDirectory: URL): Promise<void> {
+    const plugin = await import(new URL(`plugins/${pluginKey}/export.js`, baseDirectory).href) as ExportPluginModule;
+    const { fixtureFromRepository } = await import(new URL('lib/model.js', baseDirectory).href) as {
+      fixtureFromRepository: (manufacturerKey: string, fixtureKey: string) => Promise<unknown>;
+    };
 
     // support export plugins before https://github.com/OpenLightingProject/open-fixture-library/pull/1623/commits/391e6045c6f0fcc0009bec924801b91790d3472c
-    const exportFunction = plugin.exportFixtures || plugin.export;
+    const exportFunction = plugin.exportFixtures ?? plugin.export;
+    if (!exportFunction) {
+      throw new Error(`Plugin ${pluginKey} does not support exporting.`);
+    }
 
     const outFiles = await exportFunction(
-      await Promise.all(fixtures.map(
+      await Promise.all(fixtureKeys.map(
         ([manufacturer, fixture]) => fixtureFromRepository(manufacturer, fixture),
       )),
       {
@@ -149,7 +158,7 @@ export default async function diffPluginOutputs(currentPluginKey, comparePluginK
       },
     );
 
-    return Promise.all(outFiles.map(async (outFile) => {
+    await Promise.all(outFiles.map(async (outFile) => {
       const outFilePath = fileURLToPath(new URL(outFile.name, outputUrl));
       await mkdir(path.dirname(outFilePath), { recursive: true });
       await writeFile(outFilePath, outFile.content);
@@ -158,23 +167,22 @@ export default async function diffPluginOutputs(currentPluginKey, comparePluginK
 }
 
 /**
- * @param {string} currentOut - The output directory of the current version.
- * @param {string} compareOut - The output directory of the compare version.
- * @returns {Promise<PluginDiffOutput>} The plugin diff output object.
+ * @param currentOut - The output directory of the current version.
+ * @param compareOut - The output directory of the compare version.
+ * @returns The plugin diff output object.
  */
-async function findDifferences(currentOut, compareOut) {
+async function findDifferences(currentOut: string, compareOut: string): Promise<PluginDiffOutput> {
   const diffResult = await directoryCompare.compare(compareOut, currentOut, {
     compareContent: true,
   });
 
-  /** @type {PluginDiffOutput} */
-  const outputData = {
+  const outputData: MutablePluginDiffOutput = {
     removedFiles: [],
     addedFiles: [],
     changedFiles: {},
   };
 
-  for (const difference of diffResult.diffSet) {
+  for (const difference of diffResult.diffSet ?? []) {
     await addDifference(outputData, difference);
   }
 
@@ -183,10 +191,10 @@ async function findDifferences(currentOut, compareOut) {
 
 /**
  * Records a single file/directory difference in the output data.
- * @param {PluginDiffOutput} outputData - The diff output data to add the difference to.
- * @param {object} difference - A single entry from the directory comparison's diff set.
+ * @param outputData - The diff output data to add the difference to.
+ * @param difference - A single entry from the directory comparison's diff set.
  */
-async function addDifference(outputData, difference) {
+async function addDifference(outputData: MutablePluginDiffOutput, difference: Readonly<Difference>): Promise<void> {
   switch (difference.state) {
     case 'left': {
       const name = getRelativePath(difference.relativePath, difference.name1, difference.type1);
@@ -206,25 +214,25 @@ async function addDifference(outputData, difference) {
     }
     case 'distinct': {
       const name = getRelativePath(difference.relativePath, difference.name2, difference.type2);
-      const file1 = await readFile(path.join(difference.path1, difference.name1), 'utf-8');
-      const file2 = await readFile(path.join(difference.path2, difference.name2), 'utf-8');
+      const file1 = await readFile(path.join(difference.path1 ?? '', difference.name1 ?? ''), 'utf-8');
+      const file2 = await readFile(path.join(difference.path2 ?? '', difference.name2 ?? ''), 'utf-8');
 
       console.log(styleText('yellow', `Diff for ${name}`));
-      console.log(disparity.unified(file1, file2));
+      console.log(disparity.unified(file1, file2, {}));
 
-      outputData.changedFiles[name] = disparity.unifiedNoColor(file1, file2);
+      outputData.changedFiles[name] = disparity.unifiedNoColor(file1, file2, {});
     }
   }
 }
 
 /**
- * @param {string} relativePath - The relative path to the directory containing the item. relativePath in diffSet.
- * @param {string} name - The item's name. name1/name2 in diffSet.
- * @param {'file' | 'directory'} type - Specifies if the item is a file or a directory. type1/type2 in diffSet.
- * @returns {string} The relative path to the item itself. Ends with an '/' if the item is a directory.
+ * @param relativePath - The relative path to the directory containing the item. relativePath in diffSet.
+ * @param name - The item's name. name1/name2 in diffSet.
+ * @param type - Specifies if the item is a file or a directory. type1/type2 in diffSet.
+ * @returns The relative path to the item itself. Ends with an '/' if the item is a directory.
  */
-function getRelativePath(relativePath, name, type) {
-  const pathParts = ['.', relativePath, name]; // the '.' removes a '/' in the beginning of the relative path
+function getRelativePath(relativePath: string, name: string | undefined, type: string | undefined): string {
+  const pathParts = ['.', relativePath, name ?? '']; // the '.' removes a '/' in the beginning of the relative path
   if (type === 'directory') {
     pathParts.push('/');
   }

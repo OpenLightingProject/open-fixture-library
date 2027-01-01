@@ -8,10 +8,8 @@ const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
 
 /**
  * Build the project and verify that no uncommitted changes were produced.
- * @returns {boolean} Whether the script succeeded.
  */
-// eslint-disable-next-line unicorn/consistent-boolean-name -- process entry point
-function main() {
+function main(): boolean {
   try {
     childProcess.execSync('npm run build', {
       cwd: projectDirectory,

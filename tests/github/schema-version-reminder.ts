@@ -8,7 +8,7 @@ try {
   await pullRequest.init();
   const changedComponents = await pullRequest.fetchChangedComponents();
 
-  const lines = [];
+  const lines: string[] = [];
 
   if (
     changedComponents.added.schema

@@ -48,5 +48,5 @@ For validating specific fixtures after changes:
 
 ```sh
 npm run build:register
-node tests/fixtures-valid.js fixtures/<manufacturer>/<fixture>.json
+node tests/fixtures-valid.ts fixtures/<manufacturer>/<fixture>.json
 ```

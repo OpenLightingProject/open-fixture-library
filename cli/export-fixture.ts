@@ -6,32 +6,53 @@ import { styleText } from 'util';
 import minimist from 'minimist';
 import importJson from '../lib/import-json.js';
 import { fixtureFromRepository } from '../lib/model.js';
+import type { ExportPlugin, PluginsJson } from '../types/plugins.ts';
+
+interface CliArguments {
+  readonly plugin?: string;
+  readonly help?: boolean;
+  readonly allFixtures?: boolean;
+  readonly outputDir?: string;
+  readonly fixtures: readonly string[];
+}
 
 /**
- * @returns {Promise<boolean>} Whether the script succeeded.
+ * @returns Whether the script succeeded.
  */
-async function main() {
+async function main(): Promise<boolean> {
   try {
-    const cliArguments = minimist(process.argv.slice(2), {
+    const rawArguments = minimist(process.argv.slice(2), {
       string: ['p', 'o'],
       boolean: ['h', 'a'],
       alias: { p: 'plugin', h: 'help', a: 'all-fixtures', o: 'output-dir' },
     });
+    const cliArguments: CliArguments = {
+      plugin: rawArguments.plugin as string | undefined,
+      help: rawArguments.help as boolean | undefined,
+      allFixtures: rawArguments.a as boolean | undefined,
+      outputDir: rawArguments.o as string | undefined,
+      fixtures: rawArguments._,
+    };
 
     const shouldExit = await checkCliArguments(cliArguments);
     if (shouldExit !== null) {
       return shouldExit;
     }
 
-    let fixtures;
-    if (cliArguments.a) {
-      const register = await importJson('../fixtures/register.json', import.meta.url);
+    let fixtures: readonly [string, string][];
+    if (cliArguments.allFixtures) {
+      const register = await importJson('../fixtures/register.json', import.meta.url) as {
+        readonly filesystem: Readonly<Record<string, { readonly redirectTo?: string; readonly reason?: string }>>;
+      };
       fixtures = Object.keys(register.filesystem).filter(
         (fixtureKey) => !('redirectTo' in register.filesystem[fixtureKey]) || register.filesystem[fixtureKey].reason === 'SameAsDifferentBrand',
-      ).map((fixtureKey) => fixtureKey.split('/'));
+      ).map((fixtureKey): [string, string] => {
+        const [manufacturer, fixture] = fixtureKey.split('/', 2);
+        return [manufacturer, fixture];
+      });
     }
     else {
-      fixtures = cliArguments._.map((relativePath) => {
+      fixtures = cliArguments.fixtures.map((relativePath): [string, string] => {
         const absolutePath = path.join(process.cwd(), relativePath);
         return [
           path.basename(path.dirname(absolutePath)), // man key
@@ -40,9 +61,9 @@ async function main() {
       });
     }
 
-    const outDirectory = cliArguments.o ? path.resolve(process.cwd(), cliArguments.o) : null;
+    const outDirectory = cliArguments.outputDir ? path.resolve(process.cwd(), cliArguments.outputDir) : null;
 
-    const plugin = await import(`../plugins/${cliArguments.plugin}/export.js`);
+    const plugin = await import(`../plugins/${cliArguments.plugin}/export.js`) as ExportPlugin;
     const files = await plugin.exportFixtures(
       await Promise.all(fixtures.map(
         ([manufacturer, fixture]) => fixtureFromRepository(manufacturer, fixture),
@@ -53,7 +74,7 @@ async function main() {
       },
     );
     for (const file of files) {
-      if (cliArguments.o) {
+      if (outDirectory) {
         const filePath = path.join(outDirectory, file.name);
         await mkdir(path.dirname(filePath), { recursive: true });
         await writeFile(filePath, file.content);
@@ -77,10 +98,10 @@ async function main() {
 process.exitCode = await main() ? 0 : 1;
 
 /**
- * @param {Record<string, unknown>} cliArguments - Command line interface arguments parsed by minimist.
- * @returns {Promise<boolean | null>} Whether to exit successfully, exit with failure, or continue (null).
+ * @param cliArguments - Command line interface arguments parsed by minimist.
+ * @returns Whether to exit successfully, exit with failure, or continue (null).
  */
-async function checkCliArguments(cliArguments) {
+async function checkCliArguments(cliArguments: CliArguments): Promise<boolean | null> {
   const helpMessage = [
     `Usage: ${process.argv[1]} -p <plugin name> [ -a | <fixture> [<more fixtures>] ]`,
     'Options:',
@@ -102,12 +123,12 @@ async function checkCliArguments(cliArguments) {
     return false;
   }
 
-  if (cliArguments._.length === 0 && !cliArguments.a) {
+  if (cliArguments.fixtures.length === 0 && !cliArguments.allFixtures) {
     console.error(styleText('red', '[Error]'), 'No fixtures specified. See --help for usage.');
     return false;
   }
 
-  const plugins = await importJson('../plugins/plugins.json', import.meta.url);
+  const plugins = await importJson('../plugins/plugins.json', import.meta.url) as PluginsJson;
 
   if (plugins.exportPlugins.includes(cliArguments.plugin)) {
     return null;

@@ -103,14 +103,14 @@ jobs:
         run: npm run build
       - parallel:
           - name: Run export-diff test
-            run: node tests/github/export-diff.js
+            run: node tests/github/export-diff.ts
           - name: Run exports-valid test
-            run: node tests/github/exports-valid.js
+            run: node tests/github/exports-valid.ts
           - name: Run schema-version-reminder
-            run: node tests/github/schema-version-reminder.js
+            run: node tests/github/schema-version-reminder.ts
           - name: Run metadata-update-reminder
             if: ${{ github.event.pull_request.state == 'open' && !github.event.pull_request.draft }}
-            run: node tests/github/metadata-update-reminder.js
+            run: node tests/github/metadata-update-reminder.ts
   markdown-link-check:
     name: Markdown Links
     runs-on: ubuntu-latest
