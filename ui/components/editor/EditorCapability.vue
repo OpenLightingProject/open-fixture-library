@@ -13,7 +13,9 @@
         :formstate="formstate"
         multiple-inputs
         :name="`capability${capability.uuid}-dmxRange`"
-        label="DMX range">
+        label="DMX range"
+        :field-value="capability.dmxRange"
+        :field-rules="[{ name: 'complete-range' }, { name: 'valid-range' }]">
 
         <PropertyInputRange
           ref="firstInput"

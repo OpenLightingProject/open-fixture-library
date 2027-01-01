@@ -41,7 +41,11 @@ export function scrollToFirstInvalidField(container = document) {
   }
 
   const firstField = invalidFields[0];
-  const firstFieldInput = firstField.parentElement.querySelector('input, select, textarea') ?? firstField;
+  const firstFieldInput = firstField.matches('input, select, textarea')
+    ? firstField
+    : firstField.querySelector('input, select, textarea') ?? firstField;
+  firstFieldInput.focus();
+
   const scrollContainer = firstField.closest('.dialog') ?? window;
   scrollIntoView(firstField, {
     time: 300,
@@ -51,7 +55,7 @@ export function scrollToFirstInvalidField(container = document) {
       topOffset: 100,
     },
     isScrollable: (target) => target === scrollContainer,
-  }, () => firstFieldInput.focus());
+  });
 }
 
 /**

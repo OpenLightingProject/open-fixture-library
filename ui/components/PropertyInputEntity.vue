@@ -1,7 +1,12 @@
 <template>
   <span class="entity-input" :class="{ 'has-number': hasNumber, wide }">
 
-    <Validate v-if="hasNumber" tag="span">
+    <EditorField
+      v-if="hasNumber"
+      :value="selectedNumber"
+      :rules="[{ name: 'entity-complete' }, { name: 'entities-have-same-units' }]"
+      :entity-data="entityData"
+      tag="span">
       <PropertyInputNumber
         ref="input"
         v-model="selectedNumber"
@@ -13,11 +18,12 @@
         :name="name ? `${name}-number` : null"
         @focus="onFocus()"
         @blur="onBlur($event)" />
-    </Validate>
+    </EditorField>
 
     <select
       ref="select"
       v-model="selectedUnit"
+      :name="`${name}-unit`"
       :required="required"
       :class="{ empty: selectedUnit === `` }"
       @input="unitSelected()"
@@ -81,10 +87,12 @@
 <script>
 import { anyProp, booleanProp, numberProp, objectProp, stringProp } from 'vue-ts-types';
 import { unitsSchema } from '../../lib/schema-properties.js';
+import EditorField from './editor/EditorField.vue';
 import PropertyInputNumber from './PropertyInputNumber.vue';
 
 export default {
   components: {
+    EditorField,
     PropertyInputNumber,
   },
   props: {
@@ -113,6 +121,13 @@ export default {
     };
   },
   computed: {
+    entityData() {
+      return {
+        hasNumber: this.hasNumber,
+        selectedNumber: this.selectedNumber,
+        hasSameUnit: this.hasSameUnit,
+      };
+    },
     subSchemas() {
       return this.schemaProperty.oneOf || [this.schemaProperty];
     },

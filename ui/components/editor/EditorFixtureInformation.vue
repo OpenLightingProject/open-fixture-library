@@ -26,6 +26,8 @@
       :formstate="formstate"
       name="fixture-categories"
       label="Categories"
+      :field-value="fixture.categories"
+      :field-rules="[{ name: 'categories-not-empty' }]"
       hint="Select and reorder all applicable categories, the most suitable first.">
       <EditorCategoryChooser
         v-model="fixture.categories"

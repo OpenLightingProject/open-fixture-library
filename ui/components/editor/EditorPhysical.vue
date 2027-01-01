@@ -5,7 +5,9 @@
       :formstate="formstate"
       multiple-inputs
       :name="`${namePrefix}-physical-dimensions`"
-      label="Dimensions">
+      label="Dimensions"
+      :field-value="localPhysical.dimensions"
+      :field-rules="[{ name: 'complete-dimensions' }]">
       <PropertyInputDimensions
         ref="firstInput"
         v-model="localPhysical.dimensions"
@@ -40,9 +42,9 @@
         :name="`${namePrefix}-physical-DMXconnector`"
         :schema-property="physicalProperties.DMXconnector"
         addition-hint="other DMX connector" />
-      <Validate
+      <EditorField
         v-if="modelValue.DMXconnector === `[add-value]`"
-        :state="formstate"
+        :value="localPhysical.DMXconnectorNew"
         tag="span">
         <PropertyInputText
           ref="newDmxConnectorInput"
@@ -52,7 +54,7 @@
           required
           hint="other DMX connector"
           class="addition" />
-      </Validate>
+      </EditorField>
     </LabeledInput>
 
     <h4>Bulb</h4>
@@ -92,7 +94,9 @@
       :formstate="formstate"
       multiple-inputs
       :name="`${namePrefix}-physical-lens-degreesMinMax`"
-      label="Beam angle">
+      label="Beam angle"
+      :field-value="localPhysical.lens.degreesMinMax"
+      :field-rules="[{ name: 'complete-range' }, { name: 'valid-range' }]">
       <PropertyInputRange
         v-model="localPhysical.lens.degreesMinMax"
         :name="`${namePrefix}-physical-lens-degreesMinMax`"
@@ -120,9 +124,11 @@ import PropertyInputNumber from '../PropertyInputNumber.vue';
 import PropertyInputRange from '../PropertyInputRange.vue';
 import PropertyInputSelect from '../PropertyInputSelect.vue';
 import PropertyInputText from '../PropertyInputText.vue';
+import EditorField from './EditorField.vue';
 
 export default {
   components: {
+    EditorField,
     LabeledInput,
     PropertyInputDimensions,
     PropertyInputNumber,

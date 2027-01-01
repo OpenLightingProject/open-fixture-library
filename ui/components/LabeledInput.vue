@@ -114,6 +114,7 @@ export default {
           name: this.name,
           value: this.fieldValue,
           rules: this.fieldRules,
+          custom: this.customValidators,
         };
       }
 

@@ -23,7 +23,10 @@
         valid-color-hex-list />
     </LabeledInput>
 
-    <LabeledInput v-if="colorPreview !== null" label="Color preview">
+    <LabeledInput
+      v-if="colorPreview !== null"
+      :name="`wheel-slot${wheelSlot.uuid}-colorPreview`"
+      label="Color preview">
       <OflSvg
         v-for="color of colorPreview"
         :key="color"

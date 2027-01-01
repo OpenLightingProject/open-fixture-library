@@ -1,4 +1,4 @@
-import { createIntensityChannel, fillFixtureBasics, openEditor } from '../helpers/editor';
+import { createIntensityChannel, fillFixtureBasics, openEditor, openNewChannel } from '../helpers/editor';
 import { expect, test } from '../helpers/fixtures';
 
 const VALIDATION_TIMEOUT = 20_000;
@@ -57,6 +57,145 @@ test('an incomplete compound field shows its message on blur, before submit', as
   await expect(rangeMessage).toBeVisible();
   await expect(rangeMessage).toContainText('Please fill out both start and end of the range.');
   await expect(page.locator('#submit-dialog')).toBeHidden();
+});
+
+test('an incomplete dimensions field shows its message on blur, before submit', async ({ page }) => {
+  await openEditor(page);
+
+  const width = page.locator('input[name="fixture-physical-dimensions-x"]');
+  await width.scrollIntoViewIfNeeded();
+  await width.fill('10');
+  await page.locator('input[name="fixture-name"]').click();
+
+  const dimensionsMessage = page.locator('section.fixture-physical-dimensions .error-message');
+  await expect(dimensionsMessage).toBeVisible();
+  await expect(dimensionsMessage).toContainText('Please fill out all dimensions.');
+
+  await page.locator('input[name="fixture-physical-dimensions-y"]').fill('20');
+  await page.locator('input[name="fixture-physical-dimensions-z"]').fill('30');
+  await page.locator('input[name="fixture-name"]').click();
+  await expect(dimensionsMessage).toBeHidden();
+});
+
+test('an incomplete capability DMX range shows its message on blur, before submit', async ({ page }) => {
+  await openEditor(page);
+  await openNewChannel(page);
+
+  await page.locator('#channel-dialog input[name$="-dmxRange-start"]').fill('10');
+  await page.locator('#channel-dialog input[name="name"]').click();
+
+  const rangeMessage = page.locator('#channel-dialog details.capability .error-message')
+    .filter({ hasText: 'Please fill out both start and end of the range.' });
+  await expect(rangeMessage).toBeVisible();
+});
+
+test('a reversed capability DMX range shows its message on blur, before submit', async ({ page }) => {
+  await openEditor(page);
+  await openNewChannel(page);
+
+  await page.locator('#channel-dialog input[name$="-dmxRange-start"]').fill('200');
+  await page.locator('#channel-dialog input[name$="-dmxRange-end"]').fill('100');
+  await page.locator('#channel-dialog input[name="name"]').click();
+
+  const rangeMessage = page.locator('#channel-dialog details.capability .error-message')
+    .filter({ hasText: 'The start value of a range must not be greater than its end.' });
+  await expect(rangeMessage).toBeVisible();
+});
+
+test('a nested field error shows its message with rule attributes', async ({ page }) => {
+  await openEditor(page);
+
+  const width = page.locator('input[name="fixture-physical-dimensions-x"]');
+  await width.scrollIntoViewIfNeeded();
+  await width.fill('-5');
+  await page.locator('input[name="fixture-physical-dimensions-y"]').fill('20');
+  await page.locator('input[name="fixture-physical-dimensions-z"]').fill('30');
+  await page.locator('input[name="fixture-name"]').click();
+
+  const dimensionsMessage = page.locator('section.fixture-physical-dimensions .error-message');
+  await expect(dimensionsMessage).toBeVisible();
+  await expect(dimensionsMessage).toContainText('Please enter a value greater or equal to 0.');
+});
+
+test('a required capability DMX range shows its message on submit', async ({ page }) => {
+  await openEditor(page);
+  await openNewChannel(page);
+
+  await page.locator('#channel-dialog input[name$="-dmxRange-start"]').fill('10');
+  await page.locator('#channel-dialog input[name="name"]').click();
+  await expect(page.locator('#channel-dialog details.capability')).toHaveCount(2);
+
+  await page.locator('#channel-dialog button[type=submit]').click();
+
+  const requiredMessage = page.locator('#channel-dialog details.capability .error-message')
+    .filter({ hasText: 'Please fill out this field.' });
+  await expect(requiredMessage).toBeVisible();
+});
+
+test('moving focus within a compound field does not show its validation message', async ({ page }) => {
+  await openEditor(page);
+
+  const start = page.locator('input[name="fixture-physical-lens-degreesMinMax-start"]');
+  await start.scrollIntoViewIfNeeded();
+  await start.fill('10');
+  await start.press('Tab');
+
+  const rangeMessage = page.locator('section.fixture-physical-lens-degreesMinMax .error-message');
+  await expect(rangeMessage).toBeHidden();
+
+  await page.locator('input[name="fixture-name"]').click();
+  await expect(rangeMessage).toBeVisible();
+  await expect(rangeMessage).toContainText('Please fill out both start and end of the range.');
+});
+
+test('valid compound fields reach the fixture preview', async ({ page }) => {
+  await openEditor(page);
+  await fillFixtureBasics(page, 'Test Fixture');
+  await createIntensityChannel(page);
+
+  const width = page.locator('input[name="fixture-physical-dimensions-x"]');
+  await width.scrollIntoViewIfNeeded();
+  await width.fill('10');
+  await page.locator('input[name="fixture-physical-dimensions-y"]').fill('20');
+  await page.locator('input[name="fixture-physical-dimensions-z"]').fill('30');
+  await page.locator('input[name="fixture-physical-lens-degreesMinMax-start"]').fill('10');
+  await page.locator('input[name="fixture-physical-lens-degreesMinMax-end"]').fill('20');
+  await page.locator('input[name="fixture-name"]').click();
+
+  await expect(page.locator('section.fixture-physical-dimensions .error-message')).toBeHidden();
+  await expect(page.locator('section.fixture-physical-lens-degreesMinMax .error-message')).toBeHidden();
+
+  await page.click('button.save-fixture');
+  await expect(page.locator('#submit-dialog')).toContainText('Your fixture validation was successful.', { timeout: VALIDATION_TIMEOUT });
+});
+
+test('an invalid link URL shows its message on blur', async ({ page }) => {
+  await openEditor(page);
+
+  const url = page.locator('input[name^="links-"]').first();
+  await url.scrollIntoViewIfNeeded();
+  await url.fill('not-a-url');
+  await page.locator('input[name="fixture-name"]').click();
+
+  const linksMessage = page.locator('section.links .error-message');
+  await expect(linksMessage).toBeVisible();
+  await expect(linksMessage).toContainText('Please enter a URL.');
+});
+
+test('custom validation errors clear when the custom validator becomes valid', async ({ page }) => {
+  await openEditor(page);
+  await page.selectOption('select[name="manufacturerKey"]', { label: '5Star Systems' });
+
+  const name = page.locator('input[name="fixture-name"]');
+  await name.fill('5Star Systems Light');
+  await page.locator('input[name="author"]').click();
+
+  const nameMessage = page.locator('section.fixture-name .error-message');
+  await expect(nameMessage).toBeVisible();
+  await expect(nameMessage).toContainText('Don\'t include the manufacturer name.');
+
+  await name.fill('Other Light');
+  await expect(nameMessage).toBeHidden();
 });
 
 test('an invalid optional numeric input reaches server-side validation', async ({ page }) => {
