@@ -21,7 +21,7 @@ export function getEmptyFormState() {
  * @param {Document|Element} [container] - The DOM element to search within; defaults to the whole page.
  */
 export function scrollToFirstInvalidField(container = document) {
-  const invalidFields = [...container.querySelectorAll('.vf-invalid')];
+  const invalidFields = [...container.querySelectorAll('.vf-invalid, .field-invalid')];
 
   if (invalidFields.length === 0) {
     return;
