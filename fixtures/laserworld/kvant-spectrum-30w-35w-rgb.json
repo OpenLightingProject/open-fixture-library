@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "KVANT Spectrum 30W–35W RGB",
+  "shortName": "\"16-Channel FB4 Mode",
+  "categories": ["Laser"],
+  "meta": {
+    "authors": ["Omhg"],
+    "createDate": "2027-01-01",
+    "lastModifyDate": "2027-01-01"
+  },
+  "links": {
+    "other": [
+      "https://www.kvantlasers.sk"
+    ]
+  },
+  "availableChannels": {
+    "Channel FB4 Mode": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 50],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [51, 150],
+          "type": "Maintenance"
+        },
+        {
+          "dmxRange": [151, 255],
+          "type": "Maintenance"
+        }
+      ]
+    },
+    "Laser Emission": {
+      "constant": true,
+      "capability": {
+        "type": "ShutterStrobe",
+        "shutterEffect": "Strobe",
+        "speed": "5Hz",
+        "duration": "50ms"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "\"16-ChannelFB4",
+      "channels": [
+        "Laser Emission",
+        "Channel FB4 Mode"
+      ]
+    }
+  ]
+}
