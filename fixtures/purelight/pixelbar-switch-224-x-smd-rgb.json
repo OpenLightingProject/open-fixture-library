@@ -1,0 +1,97 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "PixelBar Switch 224 x SMD RGB",
+  "shortName": "PixelBar Switch",
+  "categories": ["Color Changer"],
+  "meta": {
+    "authors": ["Jakob Hambach"],
+    "createDate": "2026-12-27",
+    "lastModifyDate": "2026-12-27"
+  },
+  "links": {
+    "manual": [
+      "https://www.manualslib.com/manual/1950426/Purelight-Pixelbar-Switch.html?page=1#manual"
+    ],
+    "productPage": [
+      "https://www.musicstore.de/de_DE/EUR/PURElight-PixelBar-Switch-224-x-SMD-RGB/art-LIG0016835-000"
+    ],
+    "video": [
+      "https://www.youtube.com/watch?v=98gdoyUQE1Y"
+    ]
+  },
+  "physical": {
+    "dimensions": [1100, 100, 100],
+    "weight": 1.8,
+    "power": 60,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "224× SMD RGB LED"
+    }
+  },
+  "availableChannels": {
+    "Dimmer": {
+      "capability": {
+        "type": "Intensity",
+        "brightness": "off"
+      }
+    },
+    "Red Dimmer": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red",
+        "brightness": "off"
+      }
+    },
+    "Green Dimmer": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green",
+        "brightness": "off"
+      }
+    },
+    "Blue Dimmer": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue",
+        "brightness": "off"
+      }
+    },
+    "Strobe": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 9],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [10, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        }
+      ]
+    }
+  },
+  "modes": [
+    {
+      "name": "3-channel",
+      "shortName": "3ch",
+      "channels": [
+        "Red Dimmer",
+        "Green Dimmer",
+        "Blue Dimmer"
+      ]
+    },
+    {
+      "name": "5-channel",
+      "shortName": "5ch",
+      "channels": [
+        "Dimmer",
+        "Strobe",
+        "Red Dimmer",
+        "Green Dimmer",
+        "Blue Dimmer"
+      ]
+    }
+  ]
+}
