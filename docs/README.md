@@ -27,6 +27,7 @@ Make sure you have these dependencies installed:
 
 * `git`
 * [Node.js](https://nodejs.org/en/download/package-manager/)
+* [lychee](https://lychee.cli.rs/guides/getting-started/) (optional, for the external links check)
 
 Then run
 
@@ -46,6 +47,7 @@ Make sure you have these dependencies installed:
 * [Git](https://gitforwindows.org/)
 * [Node.js](https://nodejs.org/en/download/)
   * On the *Tools for Native Modules* page, activate the checkbox *Automatically install the necessary tools. [...]*
+* [lychee](https://lychee.cli.rs/guides/getting-started/) (optional, for the external links check)
 
 Choose a project path that only contains ASCII characters and no spaces. Open a Terminal and run
 
@@ -76,7 +78,7 @@ git clone https://github.com/OpenLightingProject/open-fixture-library.git
 code open-fixture-library
 ```
 
-In VS Code, select <kbd>F1</kbd> -> *Dev Containers: Reopen in Container*, which reopens the repository in a container and runs `npm install`.
+In VS Code, select <kbd>F1</kbd> -> *Dev Containers: Reopen in Container*, which reopens the repository in a container and runs `npm install`. [lychee](https://lychee.cli.rs/guides/getting-started/) is already installed in the dev container for the external links check.
 
 Open a terminal in VS Code and run:
 

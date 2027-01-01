@@ -41,6 +41,7 @@ Reusable agent skills live in `.agents/skills/`.
 - Split PRs into focused commits: tests first, then the code change, so the progress and diff are easy to follow.
 - Commit documentation changes separately from code changes.
 - Multiple commits per PR are fine - pull requests are squash merged into `master`.
+- Do not amend, squash, or force-push commits just to tidy up a branch that has already been pushed. Add follow-up fixes as new commits on top so reviewers can follow each change. Only rebase a branch when it is needed to resolve conflicts or bring it up to date with the base branch.
 
 ## Common commands
 

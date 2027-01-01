@@ -30,8 +30,20 @@ jobs:
         run: npm run test:external-links:collect
         env:
           NODE_ENV: production
+      - name: Restore lychee cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lycheecache
+          key: lychee-${{ github.run_id }}
+          restore-keys: lychee-
       - name: Check external links
-        run: npm run test:external-links:check
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config tests/external-links/lychee.toml tmp/external-links-urls.txt
+          output: tmp/lychee-report.json
+          format: json
+          checkbox: false
+          fail: false
       - name: Report external links
         run: npm run test:external-links:report
         env:
