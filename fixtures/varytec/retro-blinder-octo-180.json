@@ -1,0 +1,332 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "Retro Blinder OCTO 180",
+  "categories": ["Blinder", "Color Changer", "Effect"],
+  "meta": {
+    "authors": ["diam0ndkiller"],
+    "createDate": "2027-01-02",
+    "lastModifyDate": "2027-01-02"
+  },
+  "links": {
+    "manual": [
+      "https://fast-images.static-thomann.de/pics/atg/atgdata/document/manual/588679_v1_r1_en_online.pdf"
+    ],
+    "productPage": [
+      "https://www.thomann.de/varytec_retro_blinder_octo_180.htm"
+    ],
+    "video": [
+      "https://video1.thomann.de/vidiot/02591c1c/video_i12188p8_yd59vq8a.mp4"
+    ]
+  },
+  "physical": {
+    "dimensions": [214, 214, 132],
+    "weight": 1.2,
+    "power": 100,
+    "DMXconnector": "3-pin",
+    "bulb": {
+      "type": "LED",
+      "colorTemperature": 2700
+    }
+  },
+  "availableChannels": {
+    "Ambient Red": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Ambient Green": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Ambient Blue": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "White (\"Ambient White\")": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "White"
+      }
+    },
+    "Strobe": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 3],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        },
+        {
+          "dmxRange": [4, 103],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [104, 107],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        },
+        {
+          "dmxRange": [108, 207],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Pulse",
+          "speedStart": "slow",
+          "speedEnd": "fast"
+        },
+        {
+          "dmxRange": [208, 212],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        },
+        {
+          "dmxRange": [213, 251],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Strobe",
+          "speedStart": "slow",
+          "speedEnd": "fast",
+          "randomTiming": true
+        },
+        {
+          "dmxRange": [252, 255],
+          "type": "ShutterStrobe",
+          "shutterEffect": "Open"
+        }
+      ]
+    },
+    "Dimmer (\"Ambient Dimmer\")": {
+      "capability": {
+        "type": "Intensity"
+      }
+    },
+    "Ambient Automatic": {
+      "capabilities": [
+        {
+          "dmxRange": [0, 99],
+          "type": "NoFunction"
+        },
+        {
+          "dmxRange": [100, 255],
+          "type": "Effect",
+          "effectName": "Automatic Mode"
+        }
+      ]
+    },
+    "Ambient Automatic Speed": {
+      "capability": {
+        "type": "EffectSpeed",
+        "speedStart": "slow",
+        "speedEnd": "fast"
+      }
+    },
+    "Ambient Red 1": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Ambient Green 1": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Ambient Blue 1": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Ambient Red 2": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Ambient Green 2": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Ambient Blue 2": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Ambient Red 3": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Ambient Green 3": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Ambient Blue 3": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Ambient Red 4": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Ambient Green 4": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Ambient Blue 4": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Ambient Red 5": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Ambient Green 5": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Ambient Blue 5": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Ambient Red 6": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Ambient Green 6": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Ambient Blue 6": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Ambient Red 7": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Ambient Green 7": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Ambient Blue 7": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    },
+    "Ambient Red 8": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Red"
+      }
+    },
+    "Ambient Green 8": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Green"
+      }
+    },
+    "Ambient Blue 8": {
+      "capability": {
+        "type": "ColorIntensity",
+        "color": "Blue"
+      }
+    }
+  },
+  "modes": [
+    {
+      "name": "5-Channel",
+      "shortName": "5ch",
+      "channels": [
+        "Ambient Red",
+        "Ambient Green",
+        "Ambient Blue",
+        "White (\"Ambient White\")",
+        "Strobe"
+      ]
+    },
+    {
+      "name": "8-Channel",
+      "shortName": "8ch",
+      "channels": [
+        "Dimmer (\"Ambient Dimmer\")",
+        "Strobe",
+        "Ambient Red",
+        "Ambient Green",
+        "Ambient Blue",
+        "White (\"Ambient White\")",
+        "Ambient Automatic",
+        "Ambient Automatic Speed"
+      ]
+    },
+    {
+      "name": "27-Channel",
+      "shortName": "27ch",
+      "channels": [
+        "Dimmer (\"Ambient Dimmer\")",
+        "White (\"Ambient White\")",
+        "Strobe",
+        "Ambient Red 1",
+        "Ambient Green 1",
+        "Ambient Blue 1",
+        "Ambient Red 2",
+        "Ambient Green 2",
+        "Ambient Blue 2",
+        "Ambient Red 3",
+        "Ambient Green 3",
+        "Ambient Blue 3",
+        "Ambient Red 4",
+        "Ambient Green 4",
+        "Ambient Blue 4",
+        "Ambient Red 5",
+        "Ambient Green 5",
+        "Ambient Blue 5",
+        "Ambient Red 6",
+        "Ambient Green 6",
+        "Ambient Blue 6",
+        "Ambient Red 7",
+        "Ambient Green 7",
+        "Ambient Blue 7",
+        "Ambient Red 8",
+        "Ambient Green 8",
+        "Ambient Blue 8"
+      ]
+    }
+  ]
+}
